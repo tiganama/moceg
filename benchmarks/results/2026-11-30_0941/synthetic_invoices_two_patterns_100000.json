@@ -1,0 +1,18 @@
+{
+ "seconds": 0.2483990689999871,
+ "generate_seconds": 0.01559615599998665,
+ "rows": 100000,
+ "summary": "invoices_two_patterns_100000: 100,000 rows, 5 columns\nColumn roles: measure: subtotal, tax, discount, total; flag: segment\ntax: 1 pattern\n   100.00%  tax = 0.1 \u00d7 subtotal\ntotal: 2 patterns (pattern depends on segment)\n    69.52%  total = subtotal + tax  when segment in (guest)\n    30.48%  total = subtotal + tax \u2212 discount  when segment in (member)\nDone in 0.24s",
+ "timings": {
+  "load_s": 0.053,
+  "profile_s": 0.061,
+  "discovery_s": 0.113,
+  "audit_s": 0.015,
+  "classes_s": 0.0,
+  "modules_s": 0.0,
+  "total_s": 0.242
+ },
+ "ok": true,
+ "wall_seconds": 0.37265420700001073,
+ "peak_memory_mb": 155.6484375
+}

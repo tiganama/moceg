@@ -1,0 +1,127 @@
+{
+ "operands": [
+  "plant_in_1",
+  "plant_in_2",
+  "plant_in_3"
+ ],
+ "moceg": {
+  "seconds": 54.28573400100004,
+  "plant_sum": {
+   "found": [
+    "plant_sum = plant_in_1 + plant_in_2"
+   ],
+   "expected_patterns": 1,
+   "found_patterns": 1,
+   "formula_found": true,
+   "all_patterns_found": true,
+   "depends_on": null,
+   "expected_depends_on": null,
+   "errors": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "flagged": 5014,
+    "true": 5014
+   }
+  },
+  "plant_rate": {
+   "found": [
+    "plant_rate = 0.05 \u00d7 plant_in_1",
+    "plant_rate = 0.1 \u00d7 plant_in_1"
+   ],
+   "expected_patterns": 2,
+   "found_patterns": 2,
+   "formula_found": true,
+   "all_patterns_found": true,
+   "depends_on": "Fwd.PSH.Flags",
+   "expected_depends_on": "Fwd.PSH.Flags",
+   "errors": {
+    "precision": 1.0,
+    "recall": 0.9641482681790561,
+    "flagged": 4760,
+    "true": 4937
+   }
+  },
+  "plant_two": {
+   "found": [
+    "plant_two = plant_in_1 + plant_in_2",
+    "plant_two = plant_in_2 \u2212 plant_in_3 + plant_in_1"
+   ],
+   "expected_patterns": 2,
+   "found_patterns": 2,
+   "formula_found": true,
+   "all_patterns_found": true,
+   "depends_on": null,
+   "expected_depends_on": null,
+   "errors": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "flagged": 4983,
+    "true": 4983
+   }
+  }
+ },
+ "baselines": {
+  "plant_sum": {
+   "zscore_3": {
+    "precision": 0.00957542908762421,
+    "recall": 0.02114080574391703,
+    "flagged": 11070,
+    "true": 5014
+   },
+   "isolation_forest": {
+    "precision": 0.008001600320064013,
+    "recall": 0.007977662544874352,
+    "flagged": 4999,
+    "true": 5014,
+    "seconds": 3.3040652470000396
+   },
+   "gplearn": {
+    "program": "add(X1, X0)",
+    "rows_exact_pct": 99.08,
+    "formula_found": true,
+    "patterns_found": 1,
+    "seconds": 10.060513686000036
+   }
+  },
+  "plant_rate": {
+   "zscore_3": {
+    "precision": 0.009629389868910827,
+    "recall": 0.024103706704476403,
+    "flagged": 12358,
+    "true": 4937
+   },
+   "isolation_forest": {
+    "precision": 0.009405643386031618,
+    "recall": 0.009519951387482276,
+    "flagged": 4997,
+    "true": 4937,
+    "seconds": 3.124001301000021
+   }
+  },
+  "plant_two": {
+   "zscore_3": {
+    "precision": 0.013219284603421462,
+    "recall": 0.02388119606662653,
+    "flagged": 9002,
+    "true": 4983
+   },
+   "isolation_forest": {
+    "precision": 0.01,
+    "recall": 0.010034115994380895,
+    "flagged": 5000,
+    "true": 4983,
+    "seconds": 3.1497381689999884
+   },
+   "gplearn": {
+    "program": "add(X1, X0)",
+    "rows_exact_pct": 83.04,
+    "formula_found": false,
+    "patterns_found": 1,
+    "seconds": 10.080044195000028
+   }
+  }
+ },
+ "ok": true,
+ "wall_seconds": 92.93673897500003,
+ "peak_memory_mb": 2504.13671875
+}

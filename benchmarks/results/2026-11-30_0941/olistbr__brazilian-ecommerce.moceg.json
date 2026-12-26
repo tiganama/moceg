@@ -1,0 +1,477 @@
+{
+ "seconds": 0.39346819599995797,
+ "summary": "olist_order_payments_dataset: 103,886 rows, 5 columns\nColumn roles: id: order_id; measure: payment_sequential, payment_installments, payment_value; category: payment_type\npayment_installments: 5 patterns, 20,614 exception rows, 2 zero rows\n    53.76%  payment_installments = 0.01 \u00d7 payment_value\n    12.04%  payment_installments = 0.04 \u00d7 payment_value\n     8.84%  payment_installments = 0.02 \u00d7 payment_value\n     2.92%  payment_installments = 0.05 \u00d7 payment_value\n     2.60%  payment_installments = 0.03 \u00d7 payment_value\nDone in 0.39s",
+ "report": {
+  "dataset": "olist_order_payments_dataset",
+  "rows": 103886,
+  "columns": 5,
+  "roles": {
+   "id": [
+    "order_id"
+   ],
+   "measure": [
+    "payment_sequential",
+    "payment_installments",
+    "payment_value"
+   ],
+   "category": [
+    "payment_type"
+   ]
+  },
+  "formulas": [
+   {
+    "target": "payment_installments",
+    "patterns": [
+     {
+      "rule": "payment_installments = 0.01 \u00d7 payment_value",
+      "target": "payment_installments",
+      "expression": "0.01 \u00d7 payment_value",
+      "formula": "0.01 * [payment_value]",
+      "kind": "linear",
+      "operands": [
+       "payment_value"
+      ],
+      "sample_support_pct": 54.153,
+      "rows_matching": 55846,
+      "coverage_pct": 53.757
+     },
+     {
+      "rule": "payment_installments = 0.04 \u00d7 payment_value",
+      "target": "payment_installments",
+      "expression": "0.04 \u00d7 payment_value",
+      "formula": "0.04 * [payment_value]",
+      "kind": "linear",
+      "operands": [
+       "payment_value"
+      ],
+      "sample_support_pct": 11.946,
+      "rows_matching": 12505,
+      "coverage_pct": 12.037
+     },
+     {
+      "rule": "payment_installments = 0.02 \u00d7 payment_value",
+      "target": "payment_installments",
+      "expression": "0.02 \u00d7 payment_value",
+      "formula": "0.02 * [payment_value]",
+      "kind": "linear",
+      "operands": [
+       "payment_value"
+      ],
+      "sample_support_pct": 9.15,
+      "rows_matching": 9182,
+      "coverage_pct": 8.839
+     },
+     {
+      "rule": "payment_installments = 0.05 \u00d7 payment_value",
+      "target": "payment_installments",
+      "expression": "0.05 \u00d7 payment_value",
+      "formula": "0.05 * [payment_value]",
+      "kind": "linear",
+      "operands": [
+       "payment_value"
+      ],
+      "sample_support_pct": 2.79,
+      "rows_matching": 3039,
+      "coverage_pct": 2.925
+     },
+     {
+      "rule": "payment_installments = 0.03 \u00d7 payment_value",
+      "target": "payment_installments",
+      "expression": "0.03 \u00d7 payment_value",
+      "formula": "0.03 * [payment_value]",
+      "kind": "linear",
+      "operands": [
+       "payment_value"
+      ],
+      "sample_support_pct": 2.435,
+      "rows_matching": 2698,
+      "coverage_pct": 2.597
+     }
+    ],
+    "pattern_count": 5,
+    "rows": 103886,
+    "zero_rows": 2,
+    "explained_rows": 83270,
+    "exceptions": 20614,
+    "uncheckable_rows": 0,
+    "consistent": false,
+    "pattern_depends_on": null,
+    "exception_sample": [
+     {
+      "__row": 52107,
+      "payment_installments": 1,
+      "payment_value": 13664.08,
+      "expected": 136.6408,
+      "delta": -135.6408
+     },
+     {
+      "__row": 34370,
+      "payment_installments": 1,
+      "payment_value": 7274.88,
+      "expected": 72.7488,
+      "delta": -71.7488
+     },
+     {
+      "__row": 49581,
+      "payment_installments": 1,
+      "payment_value": 6922.21,
+      "expected": 69.2221,
+      "delta": -68.2221
+     },
+     {
+      "__row": 85539,
+      "payment_installments": 1,
+      "payment_value": 6726.66,
+      "expected": 67.2666,
+      "delta": -66.2666
+     },
+     {
+      "__row": 41419,
+      "payment_installments": 8,
+      "payment_value": 6929.31,
+      "expected": 69.29310000000001,
+      "delta": -61.29310000000001
+     },
+     {
+      "__row": 62409,
+      "payment_installments": 1,
+      "payment_value": 6081.54,
+      "expected": 60.815400000000004,
+      "delta": -59.815400000000004
+     },
+     {
+      "__row": 91368,
+      "payment_installments": 1,
+      "payment_value": 4445.5,
+      "expected": 44.455,
+      "delta": -43.455
+     },
+     {
+      "__row": 70320,
+      "payment_installments": 5,
+      "payment_value": 4809.44,
+      "expected": 48.0944,
+      "delta": -43.0944
+     },
+     {
+      "__row": 94128,
+      "payment_installments": 1,
+      "payment_value": 4163.51,
+      "expected": 41.6351,
+      "delta": -40.6351
+     },
+     {
+      "__row": 6440,
+      "payment_installments": 8,
+      "payment_value": 4764.34,
+      "expected": 47.6434,
+      "delta": -39.6434
+     },
+     {
+      "__row": 43232,
+      "payment_installments": 10,
+      "payment_value": 4950.34,
+      "expected": 49.5034,
+      "delta": -39.5034
+     },
+     {
+      "__row": 67546,
+      "payment_installments": 8,
+      "payment_value": 4681.78,
+      "expected": 46.8178,
+      "delta": -38.8178
+     },
+     {
+      "__row": 5279,
+      "payment_installments": 1,
+      "payment_value": 3979.55,
+      "expected": 39.795500000000004,
+      "delta": -38.795500000000004
+     },
+     {
+      "__row": 34145,
+      "payment_installments": 1,
+      "payment_value": 3666.42,
+      "expected": 36.6642,
+      "delta": -35.6642
+     },
+     {
+      "__row": 4259,
+      "payment_installments": 5,
+      "payment_value": 4042.74,
+      "expected": 40.4274,
+      "delta": -35.4274
+     },
+     {
+      "__row": 69126,
+      "payment_installments": 10,
+      "payment_value": 4513.32,
+      "expected": 45.133199999999995,
+      "delta": -35.133199999999995
+     },
+     {
+      "__row": 81586,
+      "payment_installments": 1,
+      "payment_value": 3602.47,
+      "expected": 36.024699999999996,
+      "delta": -35.024699999999996
+     },
+     {
+      "__row": 64064,
+      "payment_installments": 1,
+      "payment_value": 3406.47,
+      "expected": 34.0647,
+      "delta": -33.0647
+     },
+     {
+      "__row": 47319,
+      "payment_installments": 8,
+      "payment_value": 4016.91,
+      "expected": 40.1691,
+      "delta": -32.1691
+     },
+     {
+      "__row": 83794,
+      "payment_installments": 10,
+      "payment_value": 4175.26,
+      "expected": 41.7526,
+      "delta": -31.7526
+     },
+     {
+      "__row": 79085,
+      "payment_installments": 1,
+      "payment_value": 3195.73,
+      "expected": 31.9573,
+      "delta": -30.9573
+     },
+     {
+      "__row": 38429,
+      "payment_installments": 1,
+      "payment_value": 3184.34,
+      "expected": 31.843400000000003,
+      "delta": -30.843400000000003
+     },
+     {
+      "__row": 78900,
+      "payment_installments": 1,
+      "payment_value": 3184.34,
+      "expected": 31.843400000000003,
+      "delta": -30.843400000000003
+     },
+     {
+      "__row": 80284,
+      "payment_installments": 1,
+      "payment_value": 3155.82,
+      "expected": 31.558200000000003,
+      "delta": -30.558200000000003
+     },
+     {
+      "__row": 17688,
+      "payment_installments": 8,
+      "payment_value": 3792.59,
+      "expected": 37.925900000000006,
+      "delta": -29.925900000000006
+     },
+     {
+      "__row": 79605,
+      "payment_installments": 3,
+      "payment_value": 3256.14,
+      "expected": 32.5614,
+      "delta": -29.5614
+     },
+     {
+      "__row": 50858,
+      "payment_installments": 1,
+      "payment_value": 3041.73,
+      "expected": 30.4173,
+      "delta": -29.4173
+     },
+     {
+      "__row": 59181,
+      "payment_installments": 1,
+      "payment_value": 3024.08,
+      "expected": 30.2408,
+      "delta": -29.2408
+     },
+     {
+      "__row": 40619,
+      "payment_installments": 1,
+      "payment_value": 3018.6,
+      "expected": 30.186,
+      "delta": -29.186
+     },
+     {
+      "__row": 31700,
+      "payment_installments": 1,
+      "payment_value": 3016.01,
+      "expected": 30.160100000000003,
+      "delta": -29.160100000000003
+     },
+     {
+      "__row": 99960,
+      "payment_installments": 10,
+      "payment_value": 3899.0,
+      "expected": 38.99,
+      "delta": -28.990000000000002
+     },
+     {
+      "__row": 3251,
+      "payment_installments": 5,
+      "payment_value": 3358.24,
+      "expected": 33.5824,
+      "delta": -28.5824
+     },
+     {
+      "__row": 37899,
+      "payment_installments": 1,
+      "payment_value": 2938.17,
+      "expected": 29.381700000000002,
+      "delta": -28.381700000000002
+     },
+     {
+      "__row": 73480,
+      "payment_installments": 10,
+      "payment_value": 3826.8,
+      "expected": 38.268,
+      "delta": -28.268
+     },
+     {
+      "__row": 103718,
+      "payment_installments": 10,
+      "payment_value": 3782.19,
+      "expected": 37.8219,
+      "delta": -27.8219
+     },
+     {
+      "__row": 78001,
+      "payment_installments": 1,
+      "payment_value": 2844.96,
+      "expected": 28.4496,
+      "delta": -27.4496
+     },
+     {
+      "__row": 97080,
+      "payment_installments": 10,
+      "payment_value": 3736.22,
+      "expected": 37.3622,
+      "delta": -27.3622
+     },
+     {
+      "__row": 77728,
+      "payment_installments": 4,
+      "payment_value": 3126.5,
+      "expected": 31.265,
+      "delta": -27.265
+     },
+     {
+      "__row": 9846,
+      "payment_installments": 8,
+      "payment_value": 3526.46,
+      "expected": 35.2646,
+      "delta": -27.2646
+     },
+     {
+      "__row": 42886,
+      "payment_installments": 5,
+      "payment_value": 3209.72,
+      "expected": 32.0972,
+      "delta": -27.0972
+     },
+     {
+      "__row": 29333,
+      "payment_installments": 1,
+      "payment_value": 2794.5,
+      "expected": 27.945,
+      "delta": -26.945
+     },
+     {
+      "__row": 1139,
+      "payment_installments": 1,
+      "payment_value": 2787.87,
+      "expected": 27.8787,
+      "delta": -26.8787
+     },
+     {
+      "__row": 22468,
+      "payment_installments": 1,
+      "payment_value": 2759.88,
+      "expected": 27.5988,
+      "delta": -26.5988
+     },
+     {
+      "__row": 58179,
+      "payment_installments": 1,
+      "payment_value": 2734.11,
+      "expected": 27.3411,
+      "delta": -26.3411
+     },
+     {
+      "__row": 75588,
+      "payment_installments": 1,
+      "payment_value": 2733.63,
+      "expected": 27.3363,
+      "delta": -26.3363
+     },
+     {
+      "__row": 35214,
+      "payment_installments": 1,
+      "payment_value": 2713.36,
+      "expected": 27.1336,
+      "delta": -26.1336
+     },
+     {
+      "__row": 90233,
+      "payment_installments": 1,
+      "payment_value": 2713.36,
+      "expected": 27.1336,
+      "delta": -26.1336
+     },
+     {
+      "__row": 91692,
+      "payment_installments": 8,
+      "payment_value": 3360.66,
+      "expected": 33.6066,
+      "delta": -25.6066
+     },
+     {
+      "__row": 99265,
+      "payment_installments": 1,
+      "payment_value": 2566.9,
+      "expected": 25.669,
+      "delta": -24.669
+     },
+     {
+      "__row": 29421,
+      "payment_installments": 1,
+      "payment_value": 2512.53,
+      "expected": 25.125300000000003,
+      "delta": -24.125300000000003
+     }
+    ],
+    "exception_sql": "(\"payment_installments\" IS NOT NULL AND \"payment_installments\" <> 0) AND ((\"payment_value\" IS NOT NULL) OR (\"payment_value\" IS NOT NULL) OR (\"payment_value\" IS NOT NULL) OR (\"payment_value\" IS NOT NULL) OR (\"payment_value\" IS NOT NULL)) AND NOT coalesce(abs(((0.01) * CAST(\"payment_value\" AS DOUBLE)) - CAST(\"payment_installments\" AS DOUBLE)) <= (0.99905 + 1e-07 * abs(CAST(\"payment_installments\" AS DOUBLE)) + 1e-9), false) AND NOT coalesce(abs(((0.04) * CAST(\"payment_value\" AS DOUBLE)) - CAST(\"payment_installments\" AS DOUBLE)) <= (0.9992 + 1e-07 * abs(CAST(\"payment_installments\" AS DOUBLE)) + 1e-9), false) AND NOT coalesce(abs(((0.02) * CAST(\"payment_value\" AS DOUBLE)) - CAST(\"payment_installments\" AS DOUBLE)) <= (0.9991 + 1e-07 * abs(CAST(\"payment_installments\" AS DOUBLE)) + 1e-9), false) AND NOT coalesce(abs(((0.05) * CAST(\"payment_value\" AS DOUBLE)) - CAST(\"payment_installments\" AS DOUBLE)) <= (0.99925 + 1e-07 * abs(CAST(\"payment_installments\" AS DOUBLE)) + 1e-9), false) AND NOT coalesce(abs(((0.03) * CAST(\"payment_value\" AS DOUBLE)) - CAST(\"payment_installments\" AS DOUBLE)) <= (0.99915 + 1e-07 * abs(CAST(\"payment_installments\" AS DOUBLE)) + 1e-9), false)"
+   }
+  ],
+  "modules_run": [
+   "formulas"
+  ],
+  "timings": {
+   "load_s": 0.11,
+   "profile_s": 0.072,
+   "discovery_s": 0.097,
+   "audit_s": 0.036,
+   "classes_s": 0.0,
+   "modules_s": 0.0,
+   "total_s": 0.385
+  }
+ },
+ "flows": null,
+ "logs": null,
+ "time": null,
+ "text": [],
+ "ledger": null,
+ "classes": [],
+ "unusual_rows": [],
+ "ok": true,
+ "wall_seconds": 0.5034988429999885,
+ "peak_memory_mb": 166.2890625
+}

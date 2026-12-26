@@ -1,0 +1,6 @@
+{
+ "skipped": "fewer than 3 usable numeric columns",
+ "ok": true,
+ "wall_seconds": 7.980441285999973,
+ "peak_memory_mb": 225.9609375
+}

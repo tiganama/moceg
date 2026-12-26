@@ -1,0 +1,72 @@
+name: Benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      quick:
+        description: "Synthetic suite only (no Kaggle download)"
+        type: boolean
+        default: false
+      skip_ydata:
+        description: "Skip the ydata-profiling comparison"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: benchmark
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download Kaggle datasets (the only step with internet)
+        if: ${{ !inputs.quick }}
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          pip install -q "kaggle>=1.8" six
+          mkdir -p data
+          python benchmarks/download.py --out data
+          df -h . | tail -1
+
+      - name: Build the benchmark image
+        run: docker build -f benchmarks/Dockerfile -t moceg-bench .
+
+      - name: Run benchmark on a low-spec, offline container (2 CPUs, 4 GB RAM, no network)
+        env:
+          QUICK: ${{ inputs.quick && '--quick' || '' }}
+          SKIP_YDATA: ${{ inputs.skip_ydata && '--skip-ydata' || '' }}
+        run: |
+          mkdir -p data benchmarks/results
+          chmod 777 benchmarks/results
+          docker run --rm --cpus=2 --memory=4g --memory-swap=4g --network=none \
+            -e MOCEG_MEMORY_LIMIT=2GB \
+            -v "$PWD/data:/data:ro" \
+            -v "$PWD/benchmarks/results:/app/benchmarks/results" \
+            moceg-bench python benchmarks/bench.py --data /data --out benchmarks/results $QUICK $SKIP_YDATA
+
+      - name: Commit results to benchmarks/results
+        run: |
+          git config user.name "moceg-benchmark"
+          git config user.email "moceg-benchmark@users.noreply.github.com"
+          # keep only the newest run; older ones stay in git history
+          ls -d benchmarks/results/20*/ | sort | head -n -1 | xargs -r git rm -rq --ignore-unmatch
+          ls -d benchmarks/results/20*/ | sort | head -n -1 | xargs -r rm -rf
+          git add benchmarks/results
+          git commit -m "Benchmark results $(date -u +%Y-%m-%d_%H%M) [skip ci]" || exit 0
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep $((i * 10))
+          done

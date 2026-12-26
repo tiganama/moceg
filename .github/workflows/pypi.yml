@@ -1,0 +1,59 @@
+name: Publish to PyPI (manual)
+
+# NEVER RUNS AUTOMATICALLY. An upload to PyPI is public and permanent: a version number can never
+# be uploaded twice, even after deleting it. Run it from the Actions tab only, for a version that
+# already has a GitHub Release (made by release.yml). It uploads exactly the wheel and source
+# package attached to that release, so PyPI gets the same files the release was tested with.
+#
+# Uses PyPI trusted publishing (no API token or secret is stored). One-time setup:
+#   1. pypi.org → Account → Publishing → "Add a new pending publisher" (GitHub tab):
+#        PyPI project name: moceg-analytics
+#        Owner:             tiganama
+#        Repository name:   moceg
+#        Workflow name:     pypi.yml
+#        Environment name:  pypi
+#   2. In this repository: Settings → Environments → New environment "pypi"; optionally tick
+#      "Required reviewers" and add yourself, so every upload waits for your approval.
+#   (Optional dry run: the same on test.pypi.org with environment "testpypi", then run this
+#   workflow with target "testpypi".)
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to upload, without the v (must already have a GitHub Release)"
+        required: true
+      target:
+        description: "Where to upload"
+        type: choice
+        options: [testpypi, pypi]
+        default: testpypi
+      confirm:
+        description: "Type PUBLISH to confirm a public, permanent upload"
+        required: true
+
+jobs:
+  upload:
+    if: ${{ github.event.inputs.confirm == 'PUBLISH' }}
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.target }}
+    permissions:
+      id-token: write   # trusted publishing
+      contents: read
+    steps:
+      - name: Download the release's Python files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ github.event.inputs.version }}
+        run: |
+          mkdir dist
+          gh release download "v$V" --repo "$GITHUB_REPOSITORY" --dir dist \
+            --pattern "moceg_analytics-$V-py3-none-any.whl" --pattern "moceg_analytics-$V.tar.gz"
+          ls -la dist
+          test "$(ls dist | wc -l)" = 2
+      - name: Check the files
+        run: |
+          pip install twine && twine check --strict dist/*
+          unzip -p dist/*.whl '*.dist-info/METADATA' | grep -E "^(Name|Version|License-Expression):"
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: ${{ github.event.inputs.target == 'testpypi' && 'https://test.pypi.org/legacy/' || 'https://upload.pypi.org/legacy/' }}

@@ -1,0 +1,7443 @@
+{
+ "seconds": 21.93687369899999,
+ "summary": "netflix_titles: 8,807 rows, 12 columns\nColumn roles: id: show_id; flag: type; text: title, director, cast, country, listed_in, description; datetime: date_added; measure: release_year; category: rating, duration\nText description: 160 templates cover 87.19% of rows, 320 parties found in the text\n    25.89%  {text}, {text}\n    13.27%  {text}\n     8.13%  {text}, {text}, {text}\n     4.25%  {text}, {text}-{text}\n     4.11%  {text}-{text}\n     3.59%  {text}-{text}, {text}\n     1.85%  {text}, {text}, {text}, {text}\n     1.26%  {text}-{text}-{text}\nText cast: 160 templates cover 94.63% of rows, 1,635 parties found in the text\n    15.02%  {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}\n    12.54%  {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}\n    10.75%  {text}\n     6.88%  {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}\n     6.51%  {text}, {text}, {text}, {text}, {text}, {text}\n     6.41%  {text}, {text}, {text}, {text}, {text}, {text}, {text}\n     4.74%  {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}\n     3.98%  {text}, {text}, {text}, {text}, {text}\nText title: 90 templates cover 98.29% of rows, 975 parties found in the text\n    65.33%  {text}\n    12.79%  {text}: {text}\n     7.24%  THE {code} {text}\n     1.89%  {text} {n}\n     1.27%  {text} & {text}\n     1.15%  {text}-{text}\n     0.85%  {n} {text}\n     0.75%  {text}, {text}\nClasses of country: 4 learned from 748 entities (behaviour only); 0 fit no class\n   class 1: 432 entities, 566 rows: low weekend share, mostly Movie\n   class 2: 120 entities, 155 rows: high weekend share, mostly Movie\n   class 3: 112 entities, 145 rows: rarely Movie, mostly TV Show\n   class 4: 84 entities, 7,110 rows: many type values, many rating values\nUnusual amounts for their type: 275 rows\nTime (date_added): 2008-01-01 00:00:00 to 2021-09-25 00:00:00, 3303 missing days, 10 unusual days\nDone in 21.92s",
+ "report": {
+  "dataset": "netflix_titles",
+  "rows": 8807,
+  "columns": 12,
+  "roles": {
+   "id": [
+    "show_id"
+   ],
+   "flag": [
+    "type"
+   ],
+   "text": [
+    "title",
+    "director",
+    "cast",
+    "country",
+    "listed_in",
+    "description"
+   ],
+   "datetime": [
+    "date_added"
+   ],
+   "measure": [
+    "release_year"
+   ],
+   "category": [
+    "rating",
+    "duration"
+   ]
+  },
+  "formulas": [],
+  "modules_run": [
+   "text",
+   "classes",
+   "time"
+  ],
+  "timings": {
+   "load_s": 0.249,
+   "profile_s": 0.116,
+   "discovery_s": 0.001,
+   "audit_s": 0.0,
+   "classes_s": 0.592,
+   "modules_s": 0.604,
+   "total_s": 21.924
+  }
+ },
+ "flows": null,
+ "logs": null,
+ "time": {
+  "column": "date_added",
+  "first_day": "2008-01-01 00:00:00",
+  "last_day": "2021-09-25 00:00:00",
+  "active_days": 1714,
+  "span_days": 5017,
+  "missing_days": 3303,
+  "unusual_days": [
+   {
+    "day": "2020-01-01 00:00:00",
+    "rows": 110
+   },
+   {
+    "day": "2019-11-01 00:00:00",
+    "rows": 91
+   },
+   {
+    "day": "2018-03-01 00:00:00",
+    "rows": 75
+   },
+   {
+    "day": "2019-12-31 00:00:00",
+    "rows": 74
+   },
+   {
+    "day": "2018-10-01 00:00:00",
+    "rows": 71
+   },
+   {
+    "day": "2019-10-01 00:00:00",
+    "rows": 62
+   },
+   {
+    "day": "2021-07-01 00:00:00",
+    "rows": 60
+   },
+   {
+    "day": "2018-11-01 00:00:00",
+    "rows": 60
+   },
+   {
+    "day": "2021-09-01 00:00:00",
+    "rows": 56
+   },
+   {
+    "day": "2018-01-01 00:00:00",
+    "rows": 55
+   }
+  ],
+  "median_rows_per_day": 3.0,
+  "by_weekday": [
+   {
+    "weekday": 1,
+    "n_rows": 851.0
+   },
+   {
+    "weekday": 2,
+    "n_rows": 1197.0
+   },
+   {
+    "weekday": 3,
+    "n_rows": 1288.0
+   },
+   {
+    "weekday": 4,
+    "n_rows": 1396.0
+   },
+   {
+    "weekday": 5,
+    "n_rows": 2498.0
+   },
+   {
+    "weekday": 6,
+    "n_rows": 816.0
+   },
+   {
+    "weekday": 7,
+    "n_rows": 751.0
+   }
+  ]
+ },
+ "text": [
+  {
+   "column": "description",
+   "rows": 8807,
+   "distinct_values": 8702,
+   "templates_learned": 1056,
+   "templates_applied": 160,
+   "rows_matched": 7679,
+   "rows_unmatched": 1128,
+   "coverage_pct": 87.19,
+   "learned_from_rows": 8807,
+   "parties_found": 320,
+   "rows_with_party": 574,
+   "templates": [
+    {
+     "id": 1,
+     "template": "{text}, {text}",
+     "rows": 2280,
+     "share_pct": 25.888,
+     "examples": [
+      "MULTIPLE WOMEN REPORT THEIR HUSBANDS AS MISSING BUT WHEN IT APPEARS THEY ARE LOOKING FOR THE SAME MAN, A POLICE OFFICER TRACES THEIR CRYPTIC CONNECTION.",
+      "A SCHEMING MATRIARCH PLOTS TO CUT OFF HER DISABLED STEPSON AND HIS WIFE FROM THE FAMILY FORTUNE, CREATING A DIVISION WITHIN THE CLAN."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 2262,
+       "recurring_values": [
+        [
+         "IN THIS DOCUMENTARY",
+         6
+        ],
+        [
+         "MULTIPLE WOMEN REPORT THEIR HUSBANDS AS MISSING BUT WHEN IT APPEARS THEY ARE LOOKING FOR THE SAME MAN",
+         3
+        ],
+        [
+         "DURING WORLD WAR II",
+         3
+        ],
+        [
+         "TO AVENGE HIS FATHER'S DEATH",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 2273,
+       "recurring_values": [
+        [
+         "A POLICE OFFICER TRACES THEIR CRYPTIC CONNECTION.",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "template": "{text}",
+     "rows": 1169,
+     "share_pct": 13.274,
+     "examples": [
+      "SECRETS BUBBLE TO THE SURFACE AFTER A SENSUAL ENCOUNTER AND AN UNFORESEEN CRIME ENTANGLE TWO FRIENDS AND A WOMAN CAUGHT BETWEEN THEM.",
+      "THE GREAT DOG DEMON BEAQUEATHED ONE OF THE THREE SWORDS OF THE FANG TO EACH OF HIS TWO SONS. NOW THE EVIL POWER OF THE THIRD SWORD HAS BEEN AWAKENED."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 1167,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "template": "{text}, {text}, {text}",
+     "rows": 716,
+     "share_pct": 8.13,
+     "examples": [
+      "PARANORMAL ACTIVITY AT A LUSH, ABANDONED PROPERTY ALARMS A GROUP EAGER TO REDEVELOP THE SITE, BUT THE EERIE EVENTS MAY NOT BE AS UNEARTHLY AS THEY THINK.",
+      "AFTER DEVASTATING TERROR ATTACKS IN NORWAY, A YOUNG SURVIVOR, GRIEVING FAMILIES AND THE COUNTRY RALLY FOR JUSTICE AND HEALING. BASED ON A TRUE STORY."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 771,
+       "recurring_values": [
+        [
+         "PARANORMAL ACTIVITY AT A LUSH",
+         4
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 770,
+       "recurring_values": [
+        [
+         "ABANDONED PROPERTY ALARMS A GROUP EAGER TO REDEVELOP THE SITE",
+         4
+        ],
+        [
+         "HOWEVER",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 772,
+       "recurring_values": [
+        [
+         "BUT THE EERIE EVENTS MAY NOT BE AS UNEARTHLY AS THEY THINK.",
+         4
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "template": "{text}, {text}-{text}",
+     "rows": 374,
+     "share_pct": 4.247,
+     "examples": [
+      "A BAKER BY DAY AND DEMON FIGHTER BY NIGHT, A REINCARNATED DEITY MUST JOG HIS AMNESIAC LOVER'S MEMORY OF THEIR MILLENNIUM-LONG ROMANCE.",
+      "A BANK ROBBER JOINS A PLOT TO COMMIT ONE FINAL, HISTORIC HEIST BEFORE THE GOVERNMENT TURNS ON A MIND-ALTERING SIGNAL THAT WILL END ALL CRIMINAL BEHAVIOR."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 374,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 351,
+       "recurring_values": [
+        [
+         "AN EX",
+         5
+        ],
+        [
+         "A SELF",
+         4
+        ],
+        [
+         "A ONCE",
+         4
+        ],
+        [
+         "A SMALL",
+         3
+        ],
+        [
+         "FAST",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 369,
+       "recurring_values": [
+        [
+         "DISCOVERY.",
+         5
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "template": "{text}-{text}",
+     "rows": 362,
+     "share_pct": 4.11,
+     "examples": [
+      "A BILLIONAIRE'S DAUGHTER FAKES A RELATIONSHIP WITH A CASH-STRAPPED BOXER IN ORDER TO COERCE HER PARENTS INTO LETTING HER PURSUE HER CULINARY DREAMS.",
+      "A BOOZY EX-COP TURNED HIT MAN THINKS HE'S LOSING HIS MARBLES WHEN A CARTOON UNICORN ONLY HE CAN SEE URGES HIM TO RESCUE A GIRL KIDNAPPED BY SANTA."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 353,
+       "recurring_values": [
+        [
+         "AN EX",
+         5
+        ],
+        [
+         "A SMALL",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 361,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "template": "{text}-{text}, {text}",
+     "rows": 316,
+     "share_pct": 3.588,
+     "examples": [
+      "AN ASPIRING MUSICIAN BATTLES AGE-OLD CASTE DIVIDES TO BE ABLE TO LEARN THE ART OF A CLASSICAL INSTRUMENT FROM A TRADITIONALIST, VETERAN PERCUSSIONIST.",
+      "A BIG-HEARTED GIRL HELPS HER FUZZLY FRIENDS WHO LIVE IN HER FAMILY'S HOTEL WITH EXPLORING FEELINGS, FIXING MISHAPS AND EMBRACING THEIR SPECIAL QUIRKS."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 298,
+       "recurring_values": [
+        [
+         "AN EX",
+         6
+        ],
+        [
+         "A HIGH",
+         3
+        ],
+        [
+         "A SMALL",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 310,
+       "recurring_values": [
+        [
+         "DAY INTERVIEWS",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 315,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "template": "{text}, {text}, {text}, {text}",
+     "rows": 163,
+     "share_pct": 1.851,
+     "examples": [
+      "AS A PSYCHOLOGY PROFESSOR FACES ALZHEIMER'S, HIS DAUGHTER AND HER THREE CLOSE FEMALE FRIENDS EXPERIENCE ROMANCE, MARRIAGE, HEARTBREAK AND TRAGEDY.",
+      "TWO QUIRKY CATS, OLLIE AND MOON, AND THEIR FRIEND STANLEY THE SNAIL TRAVEL THE WORLD, SOLVING EVERYDAY PROBLEMS AND LEARNING ABOUT DIFFERENT CULTURES."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 159,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 161,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 160,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 161,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "template": "{text}-{text}-{text}",
+     "rows": 111,
+     "share_pct": 1.26,
+     "examples": [
+      "A BIG-DREAMING DONKEY ESCAPES HIS MENIAL EXISTENCE AND BEFRIENDS SOME FREE-SPIRITED ANIMAL PALS IN THIS IMAGINATIVE RETELLING OF THE NATIVITY STORY.",
+      "A BY-THE-BOOK POLICE CAPTAIN AND A BRASH YOUNG DETECTIVE MUST TEAM UP TO TAKE ON THE SUPERNATURAL WHEN STRANGE FORCES BEGIN TO WREAK HAVOC ON DAKAR."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 108,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 81,
+       "recurring_values": [
+        [
+         "THE",
+         8
+        ],
+        [
+         "IN",
+         7
+        ],
+        [
+         "TO",
+         6
+        ],
+        [
+         "TURNED",
+         4
+        ],
+        [
+         "AND",
+         4
+        ],
+        [
+         "FOR",
+         3
+        ],
+        [
+         "YEAR",
+         3
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 110,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "template": "{text}, {text} \u2013 {text}",
+     "rows": 88,
+     "share_pct": 0.999,
+     "examples": [
+      "A COUPLE AND THEIR YOUNG DAUGHTER ARE HAUNTED BY A PARANORMAL, MALICIOUS PRESENCE \u2013 WHICH IS SOON LINKED TO A TEMPLE AND A SERIES OF ABORTIONS.",
+      "A FEARED CRITIC, AN ICY GALLERY OWNER AND AN AMBITIOUS ASSISTANT SNAP UP A RECENTLY DECEASED ARTIST'S STASH OF PAINTINGS \u2013 WITH DIRE CONSEQUENCES."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 88,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 88,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 88,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "template": "{text}, {text}-{text}, {text}",
+     "rows": 85,
+     "share_pct": 0.965,
+     "examples": [
+      "AS A SERIES OF MURDERS HIT CLOSE TO HOME, A VIDEO GAME DESIGNER WITH POST-TRAUMATIC STRESS MUST CONFRONT HER DEMONS, OR RISK BECOMING THEIR VICTIM.",
+      "FROM CONTROVERSIAL CARTOONIST TO POWERFUL MUMBAI POLITICIAN, THIS BIOPIC MAPS THE METEORIC RISE OF FAR-RIGHT SHIV SENA PARTY FOUNDER, BAL THACKERAY."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 83,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 81,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 83,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 83,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "template": "{text}, {text}-{text}-{text}",
+     "rows": 81,
+     "share_pct": 0.92,
+     "examples": [
+      "A COMPLICATED, ONE-SIDED SECRET ATTRACTION SENDS RIPPLES THROUGH THE LIVES OF A MILD-MANNERED STUDENT AND HER DASHING CLASSMATE.",
+      "A DESPERATE MAN ATTEMPTS TO BURGLARIZE THE HOME OF A WEALTHY WOMAN, BUT FINDS HIMSELF FACE-TO-FACE WITH A CREW OF ARMED ROBBERS WHO HAVE THE SAME IDEA."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 82,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 78,
+       "recurring_values": [
+        [
+         "AN EX",
+         4
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 61,
+       "recurring_values": [
+        [
+         "IN",
+         8
+        ],
+        [
+         "TO",
+         6
+        ],
+        [
+         "AND",
+         5
+        ],
+        [
+         "THE",
+         3
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 82,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 74,
+     "template": "IN {code} {text}, {text}, {text}",
+     "rows": 74,
+     "share_pct": 0.84,
+     "examples": [
+      "IN 1890S MALACCA, LI LAN FINDS HERSELF IN THE AFTERLIFE AND BECOMES MIRED IN A MYSTERY LINKED TO THE SINISTER, DECEASED SON OF A WEALTHY FAMILY.",
+      "IN 1920S MADRID, FOUR WOMEN AT THE NATIONAL TELEPHONE COMPANY RING IN REVOLUTION AS THEY MANAGE ROMANCE, FRIENDSHIP AND THE MODERN WORKPLACE."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{code}",
+       "distinct_in_sample": 5,
+       "recurring_values": [
+        [
+         "1980S",
+         3
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 8,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 8,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 8,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "template": "{text}, {text}, {text}-{text}",
+     "rows": 70,
+     "share_pct": 0.795,
+     "examples": [
+      "A CHILDISH IDIOT TRAPPED IN AN ADULT'S BODY, SCHOOLTEACHER DAN HATES HIS JOB, HATES HIS GIRLFRIEND-LESS LIFE AND HAS GOOD REASON TO FEAR HIS DAD.",
+      "A DOCUMENTARY FILMMAKER CHRONICLES THE LIFE AND TIMES OF HIS MOTHER, FRANCA SOZZANI, THE EDITOR OF ITALIAN VOGUE AND A FASHION-WORLD PROVOCATEUR."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 70,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 70,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 68,
+       "recurring_values": [
+        [
+         "HARD",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 65,
+       "recurring_values": [
+        [
+         "UP SPECIAL.",
+         6
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 13,
+     "template": "{text}-{text}, {text}, {text}",
+     "rows": 70,
+     "share_pct": 0.795,
+     "examples": [
+      "A JUST-MARRIED COUPLE MOVES INTO THEIR NEW HOME, FINDING THEMSELVES AT WAR WITH THE KIDS NEXT DOOR, WHO SEEM DETERMINED TO MAKE THEIR LIVES MISERABLE.",
+      "A LOW-LEVEL DRUG DEALER DECIDES TO MOVE UP THE RANKS OF THE ILLEGAL NARCOTICS TRADE IN DARNDALE, DUBLIN, PUTTING HIM AND HIS GANG ON A VIOLENT PATH."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 70,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 70,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 70,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 70,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "template": "{text}, {text}\u2019{text}",
+     "rows": 67,
+     "share_pct": 0.761,
+     "examples": [
+      "AFTER GROWING UP ENDURING CRITICISM FROM HIS FATHER, A YOUNG MAN FINDS HIS WORLD SHAKEN UPON LEARNING HE WAS SWITCHED AT BIRTH WITH A MILLIONAIRE\u2019S SON.",
+      "AS A WOMAN SCOURS HYDERABAD FOR HER MISSING HUSBAND, SHE BECOMES ENTANGLED IN A CONSPIRACY THAT SUGGESTS THERE\u2019S MORE TO THE MYSTERY THAN MEETS THE EYE."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 65,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 65,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 65,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 15,
+     "template": "{text} {n} {text}, {text}",
+     "rows": 60,
+     "share_pct": 0.681,
+     "examples": [
+      "A 2014 OSCAR NOMINEE FOR BEST DOCUMENTARY FEATURE, THIS FILM EXPLORES THE SYMBIOTIC RELATIONSHIP OF ARTISTS USHIO AND NORIKO SHINOHARA.",
+      "A DETECTIVE TRACKS WHAT SEEMS TO BE A KILLER WITH A TASTE FOR DISMEMBERMENT IN 1827 LONDON, BUT THE CASE LEADS IN A FAR MORE TERRIFYING DIRECTION."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 52,
+       "recurring_values": [
+        [
+         "IN",
+         6
+        ],
+        [
+         "AFTER",
+         4
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 49,
+       "recurring_values": [
+        [
+         "30",
+         5
+        ],
+        [
+         "2014",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 57,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 60,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "template": "{text}-{text}-{text}, {text}",
+     "rows": 57,
+     "share_pct": 0.647,
+     "examples": [
+      "A BRIGHT AND SPIRITED SEVEN-YEAR-OLD GIRL USES HER VIVID, DREAMLIKE IMAGINATION TO NAVIGATE EVERYDAY ADVENTURES ALONGSIDE HER REAL AND IMAGINARY BFFS.",
+      "A DISILLUSIONED DELHI WIFE AND HER NEW-IN-TOWN COUSIN NAVIGATE DAMNING SECRETS, DREAMS AND THEIR THORNY DYNAMIC ON THEIR RESPECTIVE ROADS TO FREEDOM."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 57,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 33,
+       "recurring_values": [
+        [
+         "IN",
+         9
+        ],
+        [
+         "TO",
+         7
+        ],
+        [
+         "YEAR",
+         4
+        ],
+        [
+         "AND",
+         4
+        ],
+        [
+         "THE",
+         3
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 54,
+       "recurring_values": [
+        [
+         "LAW",
+         4
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 57,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "template": "{text}\u2019S {text}, {text}",
+     "rows": 54,
+     "share_pct": 0.613,
+     "examples": [
+      "A CAREFREE RACING ENTHUSIAST\u2019S WOMANIZING WAYS END WHEN HE MEETS THE GIRL OF HIS DREAMS, BUT THEIR NEWFOUND PEACE IS DISRUPTED BY A DANGEROUS KILLER.",
+      "A COUPLE\u2019S CAUSTIC, INCREASINGLY JARRING INTERACTIONS OVER A MUMBAI EVENING STRAIN THEIR RELATIONSHIP UNTIL IT THREATENS TO BREAK AT ITS FRAYING SEAMS."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 59,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "S {text}",
+       "distinct_in_sample": 58,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 60,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 18,
+     "template": "{text}\u2019S {text}",
+     "rows": 53,
+     "share_pct": 0.602,
+     "examples": [
+      "A BRILLIANT BUT CLUMSY HIGH SCHOOL SENIOR VOWS TO GET INTO HER LATE FATHER\u2019S ALMA MATER BY TRANSFORMING HERSELF AND A MISFIT SQUAD INTO DANCE CHAMPIONS.",
+      "A CASE OF WRITER\u2019S BLOCK INSPIRES A YOUNG NOVELIST TO RETURN HOME TO NEW YORK CITY AND RECONNECT WITH HIS ENGAGED EX AND HIS BOHEMIAN PARENTS."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 54,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "S {text}",
+       "distinct_in_sample": 56,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 19,
+     "template": "{text} \u2013 {text}",
+     "rows": 49,
+     "share_pct": 0.556,
+     "examples": [
+      "A COLLEGE STUDENT WITH PSYCHIC ABILITIES TAKES IN AN AMNESIAC GHOST AS HIS ROOMMATE \u2013 WHO ENDS UP HELPING HIM HUNT DOWN SPOOKY SPIRITS.",
+      "A DATING COUPLE IS FORCED TO SPEND THEIR FIRST CHRISTMAS TOGETHER VISITING EACH OF THEIR FOUR DIVORCED PARENTS \u2013 IN A SINGLE DAY."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 49,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 49,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 20,
+     "template": "{text}-{text}, {text}-{text}",
+     "rows": 46,
+     "share_pct": 0.522,
+     "examples": [
+      "A HALF-HUMAN, HALF-VAMPIRE TEEN MUST PREPARE FOR CLASS AND HER DESTINY AS THE PROTECTOR OF MORTAL VAMPIRES AGAINST THEIR VICIOUS IMMORTAL COUNTERPARTS.",
+      "A MAN'S INABILITY TO CONQUER HIS PERSONAL INSECURITIES AND DISTRUST OF OTHER PEOPLE LEADS TO PROBLEMS WITH HIS ON-AGAIN, OFF-AGAIN WIFE AND THEIR SON."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 46,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 46,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 46,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 46,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "template": "{text}, {text} \u2014 {text}",
+     "rows": 41,
+     "share_pct": 0.466,
+     "examples": [
+      "A MYSTERIOUS GAME SENDS TWO BROTHERS FLYING INTO SPACE, WHERE THEY MUST REACH THE PLANET ZATHURA \u2014 OR BE TRAPPED IN GALACTIC LIMBO FOREVER.",
+      "A TOLL BOOTH OPERATOR'S MUNDANE LIFE IS UPENDED WHEN HE'S REASSIGNED TO A REMOTE SPOT, WHERE HE FINDS INTRIGUING STRANGERS \u2014 AND A NEW SIDE TO HIMSELF."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 41,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 41,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 41,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "template": "{text}, {text} {n} {text}",
+     "rows": 40,
+     "share_pct": 0.454,
+     "examples": [
+      "A MAN RETURNS HOME AFTER BEING RELEASED FROM A PSYCHIATRIC HOSPITAL, WHERE HE'D BEEN CONFINED SINCE AGE 12 FOR MURDERING HIS MOTHER AND HER LOVER.",
+      "A YOUNG WOMAN TRACKS DOWN THE OLDER MAN WHO PREYED ON HER AS A CHILD, FORCING THEM BOTH TO CONFRONT THE DAMAGE DONE BY WHAT HAPPENED 15 YEARS EARLIER."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 40,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 40,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 32,
+       "recurring_values": [
+        [
+         "15",
+         3
+        ],
+        [
+         "30",
+         3
+        ],
+        [
+         "10",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 40,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 23,
+     "template": "{text} {n}, {text}",
+     "rows": 35,
+     "share_pct": 0.397,
+     "examples": [
+      "A SEX THERAPIST WITH PITUITARY ISSUES FINALLY GETS TO EXPERIENCE PUBERTY IN ALL ITS GLORY AT AGE 30, WHEN AN OPERATION UNLEASHES HIS RAGING HORMONES.",
+      "A STREET VENDOR'S SIMPLE LIFE IS TURNED UPSIDE DOWN AFTER THE EGYPTIAN REVOLUTION OF 2011, FORCING HIM TO CONTEND WITH CRIMINALS AND COPS ALIKE."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 23,
+       "recurring_values": [
+        [
+         "IN",
+         13
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 30,
+       "recurring_values": [
+        [
+         "1994",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 36,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 24,
+     "template": "{text} {n} {text}",
+     "rows": 34,
+     "share_pct": 0.386,
+     "examples": [
+      "A DETECTIVE FINDS HIMSELF 30 YEARS IN THE FUTURE AND MUST SOLVE A STRING OF GRISLY CRIMES BEFORE HE CAN RETURN TO THE PAST.",
+      "A FAMILY OF PARSI MUSICIANS COLLECTIVELY WORKS FOR OVER 60 YEARS SCORING THE ORCHESTRAL SOUNDTRACKS FOR SOME OF BOLLYWOOD'S MOST MEMORABLE FILMS."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 34,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 28,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 34,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 25,
+     "template": "{text} \u2013 {text} \u2013 {text}",
+     "rows": 31,
+     "share_pct": 0.352,
+     "examples": [
+      "A BOY AND HIS BEST FRIEND \u2013 HIS NEWLY DETACHED BUTT \u2013 EMBARK ON WACKY ADVENTURES IN A WORLD WHERE HUMANS AND THEIR BUTTS LIVE SIDE BY SIDE.",
+      "A BOY WITH A HEARING AND SPEECH IMPAIRMENT \u2013 AND EXTRAORDINARY ATHLETIC ABILITY \u2013 CHASES HIS LIFELONG DREAM OF PLAYING CRICKET FOR INDIA."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 31,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 31,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 31,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 26,
+     "template": "{text}, {text} \u2013 {text} \u2013 {text}",
+     "rows": 29,
+     "share_pct": 0.329,
+     "examples": [
+      "AFTER A PRANK GOES SIDEWAYS, THREE BUDDIES FIND THEIR RELATIONSHIPS  \u2013 WITH WOMEN AND EACH OTHER \u2013 TESTED IN UNEXPECTED WAYS.",
+      "AFTER AN AMBUSH LEAVES HIS PARTNER DEAD, DRUG DEALER MANUEL RELUCTANTLY TEAMS UP WITH CHILDHOOD FRIEND DRISS \u2013 NOW A COP \u2013 TO HUNT DOWN THE CULPRITS."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 29,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 29,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 29,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 29,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 27,
+     "template": "{text} {code} {text}, {text}",
+     "rows": 28,
+     "share_pct": 0.318,
+     "examples": [
+      "A STUDENT AND A RETICENT TEEN FIRST MEET AT A BAKERY IN THE 1990S AND TRY TO FIND EACH OTHER THROUGH THE YEARS, AS FATE KEEPS PULLING THEM APART.",
+      "AFTER REACHING HIS 40TH BIRTHDAY, AN EGOTISTICAL BUSINESSMAN KICKS OFF HIS MIDLIFE CRISIS BY DECIDING TO SECURE A MISTRESS."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [
+        [
+         "IN",
+         8
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{code}",
+       "distinct_in_sample": 17,
+       "recurring_values": [
+        [
+         "1970S",
+         5
+        ],
+        [
+         "1950S",
+         4
+        ],
+        [
+         "1930S",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 27,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 28,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 28,
+     "template": "{text} \"{text}\" {text}",
+     "rows": 25,
+     "share_pct": 0.284,
+     "examples": [
+      "A DOCUMENTARY ON WHY AND HOW \"MONEY HEIST\" SPARKED A WAVE OF ENTHUSIASM AROUND THE WORLD FOR A LOVABLE GROUP OF THIEVES AND THEIR PROFESSOR.",
+      "A GAME OF \"TRUTH OR DARE\" AMONG COLLEGE FRIENDS ON SPRING BREAK TURNS DEADLY WHEN A DEMON SEEMS DETERMINED TO USE IT TO KILL THEM ALL."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 25,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 24,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 25,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "template": "{text} \u2014 {text}",
+     "rows": 24,
+     "share_pct": 0.273,
+     "examples": [
+      "A BUDDING POLITICIAN HAS DEVIOUS PLANS TO RISE IN THE RANKS \u2014 UNTIL AN UNEXPECTED NEW PRESENCE BEGINS TO INTERFERE WITH HIS EVERY CROOKED MOVE.",
+      "A BOY'S SUPERHERO DREAMS COME TRUE WHEN HE FINDS FIVE POWERFUL COSMIC STONES. BUT SAVING THE DAY IS HARDER THAN HE IMAGINED \u2014 AND HE CAN'T DO IT ALONE."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 24,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 24,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 31,
+     "template": "{text} {code} {text}",
+     "rows": 23,
+     "share_pct": 0.261,
+     "examples": [
+      "A BLEND OF THE ROYAL FAMILY'S INTIMATE RECOLLECTIONS AND RARELY SEEN HOME MOVIES PAYS TRIBUTE TO QUEEN ELIZABETH II ON THE EVE OF HER 90TH BIRTHDAY.",
+      "A CRASH COURSE ON THE TURBULENCE OF BEING A TEEN IS ALWAYS ON THE SCHEDULE FOR THE STUDENTS AT HARTLEY HIGH SCHOOL IN THIS 1990S SERIES SET IN SYDNEY."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 23,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{code}",
+       "distinct_in_sample": 19,
+       "recurring_values": [
+        [
+         "1980S",
+         3
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 22,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 32,
+     "template": "{text}, {text}, {text}, {text}, {text}",
+     "rows": 23,
+     "share_pct": 0.261,
+     "examples": [
+      "A TEAM OF MINSTRELS, INCLUDING A MONKEY, CAT AND DONKEY, NARRATE FOLKTALES FROM THE INDIAN REGIONS OF RAJASTHAN, KERALA AND PUNJAB.",
+      "ABANDONED IN A PARK BY THEIR FATHER, AMAR, AKBAR AND ANTHONY GROW UP INDEPENDENTLY AND HAVE NO KNOWLEDGE OF ONE ANOTHER. THEY'RE REUNITED AS ADULTS WHEN, BY COINCIDENCE, THEY ALL GIVE BLOOD AT THE SAME HOSPITAL."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 23,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 23,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 23,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 23,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 23,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 33,
+     "template": "{text} \"{text}\" {text}, {text}",
+     "rows": 22,
+     "share_pct": 0.25,
+     "examples": [
+      "A BROODING AMERICAN UNABLE TO COPE WITH PERSONAL CRISIS TRAVELS TO \"SUICIDE FOREST\" NEAR MOUNT FUJI, WHERE HE MEETS A FELLOW LOST WANDERER.",
+      "A DIRECTOR AND A COMEDIAN WANT TO SHOOT THE \"COMEDY OF THE FUTURE\" AND MAKE CINEMA HISTORY, BUT SOON RUN OUT OF RESOURCES AND RUN INTO MISSION CREEP."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 22,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 22,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 22,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 29,
+     "template": "{text} {n} {text}, {text}, {text}",
+     "rows": 20,
+     "share_pct": 0.227,
+     "examples": [
+      "AFTER 10 YEARS AWAY FROM HER FAMILY, KRISHA RETURNS FOR THANKSGIVING, BUT BITTER GRUDGES AND TROUBLING ADDICTIONS THREATEN TO RUIN THE EVENT.",
+      "AFTER 15 YEARS IN FRANCE, KAMAL RETURNS TO HIS NATIVE BEIRUT AND REASSEMBLES HIS DANCE CREW, STRIVING TO MODERNIZE TRADITIONAL DABKE ROUTINES."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [
+        [
+         "IN",
+         5
+        ],
+        [
+         "AFTER",
+         3
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 21,
+       "recurring_values": [
+        [
+         "15",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 25,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 25,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 25,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 34,
+     "template": "{text}, {text}' {text}",
+     "rows": 20,
+     "share_pct": 0.227,
+     "examples": [
+      "A VETERAN COP FORMS AN AGENCY DEDICATED TO SOLVING COLD CASES, INCLUDING THOSE RELATED TO THE TEAM MEMBERS' OWN PAINFUL AND MYSTERIOUS PASTS.",
+      "AFTER HER DAUGHTER UNWITTINGLY RELEASES A MALEVOLENT SPIRIT IN THEIR HOUSE IN LONDON, A WOMAN ENLISTS THE WARRENS' HELP TO CONFRONT THE EVIL PRESENCE."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 20,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 20,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 20,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 35,
+     "template": "{text}-{text}-{text}-{text}",
+     "rows": 19,
+     "share_pct": 0.216,
+     "examples": [
+      "THIS EDUCATIONAL SERIES FOR TINY TOTS FEATURES A TOE-TAPPING SPIN ON NURSERY RHYMES WITH UPBEAT TUNES AND A DIVERSE SET OF EASY-TO-FOLLOW LESSONS.",
+      "A BATTLE-SCARRED SPECIAL OPS MILITARY VET JOINS A CIA-FUNDED ASSIGNMENT TO TAKE DOWN A RUSSIAN TERRORIST AND HIS TRIGGER-HAPPY COMRADES."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 18,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 13,
+       "recurring_values": [
+        [
+         "AND",
+         4
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 18,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 18,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 36,
+     "template": "{text} {n}-YEAR-OLD {text}",
+     "rows": 18,
+     "share_pct": 0.204,
+     "examples": [
+      "A 14-YEAR-OLD TAKES OWNERSHIP OF A TOY COMPANY AND HIRES A GROUP OF HIS FRIENDS TO HELP HIM CREATE AMAZING NEW TOYS.",
+      "A 15-YEAR-OLD GIRL WITH AUTISM ATTEMPTS TO WRITE A MYSTERY NOVEL BASED ON HER HUNT FOR THE KILLER OF A NEIGHBORHOOD CAT."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [
+        [
+         "A",
+         5
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 15,
+       "recurring_values": [
+        [
+         "11",
+         4
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "OLD {text}",
+       "distinct_in_sample": 17,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 39,
+     "template": "{text}-{text}, {text}, {text}, {text}",
+     "rows": 18,
+     "share_pct": 0.204,
+     "examples": [
+      "ALEX TREBEK HOSTS ONE OF TV'S LONGEST-RUNNING GAME SHOWS, WHERE A TRIO OF PLAYERS BUZZ IN WITH THEIR KNOWLEDGE OF HISTORY, ARTS, POP CULTURE AND MORE.",
+      "AT THE COMIC STRIP'S FIRST ARABIC STAND-UP SHOW, WONHO CHUNG RATCHETS UP THE LAUGHS BY TACKLING UNIQUE NAMES, LIFE IN JORDAN, ACCENTS AND MORE."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 18,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 18,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 18,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 18,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 38,
+     "template": "{text}, {text} {n}-YEAR-OLD {text}",
+     "rows": 17,
+     "share_pct": 0.193,
+     "examples": [
+      "AFTER AN ENCOUNTER WITH AN ENGINEER WORKING THE NIGHT SHIFT FOR THE CITY TRAIN, A 30-YEAR-OLD WOMAN STRUGGLES AGAINST ALL ODDS TO PURSUE TRUE LOVE.",
+      "AFTER DISCOVERING A PAIR OF YOUNG GHOSTS, A NEBBISH 11-YEAR-OLD AGREES TO HELP THE SIBLING SPIRITS SOLVE THE MYSTERY SURROUNDING THEIR DEMISE."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 18,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 13,
+       "recurring_values": [
+        [
+         "A",
+         5
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 12,
+       "recurring_values": [
+        [
+         "11",
+         3
+        ],
+        [
+         "14",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "OLD {text}",
+       "distinct_in_sample": 17,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 40,
+     "template": "{text}, {text}-{text}, {text}, {text}",
+     "rows": 17,
+     "share_pct": 0.193,
+     "examples": [
+      "A GIRL, A DOG AND HER BEST PAL SET OUT TO SAVE A MOUNTAIN FROM A GOLD-HUNGRY CORPORATION. BUT THE KEY LIES CLOSER TO HOME, WITH HER SIDEKICK PUP, XICO.",
+      "AI, A YOUNG HALF-DEMON WHO HAS ESCAPED FROM HORAI ISLAND TO TRY TO HELP HER PEOPLE, RETURNS WITH POTENTIAL SAVIORS INUYASHA, SESSHOMARU AND KIKYO."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 17,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "column": "cast",
+   "rows": 7982,
+   "distinct_values": 7577,
+   "templates_learned": 563,
+   "templates_applied": 160,
+   "rows_matched": 7553,
+   "rows_unmatched": 429,
+   "coverage_pct": 94.63,
+   "learned_from_rows": 7982,
+   "parties_found": 1635,
+   "rows_with_party": 2102,
+   "templates": [
+    {
+     "id": 1,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}",
+     "rows": 1199,
+     "share_pct": 15.021,
+     "examples": [
+      "SAMANTHA RUTH PRABHU, LAKSHMI, RAJENDRAPRASAD, NAGA SHOURYA, RAO RAMESH, TEJA SAJJA, PRAGATHI, JAGAPATHI BABU, AISHWARYA, URVASHI",
+      "ELYSE MALOWAY, VINCENT TONG, ERIN MATTHEWS, ANDREA LIBMAN, ALESSANDRO JULIANI, NICOLE ANTHONY, IAN JAMES CORLETT, BRITT MCKILLIP, KATHLEEN BARR, DIANA KAARINA"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 982,
+       "recurring_values": [
+        [
+         "AKSHAY KUMAR",
+         10
+        ],
+        [
+         "AMITABH BACHCHAN",
+         9
+        ],
+        [
+         "SHAH RUKH KHAN",
+         7
+        ],
+        [
+         "ADAM SANDLER",
+         6
+        ],
+        [
+         "SANJAY DUTT",
+         6
+        ],
+        [
+         "JUNKO TAKEUCHI",
+         5
+        ],
+        [
+         "MATT DAMON",
+         5
+        ],
+        [
+         "NICOLAS CAGE",
+         5
+        ],
+        [
+         "AJAY DEVGN",
+         4
+        ],
+        [
+         "CLINT EASTWOOD",
+         4
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 1087,
+       "recurring_values": [
+        [
+         "KONKONA SEN SHARMA",
+         4
+        ],
+        [
+         "LAKSHMI",
+         3
+        ],
+        [
+         "VINCENT TONG",
+         3
+        ],
+        [
+         "CHIE NAKAMURA",
+         3
+        ],
+        [
+         "SAIF ALI KHAN",
+         3
+        ],
+        [
+         "AJAY DEVGN",
+         3
+        ],
+        [
+         "SUNIL SHETTY",
+         3
+        ],
+        [
+         "GARY OLDMAN",
+         3
+        ],
+        [
+         "AMANDA SEYFRIED",
+         3
+        ],
+        [
+         "JULIANNE MOORE",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 1120,
+       "recurring_values": [
+        [
+         "RAJENDRAPRASAD",
+         3
+        ],
+        [
+         "ERIN MATTHEWS",
+         3
+        ],
+        [
+         "JACKIE SHROFF",
+         3
+        ],
+        [
+         "DAVID THEWLIS",
+         3
+        ],
+        [
+         "TARA STRONG",
+         3
+        ],
+        [
+         "SALLI SAFFIOTI",
+         3
+        ],
+        [
+         "KENICHIROU MATSUDA",
+         3
+        ],
+        [
+         "RADHIKA APTE",
+         3
+        ],
+        [
+         "TAICHI SAOTOME",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 1136,
+       "recurring_values": [
+        [
+         "KAZUHIKO INOUE",
+         4
+        ],
+        [
+         "NAGA SHOURYA",
+         3
+        ],
+        [
+         "ANDREA LIBMAN",
+         3
+        ],
+        [
+         "OM PURI",
+         3
+        ],
+        [
+         "PREM CHOPRA",
+         3
+        ],
+        [
+         "DANNY MCBRIDE",
+         3
+        ],
+        [
+         "VIOLA DAVIS",
+         3
+        ],
+        [
+         "G\u00dcLHAN TEKIN",
+         3
+        ],
+        [
+         "RICHARD JENKINS",
+         3
+        ],
+        [
+         "PATRICK ROACH",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 1142,
+       "recurring_values": [
+        [
+         "RAO RAMESH",
+         3
+        ],
+        [
+         "ALESSANDRO JULIANI",
+         3
+        ],
+        [
+         "SEEMA BISWAS",
+         3
+        ],
+        [
+         "SAM SHEPARD",
+         3
+        ],
+        [
+         "SATISH KAUSHIK",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 1144,
+       "recurring_values": [
+        [
+         "TEJA SAJJA",
+         3
+        ],
+        [
+         "NICOLE ANTHONY",
+         3
+        ],
+        [
+         "DARSHAN JARIWALA",
+         3
+        ],
+        [
+         "VIJAY RAAZ",
+         3
+        ],
+        [
+         "ALI MARHYAR",
+         3
+        ],
+        [
+         "MOHNISH BAHL",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 1161,
+       "recurring_values": [
+        [
+         "PRAGATHI",
+         3
+        ],
+        [
+         "MANOJ JOSHI",
+         3
+        ],
+        [
+         "AMRISH PURI",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 1169,
+       "recurring_values": [
+        [
+         "JAGAPATHI BABU",
+         3
+        ],
+        [
+         "JOHNY LEVER",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 1161,
+       "recurring_values": [
+        [
+         "AISHWARYA",
+         3
+        ],
+        [
+         "SANJAY MISHRA",
+         3
+        ],
+        [
+         "VIKRAM GOKHALE",
+         3
+        ],
+        [
+         "CANDI MILO",
+         3
+        ],
+        [
+         "ALEC BALDWIN",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 1169,
+       "recurring_values": [
+        [
+         "URVASHI",
+         3
+        ],
+        [
+         "KEVIN CORRIGAN",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}",
+     "rows": 1001,
+     "share_pct": 12.541,
+     "examples": [
+      "MICHELA LUCI, JAMIE WATSON, ERIC PETERSON, ANNA CLAIRE BARTLAM, NICOLAS AQUI, CORY DORAN, JULIE LEMIEUX, DEREK MCGRATH",
+      "PRABHAS, RANA DAGGUBATI, ANUSHKA SHETTY, TAMANNAAH BHATIA, SATHYARAJ, NASSAR, RAMYA KRISHNAN, SUDEEP"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 855,
+       "recurring_values": [
+        [
+         "PRABHAS",
+         7
+        ],
+        [
+         "AJAY DEVGN",
+         7
+        ],
+        [
+         "SHAH RUKH KHAN",
+         7
+        ],
+        [
+         "MICHELA LUCI",
+         6
+        ],
+        [
+         "SALMAN KHAN",
+         6
+        ],
+        [
+         "AHMED HELMY",
+         5
+        ],
+        [
+         "AKSHAY KUMAR",
+         5
+        ],
+        [
+         "ANIL KAPOOR",
+         5
+        ],
+        [
+         "IMRAN KHAN",
+         4
+        ],
+        [
+         "SHAHID KAPOOR",
+         4
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 909,
+       "recurring_values": [
+        [
+         "RANA DAGGUBATI",
+         7
+        ],
+        [
+         "JAMIE WATSON",
+         6
+        ],
+        [
+         "KAREENA KAPOOR",
+         6
+        ],
+        [
+         "PRIYANKA CHOPRA",
+         4
+        ],
+        [
+         "MRUNMAYEE DESHPANDE",
+         3
+        ],
+        [
+         "VANESHA PRESCILLA",
+         3
+        ],
+        [
+         "NICOLE KIDMAN",
+         3
+        ],
+        [
+         "JOHN CLEESE",
+         3
+        ],
+        [
+         "GENELIA D'SOUZA",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 934,
+       "recurring_values": [
+        [
+         "ANUSHKA SHETTY",
+         8
+        ],
+        [
+         "ERIC PETERSON",
+         6
+        ],
+        [
+         "ANDREA LIBMAN",
+         3
+        ],
+        [
+         "KANGANA RANAUT",
+         3
+        ],
+        [
+         "ARSHAD WARSI",
+         3
+        ],
+        [
+         "JACKIE SHROFF",
+         3
+        ],
+        [
+         "TERRY GILLIAM",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 940,
+       "recurring_values": [
+        [
+         "TAMANNAAH BHATIA",
+         7
+        ],
+        [
+         "ANNA CLAIRE BARTLAM",
+         6
+        ],
+        [
+         "OM PURI",
+         4
+        ],
+        [
+         "ANUPAM KHER",
+         4
+        ],
+        [
+         "KATRINA KAIF",
+         3
+        ],
+        [
+         "YASHPAL SHARMA",
+         3
+        ],
+        [
+         "ERIC IDLE",
+         3
+        ],
+        [
+         "MANOJ JOSHI",
+         3
+        ],
+        [
+         "SONALI KULKARNI",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 948,
+       "recurring_values": [
+        [
+         "SATHYARAJ",
+         7
+        ],
+        [
+         "NICOLAS AQUI",
+         6
+        ],
+        [
+         "TERRY JONES",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 954,
+       "recurring_values": [
+        [
+         "CORY DORAN",
+         6
+        ],
+        [
+         "NASSAR",
+         4
+        ],
+        [
+         "RAMYA KRISHNAN",
+         3
+        ],
+        [
+         "MICHAEL PALIN",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 954,
+       "recurring_values": [
+        [
+         "JULIE LEMIEUX",
+         6
+        ],
+        [
+         "RAMYA KRISHNAN",
+         4
+        ],
+        [
+         "NASSAR",
+         3
+        ],
+        [
+         "TANUJA",
+         3
+        ],
+        [
+         "GULSHAN GROVER",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 960,
+       "recurring_values": [
+        [
+         "DEREK MCGRATH",
+         6
+        ],
+        [
+         "SUDEEP",
+         4
+        ],
+        [
+         "SUBBARAJU",
+         3
+        ],
+        [
+         "RAHUL SINGH",
+         3
+        ],
+        [
+         "SARDAR SOHI",
+         3
+        ],
+        [
+         "VIKAS VERMA",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "template": "{text}",
+     "rows": 858,
+     "share_pct": 10.749,
+     "examples": [
+      "DAVID ATTENBOROUGH",
+      "SAMUEL WEST"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 661,
+       "recurring_values": [
+        [
+         "DAVID ATTENBOROUGH",
+         19
+        ],
+        [
+         "SAMUEL WEST",
+         10
+        ],
+        [
+         "JEFF DUNHAM",
+         7
+        ],
+        [
+         "CRAIG SECHLER",
+         6
+        ],
+        [
+         "KEVIN HART",
+         6
+        ],
+        [
+         "BILL BURR",
+         5
+        ],
+        [
+         "ILIZA SHLESINGER",
+         5
+        ],
+        [
+         "JIM GAFFIGAN",
+         5
+        ],
+        [
+         "BILL HICKS",
+         4
+        ],
+        [
+         "DAVE CHAPPELLE",
+         4
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}",
+     "rows": 549,
+     "share_pct": 6.878,
+     "examples": [
+      "JULIE TEJWANI, SABINA MALIK, JIGNA BHARADHWAJ, RUPA BHIMANI, LALIT AGARWAL, RAJESH SHUKLA, DISHA, RAJESH KAWA, RAJU",
+      "AAMIR KHAN, KARISMA KAPOOR, SURESH OBEROI, JOHNNY LEVER, NAVNEET NISHAN, VEERU KRISHNAN, KUNAL KHEMU, PRAMOD MOUTHO, MOHNISH BAHL"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 511,
+       "recurring_values": [
+        [
+         "JULIE TEJWANI",
+         4
+        ],
+        [
+         "SHAH RUKH KHAN",
+         4
+        ],
+        [
+         "AAMIR KHAN",
+         3
+        ],
+        [
+         "MICHAEL GROSS",
+         3
+        ],
+        [
+         "RAMSEY NOUAH",
+         3
+        ],
+        [
+         "RANBIR KAPOOR",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 527,
+       "recurring_values": [
+        [
+         "SABINA MALIK",
+         4
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 536,
+       "recurring_values": [
+        [
+         "JIGNA BHARADHWAJ",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 532,
+       "recurring_values": [
+        [
+         "RUPA BHIMANI",
+         4
+        ],
+        [
+         "MIRANDA RICHARDSON",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 536,
+       "recurring_values": [
+        [
+         "LALIT AGARWAL",
+         4
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 537,
+       "recurring_values": [
+        [
+         "RAJESH SHUKLA",
+         4
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 542,
+       "recurring_values": [
+        [
+         "DISHA",
+         4
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 539,
+       "recurring_values": [
+        [
+         "RAJESH KAWA",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 542,
+       "recurring_values": [
+        [
+         "RAJU",
+         4
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}",
+     "rows": 520,
+     "share_pct": 6.515,
+     "examples": [
+      "AISHWARYA RAJESH, VIDHU, SURYA GANAPATHY, MADHURI, PAVEL NAVAGEETHAN, AVANTIKA VANDANAPU",
+      "SONAL KAUSHAL, RUPA BHIMANI, JULIE TEJWANI, SABINA MALIK, JIGNA BHARADHWAJ, RAJESH KAWA"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 477,
+       "recurring_values": [
+        [
+         "SONAL KAUSHAL",
+         5
+        ],
+        [
+         "AISHWARYA RAJESH",
+         4
+        ],
+        [
+         "GRAHAM CHAPMAN",
+         4
+        ],
+        [
+         "YOU",
+         3
+        ],
+        [
+         "ASHLEIGH BALL",
+         3
+        ],
+        [
+         "BENEDICT CUMBERBATCH",
+         3
+        ],
+        [
+         "SAIF ALI KHAN",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 488,
+       "recurring_values": [
+        [
+         "RUPA BHIMANI",
+         5
+        ],
+        [
+         "VIDHU",
+         4
+        ],
+        [
+         "ERIC IDLE",
+         3
+        ],
+        [
+         "REINA TRIENDL",
+         3
+        ],
+        [
+         "PANKAJ TRIPATHI",
+         3
+        ],
+        [
+         "SHWETA TRIPATHI",
+         3
+        ],
+        [
+         "DEEPIKA PADUKONE",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 498,
+       "recurring_values": [
+        [
+         "JULIE TEJWANI",
+         5
+        ],
+        [
+         "SURYA GANAPATHY",
+         4
+        ],
+        [
+         "TERRY JONES",
+         4
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 497,
+       "recurring_values": [
+        [
+         "SABINA MALIK",
+         5
+        ],
+        [
+         "MADHURI",
+         4
+        ],
+        [
+         "MICHAEL PALIN",
+         3
+        ],
+        [
+         "NAWAZUDDIN SIDDIQUI",
+         3
+        ],
+        [
+         "OKAN YALABIK",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 500,
+       "recurring_values": [
+        [
+         "PAVEL NAVAGEETHAN",
+         4
+        ],
+        [
+         "JIGNA BHARADHWAJ",
+         4
+        ],
+        [
+         "TERRY GILLIAM",
+         3
+        ],
+        [
+         "MICHAEL PALIN",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 502,
+       "recurring_values": [
+        [
+         "AVANTIKA VANDANAPU",
+         4
+        ],
+        [
+         "RAJESH KAWA",
+         4
+        ],
+        [
+         "JOHN CLEESE",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}, {text}",
+     "rows": 512,
+     "share_pct": 6.414,
+     "examples": [
+      "VATSAL DUBEY, JULIE TEJWANI, RUPA BHIMANI, JIGNA BHARDWAJ, RAJESH KAVA, MOUSAM, SWAPNIL",
+      "TAAPSEE PANNU, VINODHINI, PARVATHI T, RAMYA SUBRAMANIAN, SANCHANA NATARAJAN, ANISH KURUVILLA, DAVID SOLOMON RAJA"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 463,
+       "recurring_values": [
+        [
+         "VATSAL DUBEY",
+         16
+        ],
+        [
+         "NASEERUDDIN SHAH",
+         5
+        ],
+        [
+         "TAAPSEE PANNU",
+         4
+        ],
+        [
+         "ANDREW M. GRAY",
+         3
+        ],
+        [
+         "FARHAN AKHTAR",
+         3
+        ],
+        [
+         "IRRFAN KHAN",
+         3
+        ],
+        [
+         "NICOLAS CAGE",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 478,
+       "recurring_values": [
+        [
+         "JULIE TEJWANI",
+         16
+        ],
+        [
+         "VINODHINI",
+         3
+        ],
+        [
+         "POOJA HEGDE",
+         3
+        ],
+        [
+         "SHAH RUKH KHAN",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 483,
+       "recurring_values": [
+        [
+         "RUPA BHIMANI",
+         16
+        ],
+        [
+         "PARVATHI T",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 486,
+       "recurring_values": [
+        [
+         "JIGNA BHARDWAJ",
+         16
+        ],
+        [
+         "RAMYA SUBRAMANIAN",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 482,
+       "recurring_values": [
+        [
+         "RAJESH KAVA",
+         16
+        ],
+        [
+         "SANCHANA NATARAJAN",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 488,
+       "recurring_values": [
+        [
+         "MOUSAM",
+         14
+        ],
+        [
+         "ANISH KURUVILLA",
+         3
+        ],
+        [
+         "SHAILESH PRAJAPATI",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 486,
+       "recurring_values": [
+        [
+         "SWAPNIL",
+         14
+        ],
+        [
+         "DAVID SOLOMON RAJA",
+         3
+        ],
+        [
+         "IAN HARCOURT",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}",
+     "rows": 378,
+     "share_pct": 4.736,
+     "examples": [
+      "KIPPEI SHIINA, SHINNOSUKE MITSUSHIMA, KYOOKO HINAMI, ERI KAMATAKI, YOUNG DAIS, NATSUKI KAWAMURA, YUZUKA NAKAYA, DAI HASEGAWA, CHIHO FUJII, SEI MATOBU, DENDEN",
+      "ABBIE CORNISH, ANDREA RISEBOROUGH, JAMES D'ARCY, OSCAR ISAAC, RICHARD COYLE, DAVID HARBOUR, JAMES FOX, JUDY PARFITT, HALUK BILGINER, GEOFFREY PALMER, NATALIE DORMER"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 352,
+       "recurring_values": [
+        [
+         "ADAM SANDLER",
+         4
+        ],
+        [
+         "ELYSE MALOWAY",
+         3
+        ],
+        [
+         "JAMES FRANCO",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 358,
+       "recurring_values": [
+        [
+         "TAKAHIRO SAKURAI",
+         4
+        ],
+        [
+         "SHINNOSUKE MITSUSHIMA",
+         3
+        ],
+        [
+         "VINCENT TONG",
+         3
+        ],
+        [
+         "JOHN GOODMAN",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 369,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 367,
+       "recurring_values": [
+        [
+         "ANDREA LIBMAN",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 368,
+       "recurring_values": [
+        [
+         "ALESSANDRO JULIANI",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 373,
+       "recurring_values": [
+        [
+         "NICOLE ANTHONY",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 371,
+       "recurring_values": [
+        [
+         "DIANA KAARINA",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 371,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 373,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 374,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 374,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "template": "{text}, {text}, {text}, {text}, {text}",
+     "rows": 318,
+     "share_pct": 3.984,
+     "examples": [
+      "MICHELA LUCI, JAMIE WATSON, ANNA CLAIRE BARTLAM, DANTE ZEE, ERIC PETERSON",
+      "ASHLEIGH BALL, LILI BEAUDOIN, CHARLES DEMERS, REBECCA HUSAIN, ERIN MATHEWS"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 307,
+       "recurring_values": [
+        [
+         "MICHELA LUCI",
+         5
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 306,
+       "recurring_values": [
+        [
+         "JAMIE WATSON",
+         5
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 310,
+       "recurring_values": [
+        [
+         "ANNA CLAIRE BARTLAM",
+         4
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 309,
+       "recurring_values": [
+        [
+         "DANTE ZEE",
+         4
+        ],
+        [
+         "REBECCA HUSAIN",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 311,
+       "recurring_values": [
+        [
+         "ERIC PETERSON",
+         4
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}",
+     "rows": 246,
+     "share_pct": 3.082,
+     "examples": [
+      "NKEM OWOH, MARA DERWENT, FRANCIS ODEGA, CYNTHIA OKEREKE, TOM NJEMANZE, ROMANUS AMUTA, SABINA MOLE, BLESSING ONOLLEKA, OLUCHI AGUNWA, CHIWENDU ONAGA, PATRICIA EZEANI, STEPHEN AHANONU",
+      "AAMIR KHAN, SIDDHARTH, ATUL KULKARNI, SHARMAN JOSHI, KUNAL KAPOOR, ALICE PATTEN, SOHA ALI KHAN, WAHEEDA REHMAN, KIRON KHER, OM PURI, ANUPAM KHER, MADHAVAN"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 229,
+       "recurring_values": [
+        [
+         "BEN STILLER",
+         3
+        ],
+        [
+         "LAURA BAILEY",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 238,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 242,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 242,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 242,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 244,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 244,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 244,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 243,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 244,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 242,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 244,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "template": "{text}, {text}, {text}, {text}",
+     "rows": 230,
+     "share_pct": 2.881,
+     "examples": [
+      "EILEEN STEVENS, ALYSON LEIGH ROSENFELD, SARAH NATOCHENNY, H.D. QUINN",
+      "GAVIN LEWIS, THEODORE BARNES, SHELBY SIMMONS, CYNTHIA KAYE MCWILLIAMS"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 221,
+       "recurring_values": [
+        [
+         "AHMED HELMY",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 226,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 226,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 224,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "template": "{text}, {text}",
+     "rows": 186,
+     "share_pct": 2.33,
+     "examples": [
+      "STEPHEN FRY, ALEX MARTY",
+      "MATTEA CONFORTI, KOBI FRUMER"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 176,
+       "recurring_values": [
+        [
+         "STEPHEN FRY",
+         6
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 179,
+       "recurring_values": [
+        [
+         "ALEX MARTY",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "template": "{text}, {text}, {text}",
+     "rows": 171,
+     "share_pct": 2.142,
+     "examples": [
+      "DAVID SPADE, LONDON HUGHES, FORTUNE FEIMSTER",
+      "DAMANDEEP SINGH BAGGAN, SMITA MALHOTRA, BABA SEHGAL"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 159,
+       "recurring_values": [
+        [
+         "DAVID SPADE",
+         6
+        ],
+        [
+         "DAMANDEEP SINGH BAGGAN",
+         5
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 156,
+       "recurring_values": [
+        [
+         "SMITA MALHOTRA",
+         7
+        ],
+        [
+         "LONDON HUGHES",
+         6
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 157,
+       "recurring_values": [
+        [
+         "FORTUNE FEIMSTER",
+         6
+        ],
+        [
+         "BABA SEHGAL",
+         4
+        ],
+        [
+         "DEEPAK CHACHRA",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 13,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}",
+     "rows": 150,
+     "share_pct": 1.879,
+     "examples": [
+      "JAKE FOUSHEE, JASON MARNOCHA, LINSAY ROUSSEAU, JOE ZIEJA, FRANK TODARO, BILL ROGERS, KEITH SILVERSTEIN, EDWARD BOSCO, TESSHO GENDA, RYOHEI KIMURA, KIKUKO INOUE, KAZUHIKO INOUE, CHAFURIN",
+      "MAMORU MIYANO, TAKAHIRO SAKURAI, KANA HANAZAWA, TOMOKAZU SUGITA, YUKI KAJI, JUNICHI SUWABE, REINA UEDA, ARI OZAWA, DAISUKE ONO, KENTA MIYAKE, KENYU HORIUCHI, KAZUYA NAKAI, KAZUHIRO YAMAJI"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 147,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 145,
+       "recurring_values": [
+        [
+         "TAKAHIRO SAKURAI",
+         4
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 147,
+       "recurring_values": [
+        [
+         "KANA HANAZAWA",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 148,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 148,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 148,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 148,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 148,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 148,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 148,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 148,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 146,
+       "recurring_values": [
+        [
+         "KAZUHIKO INOUE",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 147,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}",
+     "rows": 99,
+     "share_pct": 1.24,
+     "examples": [
+      "AHMED HASSAN, KHALID ABDALLA, MAGDY ASHOUR, RAMY ESSAM, BOTHAINA KAMEL, DINA ABDULLAH, AIDA ELKASHEF, RAGIA OMRAN, PIERRE SEYOUFR, DINA AMER, SHERIF BORAY, KHALED NAGY, SALMA SAIED, AHMED SALEH, ALAA SEIF",
+      "ALEJANDRO SPEITZER, MINNIE WEST, JORGE CABALLERO, ANA GONZ\u00c1LEZ BELLO, AXEL ARENAS, ARCELIA RAM\u00cdREZ, OMAR GERMENOS, ANNA CIOCCHETTI, AURORA GIL, MARTHA JULIA, ALEJANDRO PUENTE, ESTRELLA SOL\u00cdS, MART\u00cdN SARACHO, SOF\u00cdA DE LLACA, MARCO TOSTADO"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 97,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 98,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 99,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 99,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 99,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 95,
+       "recurring_values": [
+        [
+         "WILLIAM H. MACY",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 99,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 97,
+       "recurring_values": [
+        [
+         "PAUL SCHRIER",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 97,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 99,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 99,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 99,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 98,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 99,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 98,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 15,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}",
+     "rows": 98,
+     "share_pct": 1.228,
+     "examples": [
+      "ADAM DEVINE, ANDERS HOLM, BLAKE ANDERSON, UTKARSH AMBUDKAR, AYA CASH, NEAL MCDONOUGH, DANIEL STERN, JAMIE DEMETRIOU, RHONA MITRA, SAM RICHARDSON, STEVE HOWEY, MAC BRANDT, GENO SEGERS, ROE HARTRAMPF",
+      "AFTAB SHIVDASANI, ANTARA MALI, BOMAN IRANI, ISHA KOPPIKAR, NANA PATEKAR, RAGHUVIR YADAV, RAJPAL YADAV, REVATHY, SAIF ALI KHAN, SAMEERA REDDY, SANJAY KAPOOR, SHILPA SHETTY, SOHAIL KHAN, VIVEK OBEROI"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 98,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 98,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 98,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 97,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 98,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 98,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 98,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 98,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 98,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 98,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 97,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 97,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 98,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 98,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}",
+     "rows": 59,
+     "share_pct": 0.739,
+     "examples": [
+      "ALISON BRIE, BETTY GILPIN, MARC MARON, BRITNEY YOUNG, SYDELLE NOEL, GAYLE RANKIN, SUNITA MANI, KIMMY GATEWOOD, REBEKKA JOHNSON, JACKIE TOHN, ELLEN WONG, KATE NASH, BRITT BARON, KIA STEVENS, CHRIS LOWELL, ALEX RICH",
+      "AMIR EL KACEM, MARILOU AUSSILLOUX, LIONEL ERDOGAN, ISABEL AIM\u00c9 GONZALEZ SOLA, JULIEN FRISON, DOUDOU MASTA, DIMITRI STOROGE, AM\u00c9LIA LACQUEMANT, COLINE BEAL, LAURENT LUCAS, GAIA WEISS, CHIARA TANTIMONACO, NINA TANTIMONACO, PIERRE ANDRAU, PHILIPPINE MARTINOT, J\u00c9R\u00c9MIE COVILLAULT"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 57,
+       "recurring_values": [
+        [
+         "TAKANORI IWATA",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 58,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 59,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 59,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 59,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 59,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 59,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 58,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 59,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 59,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 59,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 59,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 59,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 59,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 58,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 58,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}",
+     "rows": 36,
+     "share_pct": 0.451,
+     "examples": [
+      "AKIN LEWIS, FUNKE AKINDELE, KEMI LALA AKINDOJU, SHAFFY BELLO, KUNLE COKER, EKU EDEWOR, ALEXX EKUBO, OSAS IGHODARO AJIBADE, SEYI LAW, FALZ, CHIGUL, DEYEMI OKANLAWON, BEVERLY OSU, TONI TONES, CHRISTIAN PAUL, BIMBO MANUEL, HELEN PAUL",
+      "ANUPAM KHER, ATUL KULKARNI, AAKASH PANDEY, MILIND GUNAJI, PERIZAAD ZORABIAN, SMILEY SURI, PARVIN DABAS, RAJIT KAPOOR, PURAB KOHLI, RAJPAL YADAV, SARIKA, SAYAJI SHINDE, SEEMA BISWAS, VIJAY RAAZ, ASHWIN MUSHRAN, VEERENDRA SAXENA, SIDDHANT KARNICK"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 36,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 36,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 36,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 36,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 36,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 36,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 36,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 36,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 36,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 36,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 36,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 36,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 36,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 36,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 36,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 36,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 36,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 18,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}",
+     "rows": 30,
+     "share_pct": 0.376,
+     "examples": [
+      "ANGELA BASSETT, PAULA PATTON, LAZ ALONSO, LORETTA DEVINE, MEAGAN GOOD, TASHA SMITH, JULIE BOWEN, DERAY DAVIS, VALARIE PETTIFORD, POOCH HALL, TENIKA DAVIS, T.D. JAKES, MIKE EPPS, ROMEO MILLER, MARGUERITE MCNEIL, EL DEBARGE, BRIAN STOKES MITCHELL, GARY DOURDAN",
+      "ANGELIQUE BOYER, SEBASTI\u00c1N RULLI, LUIS ROBERTO GUZM\u00c1N, OSVALDO BENAVIDES, DANIELA CASTRO, ANA BERTHA ESP\u00cdN, GABRIELA RIVERO, ALEJANDRO \u00c1VILA, ALEJANDRA GARC\u00cdA, CARLOS DE LA MOTA, SERGIO SENDEL, FERDINANDO VALENCIA, GRETTELL VALDEZ, VER\u00d3NICA JASPEADO, MARGARITA MAGA\u00d1A, ALEXIS AYALA, ALEJANDRA PROCUNA, JUAN CARLOS BARRETO"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 29,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 30,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 30,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 30,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 30,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 30,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 29,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 30,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 30,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 30,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 30,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 30,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 30,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 30,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 30,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 30,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 30,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 30,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 19,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}",
+     "rows": 21,
+     "share_pct": 0.263,
+     "examples": [
+      "AIMEE CARRERO, AJ MICHALKA, MARCUS SCRIBNER, KAREN FUKUHARA, RESHMA SHETTY, LORRAINE TOUSSAINT, KESTON JOHN, LAUREN ASH, CHRISTINE WOODS, MORLA GORRONDONA, ANTONY DEL RIO, DANA DAVIS, GREY GRIFFIN, GENESIS RODRIGUEZ, JORDAN FISHER, VELLA LOVELL, MERIT LEIGHTON, SANDRA OH, KRYSTAL JOY BROWN",
+      "AMANDA ARCURI, AMIR BAGERIA, SOMA BHATIA, JAMIE BLOCH, STEFAN BROGREN, CHELSEA CLARK, REIYA DOWNS, ANA GOLJA, NIKKI GOULD, RICARDO HOYOS, EHREN KASSAM, ANDRE KIM, LYLE LETTAU, SPENCER MACPHERSON, ERIC OSBORNE, DANTE SCOTT, OLIVIA SCRIVEN, SARA WAISGLASS, RICHARD WALTERS"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 20,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 20,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}",
+     "rows": 19,
+     "share_pct": 0.238,
+     "examples": [
+      "CRISTINA VEE, BRYCE PAPENBROOK, KEITH SILVERSTEIN, MELA LEE, MAX MITTELMAN, CARRIE KERANEN, STEPHANIE SHEH, ANDR\u00c9 GORDON, MATTHEW MERCER, CHRISTOPHER COREY SMITH, PHILECE SAMPLER, SELAH VICTOR, MARIEVE HERINGTON, BEN DISKIN, KIRA BUCKLAND, ERIN FITZGERALD, GRANT GEORGE, ETHAN MURRAY, DAVID ROACH, TODD HABERKORN",
+      "DANILO MESQUITA, CL\u00c1UDIA OKUNO, MARIANA SENA, ENZO BARONE, DROP DASHI, MIWA YANAGIZAWA, CARLOS TAKESHI, DANIEL ROCHA, KELZY ECARD, NORIVAL RIZZO, NICOLAS TREVIJANO, JUI HUANG, JIMMY WONG, FANIA ESPINOSA, WALLIE RUY, BEG\u00ca MUNIZ, ANTONIO MIANO, RICARDO IAZZETTA, MAYHARA RIBEIRO, JAIRO MATTOS"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}-{text}",
+     "rows": 19,
+     "share_pct": 0.238,
+     "examples": [
+      "ALEXANDRA BORB\u00c9LY, G\u00c9ZA MORCS\u00c1NYI, R\u00c9KA TENKI, ZOLT\u00c1N SCHNEIDER, ERVIN NAGY, ITALA BEKES, \u00c9VA BATA, P\u00c1L M\u00c1CSAI, ZSUZSA JARO, N\u00d3RA RAINER-MICSINYEI",
+      "COLIN O'DONOGHUE, DAVID BRADLEY, LENA HEADEY, EMILE HIRSCH, LEXI MEDRANO, STEVEN YEUN, ALFRED MOLINA, JAMES FAULKNER, STEPHANIE BEATRIZ, JOHN RHYS-DAVIES"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}, {text}-{text}, {text}, {text}, {text}",
+     "rows": 19,
+     "share_pct": 0.238,
+     "examples": [
+      "AHMED EL FISHAWY, RUBY, MOHAMED MAMDOUH, AHMED MALEK, ASMAA ABULYAZEID, SAMY MAGHAWRY, SAFAA EL-TOUKHY, AHMED KAMAL, ARFA ABDEL RASSOUL, HANA SHIHA",
+      "BENSON JACK ANTHONY, JORDAN HARE, RAHART ADAMS, JON PRASIDA, LUCY BARRETT, BEN BENNETT, CRAIG HYDE-SMITH, GERALDINE VISWANATHAN, KEVIN CLAYETTE, BRIDIE CARTER"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 18,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 17,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 23,
+     "template": "{text}-{text}, {text}-{text}, {text}-{text}, {text}-{text}, {text}-{text}, {text}-{text}, {text}-{text}, {text}-{text}",
+     "rows": 19,
+     "share_pct": 0.238,
+     "examples": [
+      "CHO JUNG-SEOK, YOO YEON-SEOK, JUNG KYUNG-HO, KIM DAE-MYEONG, JEON MI-DO, KIM HAE-SUK, KIM KAP-SOO, JUNG MOON-SUNG",
+      "CHOI JI-WOO, LEE SANG-YUN, CHOI WON-YOUNG, KIM MIN-JAE, SON NA-EUN, JUNG SOO-YOUNG, CHOI YOON-SO, PARK HYO-JU"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 18,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 18,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 18,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 17,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 18,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 17,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 24,
+     "template": "{text}, {text}, {text}, {text}-{text}, {text}, {text}, {text}, {text}, {text}, {text}",
+     "rows": 18,
+     "share_pct": 0.226,
+     "examples": [
+      "WILL YUN LEE, JERMAINE LOVE, RORY MARKHAM, BERTRAND-XAVIER CORBI, KATIE KEENE, FERNANDO CHIEN, GINA DECESARE, MICHAEL BLALOCK, CHRIS MULKEY, STEPHEN LANG",
+      "ALEX HEARTMAN, ERIKA FONG, HECTOR DAVID JR., NAJEE DE-TIEGE, BRITTANY ANNE PIRTLE, STEVEN SKYLER, RENE NAUFAHU, FELIX RYAN, PAUL SCHRIER, RICARDO MEDINA JR."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [
+        [
+         "WILL YUN LEE",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [
+        [
+         "JERMAINE LOVE",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [
+        [
+         "RORY MARKHAM",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [
+        [
+         "BERTRAND",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [
+        [
+         "XAVIER CORBI",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [
+        [
+         "KATIE KEENE",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [
+        [
+         "FERNANDO CHIEN",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [
+        [
+         "GINA DECESARE",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [
+        [
+         "MICHAEL BLALOCK",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 17,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 17,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 25,
+     "template": "{text}-{text}",
+     "rows": 18,
+     "share_pct": 0.226,
+     "examples": [
+      "PAIK JONG-WON",
+      "ALEXANDRIA OCASIO-CORTEZ"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 17,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 17,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 26,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}-{text}",
+     "rows": 17,
+     "share_pct": 0.213,
+     "examples": [
+      "ABHISHEK BACHCHAN, KANGANA RANAUT, ANUPAM KHER, BOMAN IRANI, JIMMY SHERGILL, SHAHANA GOSWAMI, GAUHAR KHAN, SARAH-JANE DIAS",
+      "ANGELA CHANG, AMBROSE HUI, WALLACE HUO, JILL HSU, LIN WEI JUN, JOSIE LEUNG, MOUNTAIN KAO, LIANG HSIU-SHEN"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 17,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 17,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 17,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 17,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 17,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 17,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 17,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 17,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 17,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 27,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}-{text}, {text}",
+     "rows": 16,
+     "share_pct": 0.2,
+     "examples": [
+      "ALAN C. LIM, TARON C. HENSLEY, MAISIE BENSON, KERRY GUDJOHNSEN, PAUL KILLAM, SMITH FOREMAN, ANN KENDRICK, ELLA JOY BALLESTEROS, NEENA-SINAII SIMPO, ELI MORSE",
+      "BLYTHE DANNER, MARTIN STARR, JUNE SQUIBB, RHEA PERLMAN, MARY KAY PLACE, MALIN AKERMAN, SAM ELLIOTT, AARTI MANN, MARK ADAIR-RIOS, ASHLEY SPILLERS"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 28,
+     "template": "{text}-{text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}",
+     "rows": 16,
+     "share_pct": 0.2,
+     "examples": [
+      "AI-AI DE LAS ALAS, MARVIN AGUSTIN, CARLO AQUINO, HEART EVANGELISTA, NIKKI VALDEZ, SHAINA MAGDAYAO, SERENA DALRYMPLE, JIRO MANIO",
+      "CATHERINE ZETA-JONES, AARON ECKHART, ABIGAIL BRESLIN, PATRICIA CLARKSON, JENNY WADE, BOB BALABAN, BR\u00cdAN F. O'BYRNE, LILY RABE"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 29,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}-{text}, {text}, {text}, {text}, {text}",
+     "rows": 15,
+     "share_pct": 0.188,
+     "examples": [
+      "AHMAD MAZHAR, SALAH ZO EL FAQQAR, NADIA LOTFI, HAMDY GHEITH, LAILA FAWZY, OMAR EL-HARIRI, LAILA TAHER, HUSSEIN RIAD, MAHMOUD EL MELEIGY, ZAKI TOLAIMAT",
+      "AMRIT MAGHERA, RAJSHRI DESHPANDE, PAVLEEN GUJRAL, ANUSHKA MANCHANDA, SANDHYA MRIDUL, SARAH-JANE DIAS, TANNISHTHA CHATTERJEE, ADIL HUSSAIN, ARJUN MATHUR, ANUJ CHOUDHRY"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "template": "{text}, {text}, {text}, {text}, {text}-{text}, {text}, {text}",
+     "rows": 15,
+     "share_pct": 0.188,
+     "examples": [
+      "CHEN KUN, ZHOU XUN, QU CHUXIAO, SHEN YUE, WILLIAM CHAN WAI-TING, WANG LIKUN, CICI WANG",
+      "CHLO\u00cb GRACE MORETZ, THOMAS MANN, RICHARD ARMITAGE, JENNY SLATE, CARRIE-ANNE MOSS, TYLER PERRY, ALEX ZAHARA"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 31,
+     "template": "{text}, {text}-{text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}",
+     "rows": 15,
+     "share_pct": 0.188,
+     "examples": [
+      "ALI RABEE, MOHAMED ABDEL-RAHMAN, BAYOUMI FOUAD, KARIM AFIFI, DALAL ABDEL AZIZ, MAI SELIM, TARA EMAD, MOHAMMED THARWAT, HAIFA WEHBE, AHMED ADEL",
+      "BRETT DALTON, ANJELAH JOHNSON-REYES, D.B. SWEENEY, NEIL FLYNN, SHAWN MICHAELS, PATRICK GAGNON, TIM FRANK, TARA RIOS, LIAM MATTHEWS, MARY THORNTON"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 32,
+     "template": "{text}-{text}, {text}-{text}, {text}-{text}, {text}-{text}, {text}-{text}, {text}-{text}, {text}-{text}, {text}-{text}, {text}-{text}",
+     "rows": 15,
+     "share_pct": 0.188,
+     "examples": [
+      "JI JIN-HEE, LEE JUN-HYUK, HEO JUN-HO, KANG HAN-NA, BAE JONG-OK, KIM GYU-RI, SON SUK-KU, CHOI YOON-YOUNG, LEE MOO-SAENG",
+      "JUNG EUN-JI, SEO IN-GUK, SHIN SO-YUL, JI-WON EUN, LEE HO-WON, LEE SI-EON, SUNG DONG-IL, LEE IL-HWA, SONG JONG-HO"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 11,
+       "recurring_values": [
+        [
+         "JIN",
+         3
+        ],
+        [
+         "HYUK",
+         3
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 33,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}-{text}, {text}, {text}",
+     "rows": 14,
+     "share_pct": 0.175,
+     "examples": [
+      "BEN SCHNETZER, EMERALD MACDONALD, BOOBOO STEWART, WILL SASSO, PAUL NUTARARIAQ, RICKY MARTY-PAHTAYKAN, TANTOO CARDINAL, ERIC SCHWEIG",
+      "DERMOT ARRIGAN, JAMES GIBLIN, NOAH LEVIN, MOLLY MALCOLM, COLIN MORGAN, BENJAMIN NATHAN-SERIO, ALEX WAGNER, JOSHUA ZAMRYCKI"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 13,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 13,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 13,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 13,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 13,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 34,
+     "template": "{text}, {text}-{text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}",
+     "rows": 14,
+     "share_pct": 0.175,
+     "examples": [
+      "AMY ACKER, DAVID HAYDN-JONES, PATRICK CREERY, GINA HOLDEN, JAMES DUGAN, MARGHERITA DONATO, BROOKLYNN PROULX, JAMES D. HOPKIN, BOB IRVINE",
+      "ANDREI INDREIES, JEAN-BAPTISTE HEUET, JOSE ATUNCAR, PIERRE PORQUET, CLAUDINE BERTIN, GABRIELLA JORDAN, EFFIE REY, CATALIN MORAR, ANTOINE RODRIGUEZ"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 35,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}, {text}-{text}, {text}",
+     "rows": 13,
+     "share_pct": 0.163,
+     "examples": [
+      "ALDEN EHRENREICH, WOODY HARRELSON, EMILIA CLARKE, DONALD GLOVER, JOONAS SUOTAMO, THANDIE NEWTON, PHOEBE WALLER-BRIDGE, PAUL BETTANY",
+      "ABDRAMANE DIAKIT\u00c9, MOHAMED BOUDOUH, S\u00c9BASTIEN HOUBANI, IDIR AZOUGLI, JULIEN MEURICE, ABDILLAH ASSOUMANI, JEAN-TOUSSAINT BERNARD, ROMAIN VISSOL"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 11,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 36,
+     "template": "{text}, {text}, {text}-{text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}",
+     "rows": 13,
+     "share_pct": 0.163,
+     "examples": [
+      "ANTONIO BANDERAS, ANTHONY HOPKINS, CATHERINE ZETA-JONES, STUART WILSON, MATT LETSCHER, TONY AMENDOLA, PEDRO ARMEND\u00c1RIZ JR., WILLIAM MARQUEZ, JOS\u00c9 P\u00c9REZ, VICTOR RIVERS",
+      "AYO MAKUN, ADESUA ETOMI, RICHARD MOFE-DAMIJO, MERCY JOHNSON, FALZ, TUFACE IDIBIA, THENJIWE MOSELEY, MOTLATSI MAFATSHE, CELESTE NTULI, MIGUEL A. N\u00da\u00d1EZ JR."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 13,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 11,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 11,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 13,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 13,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 13,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 13,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 13,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 13,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 13,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 37,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}",
+     "rows": 12,
+     "share_pct": 0.15,
+     "examples": [
+      "ADAM SANDLER, TERRY CREWS, JORGE GARCIA, TAYLOR LAUTNER, ROB SCHNEIDER, LUKE WILSON, WILL FORTE, STEVE ZAHN, HARVEY KEITEL, NICK NOLTE, JON LOVITZ, WHITNEY CUMMINGS, DAVID SPADE, DANNY TREJO, NICK SWARDSON, BLAKE SHELTON, VANILLA ICE, JULIA JONES, SAGINAW GRANT, LAVELL CRAWFORD, STEVE BUSCEMI",
+      "ALEJANDRO GOIC, TRINIDAD GONZ\u00c1LEZ, INGRID ISENSEE, MARIO HORTON, MANUELA OYARZ\u00daN, FERNANDA URREJOLA, CATALINA SAAVEDRA, PABLO SCHWARZ, ALINE K\u00dcPPENHEIM, MARCIAL TAGLE, V\u00cdCTOR QUEZADA, ALFREDO CASTRO, ROBERTO FAR\u00cdAS, HUGO MEDINA, DANIEL CANDIA, MAR\u00cdA PAZ GRANDJEAN, ALEJANDRO SIEVEKING, NICOL\u00c1S DUR\u00c1N, SERGIO HERN\u00c1NDEZ, WILLY SEMLER, ERTO PANTOJA"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 11,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 38,
+     "template": "{text}, {text}, {text}, {text}, {text}, {text}, {text}, {text}-{text}, {text}, {text}",
+     "rows": 12,
+     "share_pct": 0.15,
+     "examples": [
+      "AMARA LA NEGRA, ERICA HUBBARD, JOELY FISHER, PARIS PHILLIPS, ERICA PEEPLES, TAMI ROMAN, ALFRED THOMAS II, J-BOOG, HUNTER IVES, DYLAN MOONEY",
+      "BEN FREEMAN, JAMES OLIVER WHEATLEY, MARIE EVERETT, JAMIE KENNA, JAMES GROOM, JAMES G. NUNN, MARTYN FORD, GARETH DAVID-LLOYD, BRIAN BLESSED, KRISTIAN NAIRN"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 39,
+     "template": "{text}, {text}, {text}, {text}, {text}-{text}, {text}, {text}, {text}",
+     "rows": 12,
+     "share_pct": 0.15,
+     "examples": [
+      "AUBRI IBRAG, SANA'A SHAIK, MIAH MADDEN, MERCY CORNWALL, GEORGIA-MAY DAVIS, RYAN HARRISON, JOSH HEUSTON, ALEXANDER GRANT",
+      "DEBORAH KARA UNGER, ADELAIDE CLEMENS, SEAN BEAN, MALCOLM MCDOWELL, CARRIE-ANNE MOSS, RADHA MITCHELL, MARTIN DONOVAN, KIT HARINGTON"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 40,
+     "template": "{text}, {text}, {text}, {text}-{text}, {text}, {text}, {text}, {text}",
+     "rows": 12,
+     "share_pct": 0.15,
+     "examples": [
+      "FUNKE AKINDELE, BLOSSOM CHUKWUJEKWU, SHARON OOJA, INI DIMA-OKOJIE, SEGUN ARINZE, BOLLY LOMO, BEVERLY OSU, TAYO FANIRAN",
+      "HOLLY TAYLOR, TEQUAN RICHMOND, WILLOW SHIELDS, AN-LI BOGAN, NOAH GRISMER, ALEX LANGE, DAVID CLAYTON ROGERS, MARGUERITE MOREAU"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "column": "title",
+   "rows": 8807,
+   "distinct_values": 9071,
+   "templates_learned": 223,
+   "templates_applied": 90,
+   "rows_matched": 8656,
+   "rows_unmatched": 151,
+   "coverage_pct": 98.29,
+   "learned_from_rows": 8807,
+   "parties_found": 975,
+   "rows_with_party": 1317,
+   "templates": [
+    {
+     "id": 1,
+     "template": "{text}",
+     "rows": 5754,
+     "share_pct": 65.334,
+     "examples": [
+      "CONSEQUENCES",
+      "DEATH NOTE"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 6383,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "template": "{text}: {text}",
+     "rows": 1126,
+     "share_pct": 12.785,
+     "examples": [
+      "A CHRISTMAS PRINCE: THE ROYAL BABY",
+      "A CHRISTMAS PRINCE: THE ROYAL WEDDING"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 859,
+       "recurring_values": [
+        [
+         "NOVA",
+         20
+        ],
+        [
+         "TRUE",
+         10
+        ],
+        [
+         "MONSTER HIGH",
+         8
+        ],
+        [
+         "JEFF DUNHAM",
+         7
+        ],
+        [
+         "KRISH TRISH AND BALTIBOY",
+         7
+        ],
+        [
+         "CHHOTA BHEEM",
+         6
+        ],
+        [
+         "REMASTERED",
+         6
+        ],
+        [
+         "BILL BURR",
+         5
+        ],
+        [
+         "BILL HICKS",
+         5
+        ],
+        [
+         "ILIZA SHLESINGER",
+         5
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 1080,
+       "recurring_values": [
+        [
+         "THE MOVIE",
+         16
+        ],
+        [
+         "THE SERIES",
+         7
+        ],
+        [
+         "THE BEGINNING",
+         4
+        ],
+        [
+         "THE RETURN",
+         3
+        ],
+        [
+         "A TALE OF TWO SISTERS",
+         3
+        ],
+        [
+         "A FILM BY KEN BURNS AND LYNN NOVICK",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 39,
+     "template": "THE {code} {text}",
+     "rows": 638,
+     "share_pct": 7.244,
+     "examples": [
+      "THE 12TH MAN",
+      "THE 3RD EYE"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{code}",
+       "distinct_in_sample": 5,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 5,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "template": "{text} {n}",
+     "rows": 166,
+     "share_pct": 1.885,
+     "examples": [
+      "A HAUNTED HOUSE 2",
+      "AADU 2"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 147,
+       "recurring_values": [
+        [
+         "CLUB FRIDAY THE SERIES",
+         3
+        ],
+        [
+         "OH MY GHOST",
+         3
+        ],
+        [
+         "REPLY",
+         3
+        ],
+        [
+         "THE",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 48,
+       "recurring_values": [
+        [
+         "2",
+         82
+        ],
+        [
+         "3",
+         15
+        ],
+        [
+         "7",
+         5
+        ],
+        [
+         "9",
+         5
+        ],
+        [
+         "8",
+         4
+        ],
+        [
+         "100",
+         3
+        ],
+        [
+         "6",
+         3
+        ],
+        [
+         "101",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "template": "{text} & {text}",
+     "rows": 112,
+     "share_pct": 1.272,
+     "examples": [
+      "A THIN LINE BETWEEN LOVE & HATE",
+      "ALEXA & KATIE"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 103,
+       "recurring_values": [
+        [
+         "HIGH",
+         3
+        ],
+        [
+         "OCTONAUTS",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 110,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "template": "{text}-{text}",
+     "rows": 101,
+     "share_pct": 1.147,
+     "examples": [
+      "ANT-MAN AND THE WASP",
+      "BEAVIS AND BUTT-HEAD DO AMERICA"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 95,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 90,
+       "recurring_values": [
+        [
+         "THE AFTERPARTY",
+         7
+        ],
+        [
+         "UP",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "template": "{n} {text}",
+     "rows": 75,
+     "share_pct": 0.852,
+     "examples": [
+      "1 MILE TO YOU",
+      "10 DAYS IN SUN CITY"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 42,
+       "recurring_values": [
+        [
+         "3",
+         6
+        ],
+        [
+         "100",
+         5
+        ],
+        [
+         "6",
+         5
+        ],
+        [
+         "2",
+         4
+        ],
+        [
+         "7",
+         4
+        ],
+        [
+         "13",
+         3
+        ],
+        [
+         "14",
+         3
+        ],
+        [
+         "30",
+         3
+        ],
+        [
+         "5",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 69,
+       "recurring_values": [
+        [
+         "DAYS",
+         4
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "template": "{text}, {text}",
+     "rows": 66,
+     "share_pct": 0.749,
+     "examples": [
+      "ABDULLAH, THE FINAL WITNESS",
+      "ALIAS JJ, LA CELEBRIDAD DEL MAL"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 64,
+       "recurring_values": [
+        [
+         "LOVE",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 62,
+       "recurring_values": [
+        [
+         "EXPLAINED",
+         5
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "template": "{text}!",
+     "rows": 43,
+     "share_pct": 0.488,
+     "examples": [
+      "AKAME GA KILL!",
+      "ANGEL BEATS!"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 43,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "template": "{text} {n}: {text}",
+     "rows": 41,
+     "share_pct": 0.466,
+     "examples": [
+      "BALTO 2: WOLF QUEST",
+      "BALTO 3: WINGS OF CHANGE"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 32,
+       "recurring_values": [
+        [
+         "TREMORS",
+         5
+        ],
+        [
+         "INUYASHA THE MOVIE",
+         3
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 11,
+       "recurring_values": [
+        [
+         "2",
+         18
+        ],
+        [
+         "3",
+         9
+        ],
+        [
+         "4",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 40,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "template": "{text} ({text})",
+     "rows": 34,
+     "share_pct": 0.386,
+     "examples": [
+      "ANGU VAIKUNTAPURATHU (MALAYALAM)",
+      "BOOMIKA (HINDI)"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 27,
+       "recurring_values": [
+        [
+         "BOOMIKA",
+         3
+        ],
+        [
+         "GAME OVER",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 25,
+       "recurring_values": [
+        [
+         "HINDI",
+         3
+        ],
+        [
+         "TELUGU",
+         3
+        ],
+        [
+         "TELUGU VERSION",
+         3
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "template": "{text}?",
+     "rows": 34,
+     "share_pct": 0.386,
+     "examples": [
+      "ALBERT PINTO KO GUSSA KYUN AATA HAI?",
+      "ANTHONY KAUN HAI?"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 34,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "template": "{text}: {text}-{text}",
+     "rows": 24,
+     "share_pct": 0.273,
+     "examples": [
+      "AJIN: DEMI-HUMAN",
+      "BERSERK: THE GOLDEN AGE ARC I - THE EGG OF THE KING"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [
+        [
+         "BERSERK",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 23,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 23,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 15,
+     "template": "{text}: {text} & {text}",
+     "rows": 20,
+     "share_pct": 0.227,
+     "examples": [
+      "ARSENIO HALL: SMART & CLASSY",
+      "BARBIE: THE PRINCESS & THE POPSTAR"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 20,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 20,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "template": "{text}: {text}: {text}",
+     "rows": 19,
+     "share_pct": 0.216,
+     "examples": [
+      "DRAGONS: RESCUE RIDERS: HUNT FOR THE GOLDEN DRAGON",
+      "DRAGONS: RESCUE RIDERS: HUTTSGALOR HOLIDAY"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [
+        [
+         "DRAGONS",
+         3
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [
+        [
+         "RESCUE RIDERS",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 20,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "template": "{text}! {text}",
+     "rows": 19,
+     "share_pct": 0.216,
+     "examples": [
+      "AMANDLA! A REVOLUTION IN FOUR PART HARMONY",
+      "GO! LIVE YOUR WAY"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [
+        [
+         "NAILED IT",
+         4
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 17,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 13,
+     "template": "{text} {n} {text}",
+     "rows": 18,
+     "share_pct": 0.204,
+     "examples": [
+      "A 3 MINUTE HUG",
+      "ALI BABA VE 7 C\u00dcCELER"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 19,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 14,
+       "recurring_values": [
+        [
+         "10",
+         4
+        ],
+        [
+         "2",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 20,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "template": "{text}' {text}",
+     "rows": 18,
+     "share_pct": 0.204,
+     "examples": [
+      "A WITCHES' BALL",
+      "ALL HALLOWS' EVE"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 18,
+       "recurring_values": [
+        [
+         "DR. SEUSS",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 20,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 18,
+     "template": "{text} & {text}: {text}",
+     "rows": 16,
+     "share_pct": 0.182,
+     "examples": [
+      "BARBIE & CHELSEA: THE LOST BIRTHDAY",
+      "BEAK & BRAIN: GENIUS BIRDS FROM DOWN UNDER"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 19,
+     "template": "{text}: {text}!",
+     "rows": 16,
+     "share_pct": 0.182,
+     "examples": [
+      "A SECOND CHANCE:  RIVALS!",
+      "BANGKOK LOVE STORIES: HEY YOU!"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 20,
+     "template": "{text}: {text}, {text}",
+     "rows": 14,
+     "share_pct": 0.159,
+     "examples": [
+      "ARIANA GRANDE: EXCUSE ME, I LOVE YOU",
+      "CLUB DE CUERVOS PRESENTS: I, POTRO"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 13,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "template": "{text}\u2019{text}",
+     "rows": 14,
+     "share_pct": 0.159,
+     "examples": [
+      "CAN\u2019T COMPLAIN",
+      "CLOSE YOUR EYES BEFORE IT\u2019S DARK"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "template": "{n}",
+     "rows": 13,
+     "share_pct": 0.148,
+     "examples": [
+      "122",
+      "187"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 13,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 23,
+     "template": "{text}-{text}: {text}",
+     "rows": 13,
+     "share_pct": 0.148,
+     "examples": [
+      "ALT-RIGHT: AGE OF RAGE",
+      "CHEUK WAN-CHI: TWO NIGHT STAND"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 13,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 13,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 13,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 24,
+     "template": "{text}: {text} ({text})",
+     "rows": 12,
+     "share_pct": 0.136,
+     "examples": [
+      "BAAHUBALI: THE BEGINNING (ENGLISH VERSION)",
+      "BAAHUBALI: THE BEGINNING (HINDI VERSION)"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 9,
+       "recurring_values": [
+        [
+         "BAAHUBALI",
+         4
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 9,
+       "recurring_values": [
+        [
+         "THE BEGINNING",
+         4
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 25,
+     "template": "{code}",
+     "rows": 11,
+     "share_pct": 0.125,
+     "examples": [
+      "13TH",
+      "1BR"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{code}",
+       "distinct_in_sample": 11,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 26,
+     "template": "{text} {code}",
+     "rows": 11,
+     "share_pct": 0.125,
+     "examples": [
+      "BACK TO Q82",
+      "BACK TO THE 90S"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 9,
+       "recurring_values": [
+        [
+         "THE",
+         3
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{code}",
+       "distinct_in_sample": 10,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 27,
+     "template": "{text}: {text}?",
+     "rows": 11,
+     "share_pct": 0.125,
+     "examples": [
+      "CARMEL: WHO KILLED MARIA MARTA?",
+      "CLARENCE CLEMONS: WHO DO I THINK I AM?"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 11,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 11,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 28,
+     "template": "{text}/{text}",
+     "rows": 10,
+     "share_pct": 0.114,
+     "examples": [
+      "ALONE/TOGETHER",
+      "C/O KAADHAL"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 8,
+       "recurring_values": [
+        [
+         "FATE",
+         3
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 10,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 29,
+     "template": "{text}, {text}, {text}",
+     "rows": 9,
+     "share_pct": 0.102,
+     "examples": [
+      "BLUE, PAINFUL, FRAGILE",
+      "CRAZY, LOVELY, COOL"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 8,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 9,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 9,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "template": "{text}-{text}-{text}",
+     "rows": 9,
+     "share_pct": 0.102,
+     "examples": [
+      "BE-BE-BEARS",
+      "CAPTAIN UNDERPANTS EPIC CHOICE-O-RAMA"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 9,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 7,
+       "recurring_values": [],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 9,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 36,
+     "template": "{code}: {text}",
+     "rows": 9,
+     "share_pct": 0.102,
+     "examples": [
+      "3BELOW: TALES OF ARCADIA",
+      "9TO5: THE STORY OF A MOVEMENT"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{code}",
+       "distinct_in_sample": 5,
+       "recurring_values": [],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 6,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 31,
+     "template": "{text}, {text}!",
+     "rows": 8,
+     "share_pct": 0.091,
+     "examples": [
+      "GAME OVER, MAN!",
+      "HAIL, CAESAR!"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 7,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 8,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 32,
+     "template": "{text}: {n} {text}",
+     "rows": 7,
+     "share_pct": 0.079,
+     "examples": [
+      "BOBBY SANDS: 66 DAYS",
+      "CITY OF GOD: 10 YEARS LATER"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 7,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 6,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 6,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 33,
+     "template": "{text}: {text} {n}",
+     "rows": 7,
+     "share_pct": 0.079,
+     "examples": [
+      "DREAMWORKS SPOOKY STORIES: VOLUME 2",
+      "KILL BILL: VOL. 1"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 6,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 5,
+       "recurring_values": [],
+       "is_party": true
+      },
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 4,
+       "recurring_values": [
+        [
+         "2",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 34,
+     "template": "{text}: {text}\u2019{text}",
+     "rows": 7,
+     "share_pct": 0.079,
+     "examples": [
+      "ELF PETS: A FOX CUB\u2019S CHRISTMAS TALE",
+      "ELF PETS: SANTA\u2019S REINDEER RESCUE"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 6,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 6,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 7,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 35,
+     "template": "#{text}",
+     "rows": 6,
+     "share_pct": 0.068,
+     "examples": [
+      "#ALIVE",
+      "#BLACKAF"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 6,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 37,
+     "template": "{text}-{n}",
+     "rows": 6,
+     "share_pct": 0.068,
+     "examples": [
+      "FEB-09",
+      "ID-0"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 6,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 6,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 38,
+     "template": "{text}.. {text}",
+     "rows": 6,
+     "share_pct": 0.068,
+     "examples": [
+      "ANI... DR. KASHINATH GHANEKAR",
+      "FEAR FILES... HAR MOD PE DARR"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 6,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 6,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 40,
+     "template": "{n} {text}: {text}",
+     "rows": 5,
+     "share_pct": 0.057,
+     "examples": [
+      "100 YEARS: ONE WOMAN'S FIGHT FOR JUSTICE",
+      "13 REASONS WHY: BEYOND THE REASONS"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 4,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 4,
+       "recurring_values": [],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 5,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ledger": null,
+ "classes": [
+  {
+   "entity": "country",
+   "source": "column",
+   "entities": 748,
+   "entities_capped": false,
+   "classes_found": 4,
+   "iterations": [
+    {
+     "iteration": 0,
+     "uses": "behaviour only",
+     "classes": 4,
+     "changed": null,
+     "silhouette": 0.372,
+     "classes_found_among_misfits": 0
+    }
+   ],
+   "converged": true,
+   "classes": [
+    {
+     "class": 1,
+     "name": "low weekend share, mostly Movie",
+     "entities": 432,
+     "rows": 566,
+     "traits": [
+      {
+       "trait": "weekend share",
+       "class": "1%",
+       "everyone": "20%",
+       "strength": 0.53
+      },
+      {
+       "trait": "share type = Movie",
+       "class": "100%",
+       "everyone": "82%",
+       "strength": 0.51
+      },
+      {
+       "trait": "share type = TV Show",
+       "class": "0%",
+       "everyone": "18%",
+       "strength": 0.51
+      }
+     ],
+     "examples": [
+      "United States, Germany",
+      "United States, China",
+      "Vietnam",
+      "Romania",
+      "Austria"
+     ]
+    },
+    {
+     "class": 2,
+     "name": "high weekend share, mostly Movie",
+     "entities": 120,
+     "rows": 155,
+     "traits": [
+      {
+       "trait": "weekend share",
+       "class": "93%",
+       "everyone": "20%",
+       "strength": 1.98
+      },
+      {
+       "trait": "share type = Movie",
+       "class": "100%",
+       "everyone": "82%",
+       "strength": 0.51
+      },
+      {
+       "trait": "share type = TV Show",
+       "class": "0%",
+       "everyone": "18%",
+       "strength": 0.51
+      }
+     ],
+     "examples": [
+      "Hong Kong, China",
+      "Canada, United States, United Kingdom",
+      "United States, South Africa",
+      "Australia, United Arab Emirates",
+      "Canada, South Africa"
+     ]
+    },
+    {
+     "class": 3,
+     "name": "rarely Movie, mostly TV Show",
+     "entities": 112,
+     "rows": 145,
+     "traits": [
+      {
+       "trait": "share type = Movie",
+       "class": "6%",
+       "everyone": "82%",
+       "strength": 2.17
+      },
+      {
+       "trait": "share type = TV Show",
+       "class": "94%",
+       "everyone": "18%",
+       "strength": 2.17
+      }
+     ],
+     "examples": [
+      "Iceland",
+      "Poland, United States",
+      "United Kingdom, United States, Spain, Germany, Greece, Canada",
+      "China, United Kingdom",
+      "Denmark, United States"
+     ]
+    },
+    {
+     "class": 4,
+     "name": "many type values, many rating values",
+     "entities": 84,
+     "rows": 7110,
+     "traits": [
+      {
+       "trait": "distinct type values",
+       "class": "median 2",
+       "everyone": "median 1",
+       "strength": 2.56
+      },
+      {
+       "trait": "distinct rating values",
+       "class": "median 4",
+       "everyone": "median 1",
+       "strength": 2.32
+      },
+      {
+       "trait": "rows",
+       "class": "median 14",
+       "everyone": "median 1",
+       "strength": 2.31
+      },
+      {
+       "trait": "active days",
+       "class": "median 13",
+       "everyone": "median 1",
+       "strength": 2.29
+      }
+     ],
+     "examples": [
+      "United States",
+      "India",
+      "United Kingdom",
+      "Japan",
+      "South Korea"
+     ]
+    }
+   ],
+   "entities_fitting_no_class": 0,
+   "outliers": [],
+   "features": [
+    "rows",
+    "active days",
+    "days between first and last row",
+    "weekend share",
+    "typical amount (log)",
+    "amount spread (log)",
+    "round-amount share",
+    "share type = Movie",
+    "share type = TV Show",
+    "distinct type values",
+    "share rating = TV-MA",
+    "share rating = TV-14",
+    "share rating = R",
+    "share rating = TV-PG",
+    "share rating = PG-13",
+    "share rating = PG",
+    "distinct rating values"
+   ]
+  }
+ ],
+ "unusual_rows": [
+  {
+   "kind_column": "type",
+   "rows": 275,
+   "by_kind": [
+    {
+     "kind": "Movie",
+     "rows": 226
+    },
+    {
+     "kind": "TV Show",
+     "rows": 49
+    }
+   ],
+   "top": [
+    {
+     "kind": "TV Show",
+     "ent": "United States",
+     "at_time": "2021-02-09 00:00:00",
+     "amount": 1945.0,
+     "z": -25.09
+    },
+    {
+     "kind": "TV Show",
+     "ent": "United States",
+     "at_time": "2017-02-01 00:00:00",
+     "amount": 1946.0,
+     "z": -24.74
+    },
+    {
+     "kind": "TV Show",
+     "ent": "United States",
+     "at_time": "2017-07-01 00:00:00",
+     "amount": 1963.0,
+     "z": -18.82
+    },
+    {
+     "kind": "TV Show",
+     "ent": "United States",
+     "at_time": "2017-07-01 00:00:00",
+     "amount": 1967.0,
+     "z": -17.43
+    },
+    {
+     "kind": "Movie",
+     "ent": "United States",
+     "at_time": "2017-03-31 00:00:00",
+     "amount": 1942.0,
+     "z": -16.96
+    },
+    {
+     "kind": "Movie",
+     "ent": "United States",
+     "at_time": "2017-03-31 00:00:00",
+     "amount": 1942.0,
+     "z": -16.96
+    },
+    {
+     "kind": "Movie",
+     "ent": "United States",
+     "at_time": "2017-03-31 00:00:00",
+     "amount": 1943.0,
+     "z": -16.73
+    },
+    {
+     "kind": "Movie",
+     "ent": "United States",
+     "at_time": "2017-03-31 00:00:00",
+     "amount": 1943.0,
+     "z": -16.73
+    },
+    {
+     "kind": "Movie",
+     "ent": "United States",
+     "at_time": "2017-03-31 00:00:00",
+     "amount": 1943.0,
+     "z": -16.73
+    },
+    {
+     "kind": "Movie",
+     "ent": "United States",
+     "at_time": "2017-03-31 00:00:00",
+     "amount": 1944.0,
+     "z": -16.5
+    },
+    {
+     "kind": "Movie",
+     "ent": "United States",
+     "at_time": "2017-03-31 00:00:00",
+     "amount": 1944.0,
+     "z": -16.5
+    },
+    {
+     "kind": "Movie",
+     "ent": "United States, United Kingdom",
+     "at_time": "2017-03-31 00:00:00",
+     "amount": 1944.0,
+     "z": -16.5
+    },
+    {
+     "kind": "Movie",
+     "ent": "United States",
+     "at_time": "2017-03-31 00:00:00",
+     "amount": 1945.0,
+     "z": -16.26
+    },
+    {
+     "kind": "Movie",
+     "ent": "United States",
+     "at_time": "2017-03-31 00:00:00",
+     "amount": 1945.0,
+     "z": -16.26
+    },
+    {
+     "kind": "Movie",
+     "ent": "United States",
+     "at_time": "2017-03-31 00:00:00",
+     "amount": 1945.0,
+     "z": -16.26
+    }
+   ]
+  }
+ ],
+ "ok": true,
+ "wall_seconds": 22.046997324000017,
+ "peak_memory_mb": 456.99609375
+}

@@ -1,0 +1,18 @@
+{
+ "seconds": 0.692444896000012,
+ "generate_seconds": 0.035155763999995315,
+ "rows": 100000,
+ "summary": "invoices_100000: 100,000 rows, 10 columns\nColumn roles: id: invoice_id; measure: qty, price, subtotal, tax, discount, total \u2026; category: region; flag: customer_type\nsubtotal: 1 pattern\n   100.00%  subtotal = qty \u00d7 price\ntax: 2 patterns, 9,955 zero rows (pattern depends on region)\n    60.03%  tax = 0.11 \u00d7 subtotal  when region in (ID)\n    30.01%  tax = 0.09 \u00d7 subtotal  when region in (SG)\ntotal: 1 pattern, 294 exception rows\n    99.71%  total = subtotal + tax \u2212 discount\nDone in 0.68s",
+ "timings": {
+  "load_s": 0.075,
+  "profile_s": 0.111,
+  "discovery_s": 0.47,
+  "audit_s": 0.024,
+  "classes_s": 0.0,
+  "modules_s": 0.0,
+  "total_s": 0.683
+ },
+ "ok": true,
+ "wall_seconds": 0.8430093860000056,
+ "peak_memory_mb": 177.54296875
+}

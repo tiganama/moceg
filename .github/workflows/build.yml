@@ -1,0 +1,83 @@
+name: Builds
+
+# Test builds on every change: the Python package, the Docker image and the standalone CLI
+# binaries. Nothing is published here (release.yml does that); results are workflow artifacts.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["src/**", "pyproject.toml", "Dockerfile", "packaging/**", ".github/workflows/build.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check --strict dist/*
+      - name: Install the wheel in a clean venv and run it
+        run: |
+          python -m venv /tmp/v && /tmp/v/bin/pip install dist/*.whl
+          /tmp/v/bin/moceg --version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-package
+          path: dist/
+          retention-days: 14
+
+  docker:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t moceg-analytics:ci .
+      - name: Smoke test offline on a low-spec container (2 CPUs, 2 GB)
+        run: |
+          mkdir -p work && python3 .github/scripts/sample_invoices.py work/invoices.csv
+          chmod 777 work
+          docker run --rm --network=none --cpus=2 --memory=2g -v "$PWD/work:/data" moceg-analytics:ci \
+            analyze /data/invoices.csv --json /data/report.json | tee out.txt
+          grep -q "total = subtotal + tax" out.txt
+          python3 -c "import json; json.load(open('work/report.json'))"
+
+  binaries:
+    strategy:
+      fail-fast: false
+      matrix:
+        # macOS minutes cost ten times as much in a private repository: only when run by hand.
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["windows-latest", "ubuntu-22.04", "ubuntu-22.04-arm", "macos-latest"]' || '["windows-latest", "ubuntu-22.04"]') }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ".[excel,binary]"
+      - run: pyinstaller packaging/moceg.spec --noconfirm
+      - name: Run the binary
+        shell: bash
+        run: |
+          BIN=dist/moceg; [ "$RUNNER_OS" = "Windows" ] && BIN=dist/moceg.exe
+          python .github/scripts/sample_invoices.py invoices.csv
+          "$BIN" --version
+          "$BIN" analyze invoices.csv | tee out.txt
+          grep -q "total = subtotal + tax" out.txt
+          "$BIN" check invoices.csv "[total] = [subtotal] + [tax]" | tee check.txt
+          grep -q "40 do not" check.txt
+          "$BIN" licenses > licenses.txt
+          grep -qi duckdb licenses.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moceg-cli-${{ runner.os }}-${{ runner.arch }}
+          path: dist/moceg*
+          retention-days: 14

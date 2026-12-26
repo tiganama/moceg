@@ -1,0 +1,18 @@
+{
+ "seconds": 0.5148303199999873,
+ "generate_seconds": 1.4829982210000026,
+ "rows": 59227,
+ "summary": "netlog_0: 59,227 rows, 5 columns\nColumn roles: datetime: timestamp; ip: src_ip, dst_ip; port: dst_port; measure: bytes\nClasses of hosts: 2 learned from 100 entities (1 refinement passes using who they deal with, classes per pass 2 \u2192 2); 1 fit no class\n   class 1: 98 entities, 114,890 rows: typical\n   class 2: 2 entities, 3,564 rows: many dst_port values, high counterparties' round-amount share\nLogs (src_ip \u2192 dst_ip): 59,227 events, 40 sources, 60 destinations, 2 bursts, 1 scans\nTime (timestamp): 2026-03-01 00:00:00 to 2026-03-03 00:00:00, 0 missing days, 0 unusual days\nDone in 0.51s",
+ "timings": {
+  "load_s": 0.153,
+  "profile_s": 0.057,
+  "discovery_s": 0.001,
+  "audit_s": 0.0,
+  "classes_s": 0.209,
+  "modules_s": 0.217,
+  "total_s": 0.505
+ },
+ "ok": true,
+ "wall_seconds": 2.1093402690000005,
+ "peak_memory_mb": 207.12109375
+}

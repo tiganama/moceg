@@ -1,0 +1,2176 @@
+{
+ "seconds": 5.684074856999985,
+ "summary": "data: 541,877 rows, 8 columns\nLoading: 32 malformed line(s) skipped (wrong number of fields or broken quotes)\nColumn roles: measure: InvoiceNo, Quantity, UnitPrice, CustomerID; category: StockCode, Description, Country; datetime: InvoiceDate\nText Description: 160 templates cover 99.79% of rows, 3,723 parties found in the text\n    74.55%  {text}\n     2.41%  SET OF {n} {text}\n     1.41%  {text} {n} {text}\n     1.30%  {n} {text}\n     0.76%  {text} T-LIGHT HOLDER\n     0.69%  SET {n} {text}\n     0.63%  SET/{n} {text}\n     0.53%  PACK OF 12 {text}\nClasses of StockCode: 1 learned from 4,067 entities (behaviour only); 0 fit no class\n   class 1: 4,067 entities, 541,877 rows: typical\nUnusual amounts for their Country: 58 rows\nTime (InvoiceDate): 2010-12-01 00:00:00 to 2011-12-09 00:00:00, 69 missing days, 1 unusual days\nDone in 5.65s",
+ "report": {
+  "dataset": "data",
+  "rows": 541877,
+  "columns": 8,
+  "roles": {
+   "measure": [
+    "InvoiceNo",
+    "Quantity",
+    "UnitPrice",
+    "CustomerID"
+   ],
+   "category": [
+    "StockCode",
+    "Description",
+    "Country"
+   ],
+   "datetime": [
+    "InvoiceDate"
+   ]
+  },
+  "formulas": [],
+  "modules_run": [
+   "text",
+   "classes",
+   "time"
+  ],
+  "timings": {
+   "load_s": 0.523,
+   "profile_s": 0.817,
+   "discovery_s": 0.057,
+   "audit_s": 0.0,
+   "classes_s": 2.396,
+   "modules_s": 2.623,
+   "total_s": 5.652
+  }
+ },
+ "flows": null,
+ "logs": null,
+ "time": {
+  "column": "InvoiceDate",
+  "first_day": "2010-12-01 00:00:00",
+  "last_day": "2011-12-09 00:00:00",
+  "active_days": 305,
+  "span_days": 374,
+  "missing_days": 69,
+  "unusual_days": [
+   {
+    "day": "2011-12-05 00:00:00",
+    "rows": 5331
+   }
+  ],
+  "median_rows_per_day": 1577.0,
+  "by_weekday": [
+   {
+    "weekday": 1,
+    "n_rows": 95103.0
+   },
+   {
+    "weekday": 2,
+    "n_rows": 101801.0
+   },
+   {
+    "weekday": 3,
+    "n_rows": 94560.0
+   },
+   {
+    "weekday": 4,
+    "n_rows": 103850.0
+   },
+   {
+    "weekday": 5,
+    "n_rows": 82188.0
+   },
+   {
+    "weekday": 7,
+    "n_rows": 64375.0
+   }
+  ]
+ },
+ "text": [
+  {
+   "column": "Description",
+   "rows": 540423,
+   "distinct_values": 4420,
+   "templates_learned": 307,
+   "templates_applied": 160,
+   "rows_matched": 539303,
+   "rows_unmatched": 1120,
+   "coverage_pct": 99.79,
+   "learned_from_rows": 540423,
+   "parties_found": 3723,
+   "rows_with_party": 478962,
+   "templates": [
+    {
+     "id": 1,
+     "template": "{text}",
+     "rows": 402868,
+     "share_pct": 74.547,
+     "examples": [
+      "JUMBO BAG RED RETROSPOT",
+      "PARTY BUNTING"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 3085,
+       "recurring_values": [
+        [
+         "JUMBO BAG RED RETROSPOT",
+         2159
+        ],
+        [
+         "PARTY BUNTING",
+         1727
+        ],
+        [
+         "LUNCH BAG RED RETROSPOT",
+         1638
+        ],
+        [
+         "ASSORTED COLOUR BIRD ORNAMENT",
+         1501
+        ],
+        [
+         "LUNCH BAG BLACK SKULL.",
+         1350
+        ],
+        [
+         "LUNCH BAG SUKI DESIGN",
+         1348
+        ],
+        [
+         "NATURAL SLATE HEART CHALKBOARD",
+         1280
+        ],
+        [
+         "POSTAGE",
+         1252
+        ],
+        [
+         "JUMBO BAG PINK POLKADOT",
+         1251
+        ],
+        [
+         "HEART OF WICKER SMALL",
+         1237
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "template": "SET OF {n} {text}",
+     "rows": 13022,
+     "share_pct": 2.41,
+     "examples": [
+      "SET OF 72 RETROSPOT PAPER  DOILIES",
+      "SET OF 6 SOLDIER SKITTLES"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 11,
+       "recurring_values": [
+        [
+         "6",
+         1829
+        ],
+        [
+         "4",
+         1427
+        ],
+        [
+         "3",
+         1240
+        ],
+        [
+         "36",
+         1143
+        ],
+        [
+         "2",
+         1009
+        ],
+        [
+         "72",
+         588
+        ],
+        [
+         "10",
+         504
+        ],
+        [
+         "5",
+         493
+        ],
+        [
+         "60",
+         435
+        ],
+        [
+         "9",
+         231
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 61,
+       "recurring_values": [
+        [
+         "RETROSPOT PAPER DOILIES",
+         462
+        ],
+        [
+         "SOLDIER SKITTLES",
+         455
+        ],
+        [
+         "NOTEBOOKS IN PARCEL",
+         441
+        ],
+        [
+         "I LOVE LONDON CAKE CASES",
+         435
+        ],
+        [
+         "LED DOLLY LIGHTS",
+         393
+        ],
+        [
+         "SNACK LOAF BAKING CASES",
+         369
+        ],
+        [
+         "PAISLEY FLOWER DOILIES",
+         366
+        ],
+        [
+         "HANGING OWLS OLLIE BEAK",
+         345
+        ],
+        [
+         "TEATIME PAPER DOILIES",
+         339
+        ],
+        [
+         "HERB TINS SKETCHBOOK",
+         305
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "template": "{text} {n} {text}",
+     "rows": 7641,
+     "share_pct": 1.414,
+     "examples": [
+      "MAGNETS PACK OF 4 SWALLOWS",
+      "PHOTO FRAME 3 CLASSIC HANGING"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 39,
+       "recurring_values": [
+        [
+         "MAGNETS PACK OF",
+         519
+        ],
+        [
+         "VINTAGE",
+         342
+        ],
+        [
+         "PHOTO FRAME",
+         257
+        ],
+        [
+         "PAPER LANTERN",
+         253
+        ],
+        [
+         "DOORMAT",
+         238
+        ],
+        [
+         "BUNDLE OF",
+         205
+        ],
+        [
+         "EASTER CRAFT",
+         194
+        ],
+        [
+         "ENVELOPE",
+         181
+        ],
+        [
+         "SEWING SUSAN",
+         173
+        ],
+        [
+         "ANGEL DECORATION",
+         172
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 16,
+       "recurring_values": [
+        [
+         "3",
+         1342
+        ],
+        [
+         "4",
+         822
+        ],
+        [
+         "2",
+         438
+        ],
+        [
+         "50",
+         419
+        ],
+        [
+         "10",
+         298
+        ],
+        [
+         "21",
+         173
+        ],
+        [
+         "9",
+         171
+        ],
+        [
+         "24",
+         58
+        ],
+        [
+         "5",
+         48
+        ],
+        [
+         "7",
+         29
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 41,
+       "recurring_values": [
+        [
+         "SWALLOWS",
+         258
+        ],
+        [
+         "CLASSIC HANGING",
+         257
+        ],
+        [
+         "PIECES",
+         240
+        ],
+        [
+         "SMILEY CATS",
+         238
+        ],
+        [
+         "SCHOOL EXERCISE BOOKS",
+         205
+        ],
+        [
+         "CHICKS",
+         194
+        ],
+        [
+         "METER FOLDING RULER",
+         186
+        ],
+        [
+         "NEEDLE SET",
+         173
+        ],
+        [
+         "BUTTONS",
+         172
+        ],
+        [
+         "SANTAS",
+         166
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "template": "{n} {text}",
+     "rows": 7044,
+     "share_pct": 1.303,
+     "examples": [
+      "12 MESSAGE CARDS WITH ENVELOPES",
+      "20 DOLLY PEGS RETROSPOT"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 14,
+       "recurring_values": [
+        [
+         "4",
+         1049
+        ],
+        [
+         "12",
+         917
+        ],
+        [
+         "3",
+         709
+        ],
+        [
+         "6",
+         365
+        ],
+        [
+         "36",
+         273
+        ],
+        [
+         "20",
+         237
+        ],
+        [
+         "75",
+         135
+        ],
+        [
+         "2",
+         100
+        ],
+        [
+         "200",
+         57
+        ],
+        [
+         "5",
+         35
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 50,
+       "recurring_values": [
+        [
+         "MESSAGE CARDS WITH ENVELOPES",
+         265
+        ],
+        [
+         "EGG HOUSE PAINTED WOOD",
+         258
+        ],
+        [
+         "DOLLY PEGS RETROSPOT",
+         237
+        ],
+        [
+         "DRAWER ANTIQUE WHITE WOOD CABINET",
+         213
+        ],
+        [
+         "ROCKET BALLOONS",
+         207
+        ],
+        [
+         "DOILIES VINTAGE CHRISTMAS",
+         181
+        ],
+        [
+         "ROSE MORRIS BOXED CANDLES",
+         174
+        ],
+        [
+         "COLOURED PARTY BALLOONS",
+         170
+        ],
+        [
+         "VANILLA BOTANICAL CANDLES",
+         168
+        ],
+        [
+         "IVORY ROSE PEG PLACE SETTINGS",
+         150
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "template": "{text} T-LIGHT HOLDER",
+     "rows": 4126,
+     "share_pct": 0.763,
+     "examples": [
+      "VINTAGE GLASS T-LIGHT HOLDER",
+      "MINI CAKE STAND T-LIGHT HOLDER"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text} T",
+       "distinct_in_sample": 34,
+       "recurring_values": [
+        [
+         "VINTAGE GLASS",
+         154
+        ],
+        [
+         "MINI CAKE STAND",
+         148
+        ],
+        [
+         "ASSORTED COLOUR",
+         126
+        ],
+        [
+         "BLACK CANDELABRA",
+         92
+        ],
+        [
+         "PINK HANGING HEART",
+         79
+        ],
+        [
+         "FOLK ART METAL STAR",
+         67
+        ],
+        [
+         "COLOURED GLASS STAR",
+         61
+        ],
+        [
+         "FLOWERS CHANDELIER",
+         49
+        ],
+        [
+         "BEADED CHANDELIER",
+         47
+        ],
+        [
+         "IVORY CHANDELIER",
+         46
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 18,
+     "template": "SET {n} {text}",
+     "rows": 3727,
+     "share_pct": 0.69,
+     "examples": [
+      "SET 10 NIGHT OWL LIGHTS",
+      "SET 40 HEART SHAPE PETIT FOUR CASES"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 7,
+       "recurring_values": [
+        [
+         "10",
+         299
+        ],
+        [
+         "3",
+         250
+        ],
+        [
+         "40",
+         167
+        ],
+        [
+         "8",
+         119
+        ],
+        [
+         "12",
+         115
+        ],
+        [
+         "6",
+         109
+        ],
+        [
+         "4",
+         100
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [
+        [
+         "NIGHT OWL LIGHTS",
+         174
+        ],
+        [
+         "HEART SHAPE PETIT FOUR CASES",
+         167
+        ],
+        [
+         "SONG BIRD PAPER EGGS ASSORTED",
+         143
+        ],
+        [
+         "LIGHTS NIGHT OWL",
+         125
+        ],
+        [
+         "VINTAGE DOILY CHALK",
+         115
+        ],
+        [
+         "CANDLES VINTAGE DOILY",
+         112
+        ],
+        [
+         "FOOTBALL CELEBRATION CANDLES",
+         109
+        ],
+        [
+         "WICKER STORAGE BASKETS",
+         74
+        ],
+        [
+         "VALENTINE DECOUPAGE HEART BOX",
+         67
+        ],
+        [
+         "WICKER OVAL BASKETS W LIDS",
+         33
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "template": "SET/{n} {text}",
+     "rows": 3392,
+     "share_pct": 0.628,
+     "examples": [
+      "SET/3 VANILLA SCENTED CANDLE IN BOX",
+      "SET/4 SKULL BADGES"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 6,
+       "recurring_values": [
+        [
+         "4",
+         652
+        ],
+        [
+         "3",
+         651
+        ],
+        [
+         "6",
+         291
+        ],
+        [
+         "10",
+         160
+        ],
+        [
+         "12",
+         144
+        ],
+        [
+         "20",
+         25
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 29,
+       "recurring_values": [
+        [
+         "VANILLA SCENTED CANDLE IN BOX",
+         172
+        ],
+        [
+         "SKULL BADGES",
+         169
+        ],
+        [
+         "WHITE RETRO STORAGE CUBES",
+         163
+        ],
+        [
+         "IVORY POLKADOT PARTY CANDLES",
+         160
+        ],
+        [
+         "SPRING FLOWER DECORATION",
+         132
+        ],
+        [
+         "OCEAN SCENT CANDLE JEWEL BOX",
+         119
+        ],
+        [
+         "ROSE CANDLE IN JEWELLED BOX",
+         119
+        ],
+        [
+         "FRUIT SALAD PAPER PLATES",
+         105
+        ],
+        [
+         "FRUIT SALAD PAPER CUPS",
+         104
+        ],
+        [
+         "TAPER CANDLES",
+         95
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 28,
+     "template": "PACK OF 12 {text}",
+     "rows": 2844,
+     "share_pct": 0.526,
+     "examples": [
+      "PACK OF 12 COLOURED PENCILS",
+      "PACK OF 12 STICKY BUNNIES"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 8,
+       "recurring_values": [
+        [
+         "COLOURED PENCILS",
+         223
+        ],
+        [
+         "STICKY BUNNIES",
+         176
+        ],
+        [
+         "BLUE PAISLEY TISSUES",
+         156
+        ],
+        [
+         "PAISLEY PARK TISSUES",
+         141
+        ],
+        [
+         "DOLLY GIRL TISSUES",
+         138
+        ],
+        [
+         "CIRCUS PARADE TISSUES",
+         104
+        ],
+        [
+         "CHRISTMAS FUN CARDS",
+         41
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "template": "{text} & {text}",
+     "rows": 2655,
+     "share_pct": 0.491,
+     "examples": [
+      "LADIES & GENTLEMEN METAL SIGN",
+      "VINTAGE SNAKES & LADDERS"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 23,
+       "recurring_values": [
+        [
+         "LADIES",
+         485
+        ],
+        [
+         "VINTAGE SNAKES",
+         401
+        ],
+        [
+         "PLAYING CARDS KEEP CALM",
+         347
+        ],
+        [
+         "TRADITIONAL NAUGHTS",
+         268
+        ],
+        [
+         "GIN",
+         249
+        ],
+        [
+         "CHARLIE",
+         209
+        ],
+        [
+         "POLKADOT COFFEE CUP",
+         113
+        ],
+        [
+         "LARGE HANGING IVORY",
+         97
+        ],
+        [
+         "PIG KEYRING WITH LIGHT",
+         83
+        ],
+        [
+         "EUCALYPTUS",
+         79
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 24,
+       "recurring_values": [
+        [
+         "GENTLEMEN METAL SIGN",
+         485
+        ],
+        [
+         "LADDERS",
+         401
+        ],
+        [
+         "CARRY ON",
+         347
+        ],
+        [
+         "CROSSES",
+         268
+        ],
+        [
+         "TONIC DIET GREETING CARD",
+         249
+        ],
+        [
+         "LOLA WASTEPAPER BIN FLORA",
+         119
+        ],
+        [
+         "SAUCER PINK",
+         113
+        ],
+        [
+         "RED WOOD BIRD",
+         97
+        ],
+        [
+         "LOLA WASTEPAPER BIN BLUE",
+         90
+        ],
+        [
+         "SOUND",
+         83
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "template": "WHITE HANGING HEART T-LIGHT HOLDER",
+     "rows": 2369,
+     "share_pct": 0.438,
+     "examples": [
+      "WHITE HANGING HEART T-LIGHT HOLDER"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 7,
+     "template": "REGENCY CAKESTAND 3 TIER",
+     "rows": 2200,
+     "share_pct": 0.407,
+     "examples": [
+      "REGENCY CAKESTAND 3 TIER"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 8,
+     "template": "{text}/{text}",
+     "rows": 2111,
+     "share_pct": 0.391,
+     "examples": [
+      "BLACK/BLUE POLKADOT UMBRELLA",
+      "SMALL HANGING IVORY/RED WOOD BIRD"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 51,
+       "recurring_values": [
+        [
+         "BLACK",
+         294
+        ],
+        [
+         "SMALL HANGING IVORY",
+         275
+        ],
+        [
+         "VINTAGE BILLBOARD LOVE",
+         202
+        ],
+        [
+         "BLUE",
+         124
+        ],
+        [
+         "FOLDING UMBRELLA RED",
+         121
+        ],
+        [
+         "PINK",
+         111
+        ],
+        [
+         "ORIGAMI ROSE INCENSE",
+         99
+        ],
+        [
+         "ORIGAMI SANDLEWOOD INCENSE",
+         94
+        ],
+        [
+         "ORIGAMI LAVENDER INCENSE",
+         86
+        ],
+        [
+         "ORIGAMI JASMINE INCENSE",
+         85
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 69,
+       "recurring_values": [
+        [
+         "BLUE POLKADOT UMBRELLA",
+         294
+        ],
+        [
+         "RED WOOD BIRD",
+         275
+        ],
+        [
+         "CANDLE SET",
+         261
+        ],
+        [
+         "HATE MUG",
+         202
+        ],
+        [
+         "CREAM STRIPE CUSHION COVER",
+         170
+        ],
+        [
+         "WHITE POLKADOT",
+         121
+        ],
+        [
+         "CAND SET",
+         94
+        ],
+        [
+         "CANDL SET",
+         86
+        ],
+        [
+         "PURPLE RETRO RADIO",
+         55
+        ],
+        [
+         "CRYSTAL EARRINGS",
+         53
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 24,
+     "template": "{text}, {text}",
+     "rows": 1878,
+     "share_pct": 0.348,
+     "examples": [
+      "METAL SIGN,CUPCAKE SINGLE HOOK",
+      "SWISS ROLL TOWEL, CHOCOLATE  SPOTS"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 29,
+       "recurring_values": [
+        [
+         "METAL SIGN",
+         239
+        ],
+        [
+         "GREETING CARD",
+         147
+        ],
+        [
+         "SWISS ROLL TOWEL",
+         139
+        ],
+        [
+         "TRAY",
+         86
+        ],
+        [
+         "ART LIGHTS",
+         63
+        ],
+        [
+         "CHRISTMAS GARLAND STARS",
+         49
+        ],
+        [
+         "WRAP",
+         39
+        ],
+        [
+         "ACRYLIC HANGING JEWEL",
+         36
+        ],
+        [
+         "SMALL POP BOX",
+         34
+        ],
+        [
+         "ACRYLIC JEWEL ICICLE",
+         23
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 33,
+       "recurring_values": [
+        [
+         "CUPCAKE SINGLE HOOK",
+         239
+        ],
+        [
+         "CHOCOLATE SPOTS",
+         104
+        ],
+        [
+         "BREAKFAST IN BED",
+         86
+        ],
+        [
+         "FUNK MONKEY",
+         63
+        ],
+        [
+         "STICKY GORDON",
+         54
+        ],
+        [
+         "OVERCROWDED POOL.",
+         53
+        ],
+        [
+         "TREES",
+         49
+        ],
+        [
+         "PINK SPOTS",
+         43
+        ],
+        [
+         "TWO SISTERS.",
+         40
+        ],
+        [
+         "BILLBOARD FONTS DESIGN",
+         35
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 54,
+     "template": "{text}+{text}",
+     "rows": 1768,
+     "share_pct": 0.327,
+     "examples": [
+      "RIBBON REEL FLORA + FAUNA",
+      "ASSTD FRUIT+FLOWERS FRIDGE MAGNETS"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 23,
+       "recurring_values": [
+        [
+         "RIBBON REEL FLORA",
+         141
+        ],
+        [
+         "ASSTD FRUIT",
+         70
+        ],
+        [
+         "DOOR HANGER MUM",
+         67
+        ],
+        [
+         "NECKLACE",
+         67
+        ],
+        [
+         "GREEN ENAMEL",
+         56
+        ],
+        [
+         "PAINTED LIGHTBULB STAR",
+         54
+        ],
+        [
+         "PINK CHICK EGG WARMER",
+         41
+        ],
+        [
+         "LADYBIRD",
+         37
+        ],
+        [
+         "PINK ENAMEL",
+         32
+        ],
+        [
+         "TURQ",
+         26
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [
+        [
+         "FAUNA",
+         141
+        ],
+        [
+         "GLASS HAIR COMB",
+         93
+        ],
+        [
+         "FLOWERS FRIDGE MAGNETS",
+         70
+        ],
+        [
+         "DADS ROOM",
+         67
+        ],
+        [
+         "MOON",
+         54
+        ],
+        [
+         "EGG CUP",
+         41
+        ],
+        [
+         "BEE RAFFIA FOOD COVER",
+         37
+        ],
+        [
+         "GLASS BRACELET",
+         32
+        ],
+        [
+         "BRACELET SET BLUE BLOSSOM",
+         26
+        ],
+        [
+         "RED BOUDICCA LARGE BRACELET",
+         26
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 20,
+     "template": "{text} {n}",
+     "rows": 1651,
+     "share_pct": 0.306,
+     "examples": [
+      "CUPCAKE LACE PAPER SET 6",
+      "BALLOON WATER BOMB PACK OF 35"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 16,
+       "recurring_values": [
+        [
+         "CUPCAKE LACE PAPER SET",
+         192
+        ],
+        [
+         "BALLOON WATER BOMB PACK OF",
+         163
+        ],
+        [
+         "BABUSHKA LIGHTS STRING OF",
+         155
+        ],
+        [
+         "FOOD COVER WITH BEADS SET",
+         149
+        ],
+        [
+         "BLUE SAVANNAH PICNIC HAMPER FOR",
+         124
+        ],
+        [
+         "GROW YOUR OWN HERBS SET OF",
+         93
+        ],
+        [
+         "GROW YOUR OWN FLOWERS SET OF",
+         85
+        ],
+        [
+         "PINK HAWAIIAN PICNIC HAMPER FOR",
+         55
+        ],
+        [
+         "TEATIME FUNKY FLOWER BACKPACK FOR",
+         55
+        ],
+        [
+         "SOLD AS",
+         3
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 11,
+       "recurring_values": [
+        [
+         "2",
+         383
+        ],
+        [
+         "6",
+         192
+        ],
+        [
+         "3",
+         178
+        ],
+        [
+         "35",
+         163
+        ],
+        [
+         "10",
+         155
+        ],
+        [
+         "20713",
+         3
+        ],
+        [
+         "23343",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 126,
+     "template": "{text} {n}'{text}",
+     "rows": 1544,
+     "share_pct": 0.286,
+     "examples": [
+      "ROLL WRAP 50'S CHRISTMAS",
+      "GIANT 50'S CHRISTMAS CRACKER"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 10,
+     "template": "FRENCH BLUE METAL DOOR SIGN {n}",
+     "rows": 1508,
+     "share_pct": 0.279,
+     "examples": [
+      "FRENCH BLUE METAL DOOR SIGN 1",
+      "FRENCH BLUE METAL DOOR SIGN 2"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 10,
+       "recurring_values": [
+        [
+         "1",
+         213
+        ],
+        [
+         "2",
+         196
+        ],
+        [
+         "3",
+         170
+        ],
+        [
+         "5",
+         164
+        ],
+        [
+         "4",
+         161
+        ],
+        [
+         "6",
+         137
+        ],
+        [
+         "8",
+         130
+        ],
+        [
+         "7",
+         122
+        ],
+        [
+         "9",
+         110
+        ],
+        [
+         "0",
+         105
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "template": "SET OF 3 CAKE TINS PANTRY DESIGN",
+     "rows": 1473,
+     "share_pct": 0.273,
+     "examples": [
+      "SET OF 3 CAKE TINS PANTRY DESIGN"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 93,
+     "template": "{text} T-LIGHT {text}",
+     "rows": 1450,
+     "share_pct": 0.268,
+     "examples": [
+      "PEARL CRYSTAL PUMPKIN T-LIGHT HLDR",
+      "CACTI T-LIGHT CANDLES"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text} T",
+       "distinct_in_sample": 6,
+       "recurring_values": [
+        [
+         "PEARL CRYSTAL PUMPKIN",
+         164
+        ],
+        [
+         "CACTI",
+         148
+        ],
+        [
+         "PORCELAIN",
+         105
+        ],
+        [
+         "HYACINTH BULB",
+         49
+        ],
+        [
+         "UBO",
+         5
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "LIGHT {text}",
+       "distinct_in_sample": 6,
+       "recurring_values": [
+        [
+         "CANDLES",
+         197
+        ],
+        [
+         "HLDR",
+         164
+        ],
+        [
+         "HOLDERS ASSORTED",
+         105
+        ],
+        [
+         "TRIOBASE PURPLE",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "template": "PACK OF 6 {text}",
+     "rows": 1414,
+     "share_pct": 0.262,
+     "examples": [
+      "PACK OF 6 SANDCASTLE FLAGS ASSORTED",
+      "PACK OF 6 PANNETONE GIFT BOXES"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 8,
+       "recurring_values": [
+        [
+         "SANDCASTLE FLAGS ASSORTED",
+         231
+        ],
+        [
+         "PANNETONE GIFT BOXES",
+         182
+        ],
+        [
+         "LARGE FRUIT STRAWS",
+         154
+        ],
+        [
+         "COCKTAIL PARASOL STRAWS",
+         120
+        ],
+        [
+         "HANDBAG GIFT BOXES",
+         115
+        ],
+        [
+         "SMALL FRUIT STRAWS",
+         115
+        ],
+        [
+         "SWEETIE GIFT BOXES",
+         105
+        ],
+        [
+         "PANETTONE GIFT BOXES",
+         19
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "template": "PACK OF 72 RETROSPOT CAKE CASES",
+     "rows": 1385,
+     "share_pct": 0.256,
+     "examples": [
+      "PACK OF 72 RETROSPOT CAKE CASES"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 13,
+     "template": "{code} {text}",
+     "rows": 1285,
+     "share_pct": 0.238,
+     "examples": [
+      "SET3 BOOK BOX GREEN GINGHAM FLOWER",
+      "3D TRADITIONAL CHRISTMAS STICKERS"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{code}",
+       "distinct_in_sample": 6,
+       "recurring_values": [
+        [
+         "3D",
+         870
+        ],
+        [
+         "SET3",
+         269
+        ],
+        [
+         "N0",
+         49
+        ],
+        [
+         "18PC",
+         43
+        ],
+        [
+         "6PC",
+         38
+        ],
+        [
+         "A4",
+         16
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 13,
+       "recurring_values": [
+        [
+         "BOOK BOX GREEN GINGHAM FLOWER",
+         269
+        ],
+        [
+         "TRADITIONAL CHRISTMAS STICKERS",
+         201
+        ],
+        [
+         "VINTAGE CHRISTMAS STICKERS",
+         190
+        ],
+        [
+         "CHRISTMAS STAMPS STICKERS",
+         145
+        ],
+        [
+         "SHEET OF DOG STICKERS",
+         116
+        ],
+        [
+         "DOG PICTURE PLAYING CARDS",
+         90
+        ],
+        [
+         "SHEET OF CAT STICKERS",
+         77
+        ],
+        [
+         "HEARTS HONEYCOMB PAPER GARLAND",
+         51
+        ],
+        [
+         "SINGING METAL SIGN",
+         49
+        ],
+        [
+         "WOODEN CUTLERY SET DISPOSABLE",
+         43
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 128,
+     "template": "{text} {code} {text}",
+     "rows": 1251,
+     "share_pct": 0.231,
+     "examples": [
+      "LAUNDRY 15C METAL SIGN",
+      "ENGLISH ROSE NOTEBOOK A7 SIZE"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 15,
+     "template": "SET OF 4 KNICK KNACK TINS {text}",
+     "rows": 1243,
+     "share_pct": 0.23,
+     "examples": [
+      "SET OF 4 KNICK KNACK TINS DOILY",
+      "SET OF 4 KNICK KNACK TINS LONDON"
+     ],
+     "variable_slots": [
+      {
+       "slot": "KNICK KNACK TINS {text}",
+       "distinct_in_sample": 6,
+       "recurring_values": [
+        [
+         "DOILY",
+         373
+        ],
+        [
+         "LONDON",
+         293
+        ],
+        [
+         "POPPIES",
+         195
+        ],
+        [
+         "DOILEY",
+         194
+        ],
+        [
+         "LEAF",
+         132
+        ],
+        [
+         "LEAVES",
+         56
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "template": "PAPER CHAIN KIT 50'S CHRISTMAS",
+     "rows": 1210,
+     "share_pct": 0.224,
+     "examples": [
+      "PAPER CHAIN KIT 50'S CHRISTMAS"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 17,
+     "template": "S/{n} {text}",
+     "rows": 1205,
+     "share_pct": 0.223,
+     "examples": [
+      "S/6 WOODEN SKITTLES IN COTTON BAG",
+      "S/4 PINK FLOWER CANDLES IN BOWL"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 6,
+       "recurring_values": [
+        [
+         "4",
+         765
+        ],
+        [
+         "6",
+         263
+        ],
+        [
+         "12",
+         71
+        ],
+        [
+         "15",
+         64
+        ],
+        [
+         "2",
+         31
+        ],
+        [
+         "3",
+         11
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [
+        [
+         "WOODEN SKITTLES IN COTTON BAG",
+         243
+        ],
+        [
+         "PINK FLOWER CANDLES IN BOWL",
+         200
+        ],
+        [
+         "IVORY MINI ROSE CANDLE IN BOWL",
+         173
+        ],
+        [
+         "CACTI CANDLES",
+         164
+        ],
+        [
+         "VALENTINE DECOUPAGE HEART BOX",
+         132
+        ],
+        [
+         "MINI RABBIT EASTER",
+         71
+        ],
+        [
+         "BLACK MINI ROSE CANDLE IN BOWL",
+         68
+        ],
+        [
+         "SILVER GLASS BAUBLES IN BAG",
+         64
+        ],
+        [
+         "ZINC HEART DESIGN PLANTERS",
+         29
+        ],
+        [
+         "GROOVY CAT MAGNETS",
+         27
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 19,
+     "template": "SET OF 4 PANTRY JELLY MOULDS",
+     "rows": 1111,
+     "share_pct": 0.206,
+     "examples": [
+      "SET OF 4 PANTRY JELLY MOULDS"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 21,
+     "template": "VICTORIAN GLASS HANGING T-LIGHT",
+     "rows": 1072,
+     "share_pct": 0.198,
+     "examples": [
+      "VICTORIAN GLASS HANGING T-LIGHT"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 23,
+     "template": "SET/20 RED RETROSPOT PAPER NAPKINS",
+     "rows": 1015,
+     "share_pct": 0.188,
+     "examples": [
+      "SET/20 RED RETROSPOT PAPER NAPKINS"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 25,
+     "template": "12 PENCILS TALL TUBE {text}",
+     "rows": 989,
+     "share_pct": 0.183,
+     "examples": [
+      "12 PENCILS TALL TUBE RED RETROSPOT",
+      "12 PENCILS TALL TUBE SKULLS"
+     ],
+     "variable_slots": [
+      {
+       "slot": "PENCILS TALL TUBE {text}",
+       "distinct_in_sample": 4,
+       "recurring_values": [
+        [
+         "RED RETROSPOT",
+         287
+        ],
+        [
+         "SKULLS",
+         266
+        ],
+        [
+         "WOODLAND",
+         256
+        ],
+        [
+         "POSY",
+         180
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 26,
+     "template": "RETROSPOT TEA SET CERAMIC 11 PC",
+     "rows": 988,
+     "share_pct": 0.183,
+     "examples": [
+      "RETROSPOT TEA SET CERAMIC 11 PC"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 27,
+     "template": "6 RIBBONS RUSTIC CHARM",
+     "rows": 986,
+     "share_pct": 0.182,
+     "examples": [
+      "6 RIBBONS RUSTIC CHARM"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 29,
+     "template": "BAKING SET 9 PIECE RETROSPOT",
+     "rows": 974,
+     "share_pct": 0.18,
+     "examples": [
+      "BAKING SET 9 PIECE RETROSPOT"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 30,
+     "template": "REX CASH+CARRY JUMBO SHOPPER",
+     "rows": 967,
+     "share_pct": 0.179,
+     "examples": [
+      "REX CASH+CARRY JUMBO SHOPPER"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 31,
+     "template": "CHARLIE+LOLA {text}",
+     "rows": 955,
+     "share_pct": 0.177,
+     "examples": [
+      "CHARLIE+LOLA PINK HOT WATER BOTTLE",
+      "CHARLIE + LOLA RED HOT WATER BOTTLE"
+     ],
+     "variable_slots": [
+      {
+       "slot": "LOLA {text}",
+       "distinct_in_sample": 4,
+       "recurring_values": [
+        [
+         "RED HOT WATER BOTTLE",
+         430
+        ],
+        [
+         "PINK HOT WATER BOTTLE",
+         318
+        ],
+        [
+         "BISCUITS TINS",
+         121
+        ],
+        [
+         "MY ROOM DOOR SIGN",
+         86
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 32,
+     "template": "SET/5 RED RETROSPOT LID GLASS BOWLS",
+     "rows": 936,
+     "share_pct": 0.173,
+     "examples": [
+      "SET/5 RED RETROSPOT LID GLASS BOWLS"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 33,
+     "template": "SET OF 3 REGENCY CAKE TINS",
+     "rows": 919,
+     "share_pct": 0.17,
+     "examples": [
+      "SET OF 3 REGENCY CAKE TINS"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 34,
+     "template": "PACK OF 60 PINK PAISLEY CAKE CASES",
+     "rows": 896,
+     "share_pct": 0.166,
+     "examples": [
+      "PACK OF 60 PINK PAISLEY CAKE CASES"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 35,
+     "template": "60 TEATIME FAIRY CAKE CASES",
+     "rows": 871,
+     "share_pct": 0.161,
+     "examples": [
+      "60 TEATIME FAIRY CAKE CASES"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 36,
+     "template": "SET OF 6 SPICE TINS PANTRY DESIGN",
+     "rows": 870,
+     "share_pct": 0.161,
+     "examples": [
+      "SET OF 6 SPICE TINS PANTRY DESIGN"
+     ],
+     "variable_slots": []
+    }
+   ]
+  }
+ ],
+ "ledger": null,
+ "classes": [
+  {
+   "entity": "StockCode",
+   "source": "column",
+   "entities": 4067,
+   "entities_capped": false,
+   "classes_found": 1,
+   "iterations": [
+    {
+     "iteration": 0,
+     "uses": "behaviour only",
+     "classes": 1,
+     "changed": null,
+     "silhouette": 0.192,
+     "classes_found_among_misfits": 0
+    }
+   ],
+   "converged": true,
+   "classes": [
+    {
+     "class": 1,
+     "name": "typical",
+     "entities": 4067,
+     "rows": 541877,
+     "traits": [],
+     "examples": [
+      "85123A",
+      "22423",
+      "85099B",
+      "47566",
+      "20725"
+     ]
+    }
+   ],
+   "entities_fitting_no_class": 0,
+   "outliers": [],
+   "features": [
+    "rows",
+    "active days",
+    "days between first and last row",
+    "weekend share",
+    "night share (00-06)",
+    "typical amount (log)",
+    "amount spread (log)",
+    "round-amount share",
+    "share of rows that are money in",
+    "share Country = United Kingdom",
+    "share Country = Germany",
+    "share Country = France",
+    "share Country = EIRE",
+    "share Country = Spain",
+    "share Country = Netherlands",
+    "distinct Country values"
+   ]
+  }
+ ],
+ "unusual_rows": [
+  {
+   "kind_column": "Country",
+   "rows": 58,
+   "by_kind": [
+    {
+     "kind": "United Kingdom",
+     "rows": 55
+    },
+    {
+     "kind": "Czech Republic",
+     "rows": 2
+    },
+    {
+     "kind": "France",
+     "rows": 1
+    }
+   ],
+   "top": [
+    {
+     "kind": "United Kingdom",
+     "ent": "23843",
+     "at_time": "2011-12-09 09:15:00",
+     "amount": 80995.0,
+     "z": 9.65
+    },
+    {
+     "kind": "United Kingdom",
+     "ent": "23843",
+     "at_time": "2011-12-09 09:27:00",
+     "amount": -80995.0,
+     "z": 9.65
+    },
+    {
+     "kind": "United Kingdom",
+     "ent": "23166",
+     "at_time": "2011-01-18 10:01:00",
+     "amount": 74215.0,
+     "z": 9.56
+    },
+    {
+     "kind": "United Kingdom",
+     "ent": "23166",
+     "at_time": "2011-01-18 10:17:00",
+     "amount": -74215.0,
+     "z": 9.56
+    },
+    {
+     "kind": "United Kingdom",
+     "ent": "84826",
+     "at_time": "2011-11-25 15:57:00",
+     "amount": 12540.0,
+     "z": 7.83
+    },
+    {
+     "kind": "United Kingdom",
+     "ent": "23005",
+     "at_time": "2011-06-14 10:37:00",
+     "amount": -9600.0,
+     "z": 7.57
+    },
+    {
+     "kind": "United Kingdom",
+     "ent": "23005",
+     "at_time": "2011-06-14 10:37:00",
+     "amount": -9600.0,
+     "z": 7.57
+    },
+    {
+     "kind": "United Kingdom",
+     "ent": "84347",
+     "at_time": "2010-12-02 14:23:00",
+     "amount": -9360.0,
+     "z": 7.55
+    },
+    {
+     "kind": "United Kingdom",
+     "ent": "23003",
+     "at_time": "2011-06-14 10:36:00",
+     "amount": -9058.0,
+     "z": 7.52
+    },
+    {
+     "kind": "United Kingdom",
+     "ent": "37413",
+     "at_time": "2011-01-28 12:03:00",
+     "amount": 5568.0,
+     "z": 7.04
+    },
+    {
+     "kind": "United Kingdom",
+     "ent": "72140F",
+     "at_time": "2011-03-09 17:25:00",
+     "amount": -5368.0,
+     "z": 7.01
+    },
+    {
+     "kind": "United Kingdom",
+     "ent": "79323W",
+     "at_time": "2011-10-31 15:17:00",
+     "amount": -4830.0,
+     "z": 6.91
+    },
+    {
+     "kind": "United Kingdom",
+     "ent": "84077",
+     "at_time": "2011-10-27 12:26:00",
+     "amount": 4800.0,
+     "z": 6.9
+    },
+    {
+     "kind": "United Kingdom",
+     "ent": "22197",
+     "at_time": "2011-05-27 10:52:00",
+     "amount": 4300.0,
+     "z": 6.79
+    },
+    {
+     "kind": "United Kingdom",
+     "ent": "85123A",
+     "at_time": "2011-06-09 15:04:00",
+     "amount": 4000.0,
+     "z": 6.72
+    }
+   ]
+  }
+ ],
+ "ok": true,
+ "wall_seconds": 5.793508534000011,
+ "peak_memory_mb": 615.81640625
+}

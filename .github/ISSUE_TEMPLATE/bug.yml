@@ -1,0 +1,23 @@
+name: Something is wrong
+description: Moceg failed, or gave a wrong answer
+body:
+  - type: markdown
+    attributes:
+      value: "Please do not attach real client or personal data. A few made-up rows are enough."
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you run, what happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: rows
+    attributes:
+      label: Made-up rows that show the problem
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Version (`moceg --version`) and how you installed it
+    validations:
+      required: true

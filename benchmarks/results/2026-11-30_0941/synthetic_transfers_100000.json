@@ -1,0 +1,18 @@
+{
+ "seconds": 2.2203324709999777,
+ "generate_seconds": 0.03198742899999729,
+ "rows": 100007,
+ "summary": "transfers_100000: 100,007 rows, 4 columns\nColumn roles: account: sender_account, receiver_account; measure: amount; datetime: created_at\nClasses of accounts: 2 learned from 3,008 entities (1 refinement passes using who they deal with, classes per pass 2 \u2192 2); 2 fit no class\n   class 1: 3,000 entities, 200,000 rows: typical\n   class 2: 8 entities, 14 rows: low share of counterparties in class 1, high share of counterparties in class 2\nFlows (sender_account \u2192 receiver_account): 100,007 transfers, 3,008 accounts; 117 balanced pass-through, 1562 rapid pass-through, 31 matched round trips (of 543), 35 matched loops of three (of 12,069)\nTime (created_at): 2026-01-01 00:00:00 to 2026-03-31 00:00:00, 0 missing days, 0 unusual days\nDone in 2.21s",
+ "timings": {
+  "load_s": 0.065,
+  "profile_s": 0.058,
+  "discovery_s": 0.001,
+  "audit_s": 0.0,
+  "classes_s": 1.763,
+  "modules_s": 1.773,
+  "total_s": 2.206
+ },
+ "ok": true,
+ "wall_seconds": 2.36258954500002,
+ "peak_memory_mb": 472.96484375
+}

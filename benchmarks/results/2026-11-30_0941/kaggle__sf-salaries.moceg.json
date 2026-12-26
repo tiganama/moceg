@@ -1,0 +1,1829 @@
+{
+ "seconds": 4.511935426000008,
+ "summary": "Salaries: 148,654 rows, 13 columns\nLoading: read as text, then cleaned, because some values further down the file do not fit the column's type (the rows are kept): BasePay, OvertimePay, OtherPay\nColumn roles: id: Id; account: EmployeeName; category: JobTitle; measure: BasePay, OvertimePay, OtherPay, Benefits, TotalPay, TotalPayBenefits \u2026; constant: Notes, Agency; flag: Status\nTotalPayBenefits: 2 patterns, 30 zero rows (pattern depends on Year)\n    75.66%  TotalPayBenefits = Benefits + TotalPay  when Year in (2012, 2013, 2014)\n    24.32%  TotalPayBenefits = TotalPay  when Year in (2011)\nTotalPay: 1 pattern, 317 rows with empty inputs, 368 zero rows\n    99.54%  TotalPay = BasePay + OvertimePay + OtherPay\nText JobTitle: 103 templates cover 99.59% of rows, 1,345 parties found in the text\n    78.41%  {text}\n     2.31%  {text} {n}\n     1.69%  PUBLIC SVC AIDE-PUBLIC WORKS\n     1.63%  POLICE OFFICER 3\n     1.01%  ATTORNEY (CIVIL/CRIMINAL)\n     0.84%  {text}, {text}\n     0.77%  POLICE OFFICER 2\n     0.74%  HEALTH WORKER {n}\nClasses of JobTitle: 8 learned from 2,159 entities (behaviour only); 10 fit no class\n   class 1: 798 entities, 10,715 rows: rarely FT, few Status values\n   class 2: 438 entities, 14,689 rows: mostly FT\n   class 3: 263 entities, 54,453 rows: high rows, many Status values\n   class 4: 208 entities, 16,334 rows: mostly PT, many Status values\n   class 5: 175 entities, 6,996 rows: low typical amount (log), rarely FT\n   class 6: 150 entities, 9,038 rows: high amount spread (log), low typical amount (log)\n   class 7: 111 entities, 36,344 rows: mostly PT, many Status values\n   class 8: 16 entities, 85 rows: mostly FT, low rows\nUnusual amounts for their Status: 1 rows\nDone in 4.50s",
+ "report": {
+  "dataset": "Salaries",
+  "rows": 148654,
+  "columns": 13,
+  "roles": {
+   "id": [
+    "Id"
+   ],
+   "account": [
+    "EmployeeName"
+   ],
+   "category": [
+    "JobTitle"
+   ],
+   "measure": [
+    "BasePay",
+    "OvertimePay",
+    "OtherPay",
+    "Benefits",
+    "TotalPay",
+    "TotalPayBenefits",
+    "Year"
+   ],
+   "constant": [
+    "Notes",
+    "Agency"
+   ],
+   "flag": [
+    "Status"
+   ]
+  },
+  "formulas": [
+   {
+    "target": "TotalPayBenefits",
+    "patterns": [
+     {
+      "rule": "TotalPayBenefits = Benefits + TotalPay",
+      "target": "TotalPayBenefits",
+      "expression": "Benefits + TotalPay",
+      "formula": "[Benefits] + [TotalPay]",
+      "kind": "linear",
+      "operands": [
+       "Benefits",
+       "TotalPay"
+      ],
+      "sample_support_pct": 75.523,
+      "rows_matching": 112468,
+      "coverage_pct": 75.658,
+      "applies_when": "Year in (2012, 2013, 2014)"
+     },
+     {
+      "rule": "TotalPayBenefits = TotalPay",
+      "target": "TotalPayBenefits",
+      "expression": "TotalPay",
+      "formula": "[TotalPay]",
+      "kind": "linear",
+      "operands": [
+       "TotalPay"
+      ],
+      "sample_support_pct": 24.477,
+      "rows_matching": 36156,
+      "coverage_pct": 24.322,
+      "applies_when": "Year in (2011)"
+     }
+    ],
+    "pattern_count": 2,
+    "rows": 148654,
+    "zero_rows": 30,
+    "explained_rows": 148624,
+    "exceptions": 0,
+    "uncheckable_rows": 0,
+    "consistent": false,
+    "pattern_depends_on": "Year",
+    "exception_sample": [],
+    "exception_sql": null
+   },
+   {
+    "target": "TotalPay",
+    "patterns": [
+     {
+      "rule": "TotalPay = BasePay + OvertimePay + OtherPay",
+      "target": "TotalPay",
+      "expression": "BasePay + OvertimePay + OtherPay",
+      "formula": "[BasePay] + [OvertimePay] + [OtherPay]",
+      "kind": "linear",
+      "operands": [
+       "BasePay",
+       "OvertimePay",
+       "OtherPay"
+      ],
+      "sample_support_pct": 99.784,
+      "rows_matching": 147969,
+      "coverage_pct": 99.539
+     }
+    ],
+    "pattern_count": 1,
+    "rows": 148654,
+    "zero_rows": 368,
+    "explained_rows": 147969,
+    "exceptions": 0,
+    "uncheckable_rows": 317,
+    "consistent": true,
+    "pattern_depends_on": null,
+    "exception_sample": [],
+    "exception_sql": null
+   }
+  ],
+  "modules_run": [
+   "formulas",
+   "text",
+   "classes"
+  ],
+  "timings": {
+   "load_s": 0.475,
+   "profile_s": 0.607,
+   "discovery_s": 0.543,
+   "audit_s": 0.135,
+   "classes_s": 1.963,
+   "modules_s": 1.963,
+   "total_s": 4.496
+  }
+ },
+ "flows": null,
+ "logs": null,
+ "time": null,
+ "text": [
+  {
+   "column": "JobTitle",
+   "rows": 148654,
+   "distinct_values": 1597,
+   "templates_learned": 118,
+   "templates_applied": 103,
+   "rows_matched": 148041,
+   "rows_unmatched": 613,
+   "coverage_pct": 99.59,
+   "learned_from_rows": 148654,
+   "parties_found": 1345,
+   "rows_with_party": 123991,
+   "templates": [
+    {
+     "id": 1,
+     "template": "{text}",
+     "rows": 116556,
+     "share_pct": 78.408,
+     "examples": [
+      "TRANSIT OPERATOR",
+      "SPECIAL NURSE"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 1121,
+       "recurring_values": [
+        [
+         "TRANSIT OPERATOR",
+         9424
+        ],
+        [
+         "SPECIAL NURSE",
+         5791
+        ],
+        [
+         "REGISTERED NURSE",
+         4955
+        ],
+        [
+         "CUSTODIAN",
+         3214
+        ],
+        [
+         "FIREFIGHTER",
+         3153
+        ],
+        [
+         "RECREATION LEADER",
+         2663
+        ],
+        [
+         "DEPUTY SHERIFF",
+         2618
+        ],
+        [
+         "PATIENT CARE ASSISTANT",
+         1945
+        ],
+        [
+         "PUBLIC SERVICE TRAINEE",
+         1656
+        ],
+        [
+         "POLICE OFFICER",
+         1476
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "template": "{text} {n}",
+     "rows": 3433,
+     "share_pct": 2.309,
+     "examples": [
+      "LEGAL SECRETARY 1",
+      "SR. COMMUNITY DEVL SPC 1"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 74,
+       "recurring_values": [
+        [
+         "LEGAL SECRETARY",
+         221
+        ],
+        [
+         "COMMUNICATIONS DISPATCHER",
+         194
+        ],
+        [
+         "IS ADMINISTRATOR",
+         192
+        ],
+        [
+         "ENGINEERING ASSOCIATE",
+         182
+        ],
+        [
+         "PROJECT MANAGER",
+         158
+        ],
+        [
+         "SR. COMMUNITY DEVL SPC",
+         148
+        ],
+        [
+         "CONTRACT COMPLIANCE OFFICER",
+         144
+        ],
+        [
+         "GENERAL LABORER SUPERVISOR",
+         137
+        ],
+        [
+         "CASHIER",
+         132
+        ],
+        [
+         "UTILITY PLUMBER SUPERVISOR",
+         109
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 15,
+       "recurring_values": [
+        [
+         "1",
+         1869
+        ],
+        [
+         "2",
+         1095
+        ],
+        [
+         "3",
+         297
+        ],
+        [
+         "4",
+         62
+        ],
+        [
+         "10",
+         15
+        ],
+        [
+         "22",
+         7
+        ],
+        [
+         "19",
+         6
+        ],
+        [
+         "14",
+         3
+        ],
+        [
+         "15",
+         3
+        ],
+        [
+         "21",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "template": "PUBLIC SVC AIDE-PUBLIC WORKS",
+     "rows": 2518,
+     "share_pct": 1.694,
+     "examples": [
+      "PUBLIC SVC AIDE-PUBLIC WORKS"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 4,
+     "template": "POLICE OFFICER 3",
+     "rows": 2421,
+     "share_pct": 1.629,
+     "examples": [
+      "POLICE OFFICER 3"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 5,
+     "template": "ATTORNEY (CIVIL/CRIMINAL)",
+     "rows": 1503,
+     "share_pct": 1.011,
+     "examples": [
+      "ATTORNEY (CIVIL/CRIMINAL)"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 6,
+     "template": "{text}, {text}",
+     "rows": 1249,
+     "share_pct": 0.84,
+     "examples": [
+      "CLAIMS INVESTIGATOR, CA",
+      "INSP, FIRE DEPT"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 82,
+       "recurring_values": [
+        [
+         "CLAIMS INVESTIGATOR",
+         92
+        ],
+        [
+         "INSP",
+         74
+        ],
+        [
+         "ELECTRL TRNST MECH",
+         68
+        ],
+        [
+         "BATTALION CHIEF",
+         65
+        ],
+        [
+         "INVESTIGATOR",
+         62
+        ],
+        [
+         "CHF STATIONARY ENG",
+         52
+        ],
+        [
+         "MEMBER",
+         50
+        ],
+        [
+         "HEAD ATTORNEY",
+         45
+        ],
+        [
+         "APRNTC STATNRY ENG",
+         40
+        ],
+        [
+         "RESEARCH ASST",
+         39
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 80,
+       "recurring_values": [
+        [
+         "CA",
+         92
+        ],
+        [
+         "SEW PLANT",
+         92
+        ],
+        [
+         "FIRE DEPT",
+         83
+        ],
+        [
+         "BOARD OF SUPERVISORS",
+         70
+        ],
+        [
+         "ASST SPRV",
+         68
+        ],
+        [
+         "FIRE SUPPRESS",
+         65
+        ],
+        [
+         "TAX COLLECTOR",
+         46
+        ],
+        [
+         "CIVIL AND CRIMINAL",
+         45
+        ],
+        [
+         "PORT",
+         44
+        ],
+        [
+         "SUPERIOR COURT",
+         42
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "template": "POLICE OFFICER 2",
+     "rows": 1141,
+     "share_pct": 0.768,
+     "examples": [
+      "POLICE OFFICER 2"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 8,
+     "template": "HEALTH WORKER {n}",
+     "rows": 1102,
+     "share_pct": 0.741,
+     "examples": [
+      "HEALTH WORKER 3",
+      "HEALTH WORKER 2"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 4,
+       "recurring_values": [
+        [
+         "3",
+         438
+        ],
+        [
+         "2",
+         415
+        ],
+        [
+         "1",
+         163
+        ],
+        [
+         "4",
+         86
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "template": "SERGEANT 3",
+     "rows": 1047,
+     "share_pct": 0.704,
+     "examples": [
+      "SERGEANT 3"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 10,
+     "template": "EMT/PARAMEDIC/FIREFIGHTER",
+     "rows": 918,
+     "share_pct": 0.618,
+     "examples": [
+      "EMT/PARAMEDIC/FIREFIGHTER"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 11,
+     "template": "IS {text}-PRINCIPAL",
+     "rows": 654,
+     "share_pct": 0.44,
+     "examples": [
+      "IS BUSINESS ANALYST-PRINCIPAL",
+      "IS ENGINEER-PRINCIPAL"
+     ],
+     "variable_slots": [
+      {
+       "slot": "IS {text}",
+       "distinct_in_sample": 4,
+       "recurring_values": [
+        [
+         "BUSINESS ANALYST",
+         375
+        ],
+        [
+         "ENGINEER",
+         203
+        ],
+        [
+         "PRG ANALYST",
+         55
+        ],
+        [
+         "PROGRAMMER ANALYST",
+         21
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "template": "PUBL SVC AIDE-ASST TO PROF",
+     "rows": 574,
+     "share_pct": 0.386,
+     "examples": [
+      "PUBL SVC AIDE-ASST TO PROF"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 13,
+     "template": "LIEUTENANT, FIRE SUPPRESSION",
+     "rows": 572,
+     "share_pct": 0.385,
+     "examples": [
+      "LIEUTENANT, FIRE SUPPRESSION"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 15,
+     "template": "PUBLIC SERVICE AIDE-SPECIAL PROGRAMS",
+     "rows": 531,
+     "share_pct": 0.357,
+     "examples": [
+      "PUBLIC SERVICE AIDE-SPECIAL PROGRAMS"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 16,
+     "template": "LIBRARIAN 1",
+     "rows": 530,
+     "share_pct": 0.357,
+     "examples": [
+      "LIBRARIAN 1"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 22,
+     "template": "{text}/{text}",
+     "rows": 487,
+     "share_pct": 0.328,
+     "examples": [
+      "CHEMIST I/II",
+      "BIOLOGIST I/II"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 21,
+       "recurring_values": [
+        [
+         "CHEMIST I",
+         67
+        ],
+        [
+         "BIOLOGIST I",
+         65
+        ],
+        [
+         "VOLUNTEER",
+         42
+        ],
+        [
+         "VICTIM",
+         34
+        ],
+        [
+         "MEDIA",
+         25
+        ],
+        [
+         "TRANSIT FARE INSP. SUP",
+         22
+        ],
+        [
+         "MICROPHOTO",
+         20
+        ],
+        [
+         "ASST CHF VICTIM",
+         19
+        ],
+        [
+         "SR. MICROPHOTO",
+         16
+        ],
+        [
+         "INVESTIGATOR",
+         10
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 25,
+       "recurring_values": [
+        [
+         "II",
+         132
+        ],
+        [
+         "OUTREACH COORD",
+         34
+        ],
+        [
+         "IMAGING TECHNICIAN",
+         27
+        ],
+        [
+         "INVST.",
+         22
+        ],
+        [
+         "WIT INVSTGTOR",
+         19
+        ],
+        [
+         "IMAGING TECH.",
+         16
+        ],
+        [
+         "SECURITY SYS SPEC",
+         15
+        ],
+        [
+         "WITNESS INVESTIGATOR I",
+         15
+        ],
+        [
+         "WITNESS INVESTIGATOR III",
+         11
+        ],
+        [
+         "TRANSIT FARE SUPV",
+         10
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "template": "COUNSELOR, JUVENILE HALL",
+     "rows": 463,
+     "share_pct": 0.311,
+     "examples": [
+      "COUNSELOR, JUVENILE HALL"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 18,
+     "template": "STATIONARY ENG, SEWAGE PLANT",
+     "rows": 457,
+     "share_pct": 0.307,
+     "examples": [
+      "STATIONARY ENG, SEWAGE PLANT"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 19,
+     "template": "EXECUTIVE SECRETARY {n}",
+     "rows": 427,
+     "share_pct": 0.287,
+     "examples": [
+      "EXECUTIVE SECRETARY 1",
+      "EXECUTIVE SECRETARY 2"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 3,
+       "recurring_values": [
+        [
+         "1",
+         184
+        ],
+        [
+         "2",
+         178
+        ],
+        [
+         "3",
+         65
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 20,
+     "template": "STDNTDSGNTRAIN1, ARCH/ENG/PLNG",
+     "rows": 417,
+     "share_pct": 0.281,
+     "examples": [
+      "STDNTDSGNTRAIN1, ARCH/ENG/PLNG"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 21,
+     "template": "PLANNER {n}",
+     "rows": 402,
+     "share_pct": 0.27,
+     "examples": [
+      "PLANNER 3",
+      "PLANNER 2"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 5,
+       "recurring_values": [
+        [
+         "3",
+         174
+        ],
+        [
+         "2",
+         106
+        ],
+        [
+         "4",
+         62
+        ],
+        [
+         "1",
+         43
+        ],
+        [
+         "5",
+         17
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 23,
+     "template": "IS ENGINEER-SENIOR",
+     "rows": 356,
+     "share_pct": 0.239,
+     "examples": [
+      "IS ENGINEER-SENIOR",
+      "IS ENGINEER - SENIOR"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 24,
+     "template": "IS BUSINESS ANALYST-SENIOR",
+     "rows": 328,
+     "share_pct": 0.221,
+     "examples": [
+      "IS BUSINESS ANALYST-SENIOR",
+      "IS BUSINESS ANALYST - SENIOR"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 25,
+     "template": "MANAGER {text}, MTA",
+     "rows": 325,
+     "share_pct": 0.219,
+     "examples": [
+      "MANAGER IV, MTA",
+      "MANAGER II, MTA"
+     ],
+     "variable_slots": [
+      {
+       "slot": "MANAGER {text}",
+       "distinct_in_sample": 7,
+       "recurring_values": [
+        [
+         "IV",
+         76
+        ],
+        [
+         "II",
+         75
+        ],
+        [
+         "VI",
+         48
+        ],
+        [
+         "V",
+         45
+        ],
+        [
+         "VIII",
+         34
+        ],
+        [
+         "III",
+         28
+        ],
+        [
+         "VII",
+         19
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 26,
+     "template": "INSPECTOR 3",
+     "rows": 318,
+     "share_pct": 0.214,
+     "examples": [
+      "INSPECTOR 3"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 27,
+     "template": "LIEUTENANT 3",
+     "rows": 303,
+     "share_pct": 0.204,
+     "examples": [
+      "LIEUTENANT 3"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 28,
+     "template": "SECRETARY 2",
+     "rows": 301,
+     "share_pct": 0.202,
+     "examples": [
+      "SECRETARY 2"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 29,
+     "template": "SERGEANT III (POLICE DEPARTMENT)",
+     "rows": 295,
+     "share_pct": 0.198,
+     "examples": [
+      "SERGEANT III (POLICE DEPARTMENT)"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 33,
+     "template": "{text} & {text}",
+     "rows": 293,
+     "share_pct": 0.197,
+     "examples": [
+      "BLDGS & GROUNDS MAINT SUPT",
+      "PR PAYROLL & PERSONNEL CLERK"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [
+        [
+         "EMPLOYMENT",
+         57
+        ],
+        [
+         "BLDGS",
+         52
+        ],
+        [
+         "PR PAYROLL",
+         52
+        ],
+        [
+         "HSA EMP",
+         35
+        ],
+        [
+         "EVENTS",
+         18
+        ],
+        [
+         "CHF PAYROLL",
+         12
+        ],
+        [
+         "STORES",
+         11
+        ],
+        [
+         "MAIL",
+         6
+        ],
+        [
+         "MECH SHOP",
+         6
+        ],
+        [
+         "VICTIM",
+         4
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [
+        [
+         "PERSONNEL CLERK",
+         64
+        ],
+        [
+         "GROUNDS MAINT SUPT",
+         52
+        ],
+        [
+         "TRAINING SPECIALIST II",
+         40
+        ],
+        [
+         "TRAINING SPEC II",
+         35
+        ],
+        [
+         "FACILITIES SPECIALIST",
+         18
+        ],
+        [
+         "TRAINING SPECIALIST IV",
+         17
+        ],
+        [
+         "EQUIP ASST SPRV",
+         11
+        ],
+        [
+         "REPRODUCTION SVC SPRV",
+         6
+        ],
+        [
+         "EQUIP SUPT",
+         6
+        ],
+        [
+         "WITNESS TECHNICIAN",
+         4
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "template": "ENG/ARCH/LANDSCAPE ARCH SR",
+     "rows": 285,
+     "share_pct": 0.192,
+     "examples": [
+      "ENG/ARCH/LANDSCAPE ARCH SR"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 31,
+     "template": "CAPTAIN, FIRE SUPPRESSION",
+     "rows": 282,
+     "share_pct": 0.19,
+     "examples": [
+      "CAPTAIN, FIRE SUPPRESSION"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 32,
+     "template": "HEALTH PROGRAM COORDINATOR {n}",
+     "rows": 266,
+     "share_pct": 0.179,
+     "examples": [
+      "HEALTH PROGRAM COORDINATOR 3",
+      "HEALTH PROGRAM COORDINATOR 2"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 3,
+       "recurring_values": [
+        [
+         "3",
+         167
+        ],
+        [
+         "2",
+         66
+        ],
+        [
+         "1",
+         33
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 34,
+     "template": "EMPLOYMENT & TRAINING SPEC {n}",
+     "rows": 250,
+     "share_pct": 0.168,
+     "examples": [
+      "EMPLOYMENT & TRAINING SPEC 3",
+      "EMPLOYMENT & TRAINING SPEC 1"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 4,
+       "recurring_values": [
+        [
+         "3",
+         167
+        ],
+        [
+         "1",
+         51
+        ],
+        [
+         "5",
+         29
+        ],
+        [
+         "6",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 35,
+     "template": "MARRIAGE, FAMILY & CHILD CNSLR",
+     "rows": 249,
+     "share_pct": 0.168,
+     "examples": [
+      "MARRIAGE, FAMILY & CHILD CNSLR"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 36,
+     "template": "STUDENT DESIGN TRAINEE {n}/ARC-ENG-PLNG",
+     "rows": 239,
+     "share_pct": 0.161,
+     "examples": [
+      "STUDENT DESIGN TRAINEE 1/ARC-ENG-PLNG",
+      "STUDENT DESIGN TRAINEE 3/ARC-ENG-PLNG"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 3,
+       "recurring_values": [
+        [
+         "1",
+         113
+        ],
+        [
+         "3",
+         64
+        ],
+        [
+         "2",
+         62
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 37,
+     "template": "LIBRARY TECHNICAL ASSISTANT 1",
+     "rows": 237,
+     "share_pct": 0.159,
+     "examples": [
+      "LIBRARY TECHNICAL ASSISTANT 1"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 14,
+     "template": "{text} - {text}",
+     "rows": 211,
+     "share_pct": 0.142,
+     "examples": [
+      "X-RAY LABORATORY AIDE",
+      "PUBLIC SERVICE AIDE-ADMIN"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 29,
+       "recurring_values": [
+        [
+         "X",
+         126
+        ],
+        [
+         "PUBLIC SERVICE AIDE",
+         48
+        ],
+        [
+         "IS ADMINISTRATOR",
+         43
+        ],
+        [
+         "ASR",
+         41
+        ],
+        [
+         "ASSESSOR",
+         33
+        ],
+        [
+         "IS BUSINESS ANALYST",
+         32
+        ],
+        [
+         "IS ENGINEER",
+         25
+        ],
+        [
+         "MANAGER VI",
+         21
+        ],
+        [
+         "MANAGER IV",
+         20
+        ],
+        [
+         "PLANNER III",
+         17
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 18,
+       "recurring_values": [
+        [
+         "RAY LABORATORY AIDE",
+         126
+        ],
+        [
+         "MUNICIPAL TRANSPORTATION AGENCY",
+         99
+        ],
+        [
+         "ASSISTANT",
+         83
+        ],
+        [
+         "SUPERVISOR",
+         50
+        ],
+        [
+         "ADMIN",
+         43
+        ],
+        [
+         "OFFICE ASSISTANT",
+         41
+        ],
+        [
+         "RECORDER OFFICE SPEC",
+         33
+        ],
+        [
+         "ENVIRONMENTAL REVIEW",
+         32
+        ],
+        [
+         "PROJECT MANAGER",
+         6
+        ],
+        [
+         "MUNICIPAL TRANSPORTATION AGE",
+         5
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 38,
+     "template": "HEALTH CARE BILLING CLERK {n}",
+     "rows": 210,
+     "share_pct": 0.141,
+     "examples": [
+      "HEALTH CARE BILLING CLERK 2",
+      "HEALTH CARE BILLING CLERK 1"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 2,
+       "recurring_values": [
+        [
+         "2",
+         177
+        ],
+        [
+         "1",
+         33
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 39,
+     "template": "IS ENGINEER-JOURNEY",
+     "rows": 209,
+     "share_pct": 0.141,
+     "examples": [
+      "IS ENGINEER-JOURNEY",
+      "IS ENGINEER - JOURNEY"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 40,
+     "template": "STDNTDSGNTRAIN3, ARCH/ENG/PLNG",
+     "rows": 204,
+     "share_pct": 0.137,
+     "examples": [
+      "STDNTDSGNTRAIN3, ARCH/ENG/PLNG"
+     ],
+     "variable_slots": []
+    }
+   ]
+  }
+ ],
+ "ledger": null,
+ "classes": [
+  {
+   "entity": "JobTitle",
+   "source": "column",
+   "entities": 2159,
+   "entities_capped": false,
+   "classes_found": 8,
+   "iterations": [
+    {
+     "iteration": 0,
+     "uses": "behaviour only",
+     "classes": 8,
+     "changed": null,
+     "silhouette": 0.471,
+     "classes_found_among_misfits": 6
+    }
+   ],
+   "converged": true,
+   "classes": [
+    {
+     "class": 1,
+     "name": "rarely FT, few Status values",
+     "entities": 798,
+     "rows": 10715,
+     "traits": [
+      {
+       "trait": "share Status = FT",
+       "class": "0%",
+       "everyone": "12%",
+       "strength": 0.72
+      },
+      {
+       "trait": "distinct Status values",
+       "class": "median 1",
+       "everyone": "median 1",
+       "strength": 0.64
+      },
+      {
+       "trait": "rows",
+       "class": "median 5",
+       "everyone": "median 13",
+       "strength": 0.61
+      },
+      {
+       "trait": "amount spread (log)",
+       "class": "0.25",
+       "everyone": "0.75",
+       "strength": 0.53
+      }
+     ],
+     "examples": [
+      "POLICE OFFICER III",
+      "DEPUTY SHERIFF",
+      "POLICE OFFICER I",
+      "POLICE OFFICER II",
+      "SERGEANT III (POLICE DEPARTMENT)"
+     ]
+    },
+    {
+     "class": 2,
+     "name": "mostly FT",
+     "entities": 438,
+     "rows": 14689,
+     "traits": [
+      {
+       "trait": "share Status = FT",
+       "class": "31%",
+       "everyone": "12%",
+       "strength": 1.2
+      }
+     ],
+     "examples": [
+      "Stationary Engineer",
+      "Lieutenant, Fire Suppression",
+      "Electronic Maintenance Tech",
+      "Administrative Analyst",
+      "Lieutenant 3"
+     ]
+    },
+    {
+     "class": 3,
+     "name": "high rows, many Status values",
+     "entities": 263,
+     "rows": 54453,
+     "traits": [
+      {
+       "trait": "rows",
+       "class": "median 104",
+       "everyone": "median 13",
+       "strength": 1.13
+      },
+      {
+       "trait": "distinct Status values",
+       "class": "median 2",
+       "everyone": "median 1",
+       "strength": 0.73
+      },
+      {
+       "trait": "amount spread (log)",
+       "class": "1.28",
+       "everyone": "0.75",
+       "strength": 0.57
+      }
+     ],
+     "examples": [
+      "Police Officer 3",
+      "Custodian",
+      "Firefighter",
+      "Deputy Sheriff",
+      "Police Officer"
+     ]
+    },
+    {
+     "class": 4,
+     "name": "mostly PT, many Status values",
+     "entities": 208,
+     "rows": 16334,
+     "traits": [
+      {
+       "trait": "share Status = PT",
+       "class": "27%",
+       "everyone": "5%",
+       "strength": 1.99
+      },
+      {
+       "trait": "distinct Status values",
+       "class": "median 2",
+       "everyone": "median 1",
+       "strength": 0.95
+      }
+     ],
+     "examples": [
+      "Public Svc Aide-Public Works",
+      "Recreation Leader",
+      "Public Service Trainee",
+      "Library Page",
+      "Publ Svc Aide-Asst to Prof"
+     ]
+    },
+    {
+     "class": 5,
+     "name": "low typical amount (log), rarely FT",
+     "entities": 175,
+     "rows": 6996,
+     "traits": [
+      {
+       "trait": "typical amount (log)",
+       "class": "median 21,697.62",
+       "everyone": "median 64,751.19",
+       "strength": 1.12
+      },
+      {
+       "trait": "share Status = FT",
+       "class": "1%",
+       "everyone": "12%",
+       "strength": 0.66
+      },
+      {
+       "trait": "distinct Status values",
+       "class": "median 1",
+       "everyone": "median 1",
+       "strength": 0.64
+      }
+     ],
+     "examples": [
+      "SPECIAL NURSE",
+      "RECREATION LEADER",
+      "PUBLIC SERVICE AIDE-SPECIAL PROGRAMS",
+      "PUBLIC SERVICE TRAINEE",
+      "LIBRARY PAGE"
+     ]
+    },
+    {
+     "class": 6,
+     "name": "high amount spread (log), low typical amount (log)",
+     "entities": 150,
+     "rows": 9038,
+     "traits": [
+      {
+       "trait": "amount spread (log)",
+       "class": "2.87",
+       "everyone": "0.75",
+       "strength": 2.25
+      },
+      {
+       "trait": "share of rows that are money in",
+       "class": "87%",
+       "everyone": "98%",
+       "strength": 1.21
+      },
+      {
+       "trait": "typical amount (log)",
+       "class": "median 28,281.78",
+       "everyone": "median 64,751.19",
+       "strength": 1.14
+      },
+      {
+       "trait": "share Status = FT",
+       "class": "3%",
+       "everyone": "12%",
+       "strength": 0.56
+      }
+     ],
+     "examples": [
+      "TRANSIT OPERATOR",
+      "MENTAL HEALTH REHABILITATION WORKER",
+      "PORTER",
+      "SENIOR CLERK TYPIST",
+      "SENIOR CLERK"
+     ]
+    },
+    {
+     "class": 7,
+     "name": "mostly PT, many Status values",
+     "entities": 111,
+     "rows": 36344,
+     "traits": [
+      {
+       "trait": "share Status = PT",
+       "class": "21%",
+       "everyone": "5%",
+       "strength": 1.51
+      },
+      {
+       "trait": "distinct Status values",
+       "class": "median 2",
+       "everyone": "median 1",
+       "strength": 1.3
+      },
+      {
+       "trait": "rows",
+       "class": "median 89",
+       "everyone": "median 13",
+       "strength": 1.15
+      },
+      {
+       "trait": "typical amount (log)",
+       "class": "median 33,825.30",
+       "everyone": "median 64,751.19",
+       "strength": 1.04
+      }
+     ],
+     "examples": [
+      "Transit Operator",
+      "Special Nurse",
+      "Registered Nurse",
+      "Patient Care Assistant",
+      "Porter"
+     ]
+    },
+    {
+     "class": 8,
+     "name": "mostly FT, low rows",
+     "entities": 16,
+     "rows": 85,
+     "traits": [
+      {
+       "trait": "share Status = FT",
+       "class": "92%",
+       "everyone": "12%",
+       "strength": 4.98
+      },
+      {
+       "trait": "rows",
+       "class": "median 2",
+       "everyone": "median 13",
+       "strength": 0.93
+      },
+      {
+       "trait": "amount spread (log)",
+       "class": "0.07",
+       "everyone": "0.75",
+       "strength": 0.72
+      },
+      {
+       "trait": "typical amount (log)",
+       "class": "median 92,061.42",
+       "everyone": "median 64,751.19",
+       "strength": 0.58
+      }
+     ],
+     "examples": [
+      "Transportation Planner III",
+      "Deputy Sheriff (SFERS)",
+      "Transportation Planner IV",
+      "Electrical Transit Shop Sprv 1",
+      "Payroll Supervisor"
+     ]
+    }
+   ],
+   "entities_fitting_no_class": 10,
+   "outliers": [
+    {
+     "entity": "Commissioner No Benefits",
+     "rows": 134,
+     "nearest_class": 4,
+     "distance": 6.74,
+     "why": [
+      {
+       "trait": "round-amount share",
+       "value": "40%"
+      },
+      {
+       "trait": "typical amount (log)",
+       "value": "median 900.74"
+      },
+      {
+       "trait": "amount spread (log)",
+       "value": "1.51"
+      }
+     ]
+    },
+    {
+     "entity": "BdComm Mbr, Grp2,M=$25/Mtg",
+     "rows": 124,
+     "nearest_class": 7,
+     "distance": 6.34,
+     "why": [
+      {
+       "trait": "round-amount share",
+       "value": "49%"
+      },
+      {
+       "trait": "typical amount (log)",
+       "value": "median 220.02"
+      },
+      {
+       "trait": "share Status = PT",
+       "value": "36%"
+      }
+     ]
+    },
+    {
+     "entity": "BdComm Mbr, Grp3,M=$50/Mtg",
+     "rows": 116,
+     "nearest_class": 7,
+     "distance": 6.27,
+     "why": [
+      {
+       "trait": "round-amount share",
+       "value": "84%"
+      },
+      {
+       "trait": "typical amount (log)",
+       "value": "median 586.22"
+      },
+      {
+       "trait": "share Status = PT",
+       "value": "36%"
+      }
+     ]
+    },
+    {
+     "entity": "Brd Comm Mbr, M=$200/Mtg",
+     "rows": 23,
+     "nearest_class": 4,
+     "distance": 5.98,
+     "why": [
+      {
+       "trait": "round-amount share",
+       "value": "26%"
+      },
+      {
+       "trait": "typical amount (log)",
+       "value": "median 7,610.80"
+      },
+      {
+       "trait": "distinct Status values",
+       "value": "median 1"
+      }
+     ]
+    },
+    {
+     "entity": "COMMISSIONER",
+     "rows": 46,
+     "nearest_class": 5,
+     "distance": 5.63,
+     "why": [
+      {
+       "trait": "round-amount share",
+       "value": "35%"
+      },
+      {
+       "trait": "typical amount (log)",
+       "value": "median 938.46"
+      },
+      {
+       "trait": "rows",
+       "value": "median 46"
+      }
+     ]
+    },
+    {
+     "entity": "BOARD/COMMISSION MEMBER, GROUP II",
+     "rows": 43,
+     "nearest_class": 5,
+     "distance": 5.63,
+     "why": [
+      {
+       "trait": "round-amount share",
+       "value": "49%"
+      },
+      {
+       "trait": "typical amount (log)",
+       "value": "median 214.02"
+      },
+      {
+       "trait": "rows",
+       "value": "median 43"
+      }
+     ]
+    },
+    {
+     "entity": "BOARD/COMMISSION MEMBER, GROUP III",
+     "rows": 33,
+     "nearest_class": 5,
+     "distance": 5.62,
+     "why": [
+      {
+       "trait": "round-amount share",
+       "value": "85%"
+      },
+      {
+       "trait": "typical amount (log)",
+       "value": "median 536.99"
+      },
+      {
+       "trait": "rows",
+       "value": "median 33"
+      }
+     ]
+    },
+    {
+     "entity": "ELECTRONIC MAINTENANCE TECHNICIAN",
+     "rows": 133,
+     "nearest_class": 1,
+     "distance": 3.46,
+     "why": [
+      {
+       "trait": "round-amount share",
+       "value": "10%"
+      },
+      {
+       "trait": "rows",
+       "value": "median 133"
+      },
+      {
+       "trait": "amount spread (log)",
+       "value": "0.71"
+      }
+     ]
+    },
+    {
+     "entity": "Transportation Planner III",
+     "rows": 22,
+     "nearest_class": 8,
+     "distance": 3.02,
+     "why": [
+      {
+       "trait": "share Status = PT",
+       "value": "14%"
+      },
+      {
+       "trait": "distinct Status values",
+       "value": "median 2"
+      },
+      {
+       "trait": "rows",
+       "value": "median 22"
+      }
+     ]
+    },
+    {
+     "entity": "Transportation Planner IV",
+     "rows": 16,
+     "nearest_class": 8,
+     "distance": 2.73,
+     "why": [
+      {
+       "trait": "share Status = PT",
+       "value": "12%"
+      },
+      {
+       "trait": "distinct Status values",
+       "value": "median 2"
+      },
+      {
+       "trait": "rows",
+       "value": "median 16"
+      }
+     ]
+    }
+   ],
+   "features": [
+    "rows",
+    "typical amount (log)",
+    "amount spread (log)",
+    "round-amount share",
+    "share of rows that are money in",
+    "share Status = FT",
+    "share Status = PT",
+    "distinct Status values"
+   ]
+  }
+ ],
+ "unusual_rows": [
+  {
+   "kind_column": "Status",
+   "rows": 1,
+   "by_kind": [
+    {
+     "kind": "PT",
+     "rows": 1
+    }
+   ],
+   "top": [
+    {
+     "kind": "PT",
+     "ent": "IS Program Analyst-Assistant",
+     "at_time": null,
+     "amount": 6.04,
+     "z": -6.0
+    }
+   ]
+  }
+ ],
+ "ok": true,
+ "wall_seconds": 4.618522423000002,
+ "peak_memory_mb": 364.703125
+}

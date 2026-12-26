@@ -1,0 +1,18 @@
+{
+ "seconds": 10.568716233999993,
+ "generate_seconds": 37.05607127900001,
+ "rows": 1000000,
+ "summary": "bank_statement_1000000: 1,000,000 rows, 5 columns\nColumn roles: datetime: Tanggal; text: Keterangan; measure: Debit, Kredit, Saldo\nText Keterangan: 41 templates cover 100.0% of rows, 68 parties found in the text\n    20.29%  BUNGA REKENING {n:6}\n    18.43%  TRSF E-BANKING DB | {n:10} {text} | REF{code}\n    10.19%  {text}-{text} | {n:10} {text} | {code}\n     7.68%  TRSF E-BANKING DB | {n:10} PT MAJU JAYA {n} | REF{code}\n     7.66%  VA PAYMENT 8808{n:8} | {text}\n     7.25%  BIAYA ADM PLATFORM | PT FINTEK NUSANTARA\n     3.18%  VA PAYMENT 8808{n:8} | PT MAJU JAYA {n}\n     2.86%  KOREKSI TRANSAKSI | REVERSAL\nLedger (Kredit in, Debit out): 652,099 in = 1,773,611,267,888.76, 347,901 out = 1,309,389,601,000.00, net 464,221,666,888.76\n   Running balance Saldo = previous Saldo + movement: 99.9996% consistent, 4 breaks (2 mistyped balance rows, 0 jumps)\n   Parties: 68 (0 only pay in, 20 only receive, 48 both)\n   Pairing: 282,558 of 652,099 inflows left again as the same amount, median hold 1.208 days, 14,268 went back to the same source\nClasses of parties in Keterangan: 2 learned from 68 entities (1 refinement passes using who they deal with, classes per pass 2 \u2192 2); 0 fit no class\n   class 1: 48 entities, 260,876 rows: rarely TRSF E-BANKING DB | {n:10} PT MAJU JAYA {n} | REF{code}, few template values\n   class 2: 20 entities, 76,794 rows: money out only, mostly TRSF E-BANKING DB | {n:10} PT MAJU JAYA {n} | REF{code}\nUnusual amounts for their template: 1,254 rows\nTime (Tanggal): 2026-01-01 00:00:00 to 2080-08-20 00:00:00, 304 missing days, 0 unusual days\nDone in 10.54s",
+ "timings": {
+  "load_s": 0.24,
+  "profile_s": 0.192,
+  "discovery_s": 0.017,
+  "audit_s": 0.0,
+  "classes_s": 0.904,
+  "modules_s": 0.927,
+  "total_s": 10.541
+ },
+ "ok": true,
+ "wall_seconds": 47.810628828999995,
+ "peak_memory_mb": 905.81640625
+}

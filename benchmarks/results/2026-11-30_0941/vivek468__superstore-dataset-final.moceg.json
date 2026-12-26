@@ -1,0 +1,3028 @@
+{
+ "seconds": 2.4011859189999996,
+ "summary": "Sample - Superstore: 9,627 rows, 21 columns\nLoading: 367 malformed line(s) skipped (wrong number of fields or broken quotes)\nColumn roles: id: Row ID; text: Order ID, City, Postal Code, Product ID; datetime: Order Date, Ship Date; category: Ship Mode, Segment, State, Region, Category, Sub-Category; account: Customer ID, Customer Name, Product Name; constant: Country; measure: Sales, Quantity, Discount, Profit\nQuantity: 6 patterns, 4,504 exception rows\n    19.40%  Quantity = 0.3 \u00d7 Profit\n    13.39%  Quantity = 0.01 \u00d7 Sales\n    10.71%  Quantity = 0.2 \u00d7 Sales\n     5.64%  Quantity = 0.3 \u00d7 Sales\n     2.32%  Quantity = Profit\n     1.75%  Quantity = 0.6 \u00d7 Profit\nText Order ID: 2 templates cover 100.0% of rows, 0 parties found in the text\n    83.06%  CA-{n}-{n:6}\n    16.94%  US-{n}-{n:6}\nText Product Name: 160 templates cover 84.0% of rows, 685 parties found in the text\n    27.35%  {text}\n     8.76%  XEROX {n}\n     6.50%  {text} {code} {text}\n     5.10%  {text}-{text}\n     3.70%  {text}, {text}\n     2.72%  NEWELL {n}\n     2.67%  AVERY {n}\n     1.00%  {text} {n}-{text}\nText Product ID: 17 templates cover 100.0% of rows, 1,554 parties found in the text\n    15.59%  OFF-BI-1000{n:4}\n    13.77%  OFF-PA-1000{n:4}\n     9.83%  FUR-FU-1000{n:4}\n     8.76%  OFF-ST-1000{n:4}\n     8.22%  OFF-AR-1000{n:4}\n     8.22%  TEC-PH-1000{n:4}\n     6.58%  TEC-AC-1000{n:4}\n     6.28%  FUR-CH-1000{n:4}\nClasses of Customer ID: 1 learned from 787 entities (behaviour only); 0 fit no class\n   class 1: 787 entities, 9,627 rows: typical\nTime (Order Date): 2014-01-03 00:00:00 to 2017-12-30 00:00:00, 233 missing days, 6 unusual days\nDone in 2.39s",
+ "report": {
+  "dataset": "Sample - Superstore",
+  "rows": 9627,
+  "columns": 21,
+  "roles": {
+   "id": [
+    "Row ID"
+   ],
+   "text": [
+    "Order ID",
+    "City",
+    "Postal Code",
+    "Product ID"
+   ],
+   "datetime": [
+    "Order Date",
+    "Ship Date"
+   ],
+   "category": [
+    "Ship Mode",
+    "Segment",
+    "State",
+    "Region",
+    "Category",
+    "Sub-Category"
+   ],
+   "account": [
+    "Customer ID",
+    "Customer Name",
+    "Product Name"
+   ],
+   "constant": [
+    "Country"
+   ],
+   "measure": [
+    "Sales",
+    "Quantity",
+    "Discount",
+    "Profit"
+   ]
+  },
+  "formulas": [
+   {
+    "target": "Quantity",
+    "patterns": [
+     {
+      "rule": "Quantity = 0.3 \u00d7 Profit",
+      "target": "Quantity",
+      "expression": "0.3 \u00d7 Profit",
+      "formula": "0.3 * [Profit]",
+      "kind": "linear",
+      "operands": [
+       "Profit"
+      ],
+      "sample_support_pct": 19.404,
+      "rows_matching": 1868,
+      "coverage_pct": 19.404
+     },
+     {
+      "rule": "Quantity = 0.01 \u00d7 Sales",
+      "target": "Quantity",
+      "expression": "0.01 \u00d7 Sales",
+      "formula": "0.01 * [Sales]",
+      "kind": "linear",
+      "operands": [
+       "Sales"
+      ],
+      "sample_support_pct": 13.389,
+      "rows_matching": 1289,
+      "coverage_pct": 13.389
+     },
+     {
+      "rule": "Quantity = 0.2 \u00d7 Sales",
+      "target": "Quantity",
+      "expression": "0.2 \u00d7 Sales",
+      "formula": "0.2 * [Sales]",
+      "kind": "linear",
+      "operands": [
+       "Sales"
+      ],
+      "sample_support_pct": 10.709,
+      "rows_matching": 1031,
+      "coverage_pct": 10.709
+     },
+     {
+      "rule": "Quantity = 0.3 \u00d7 Sales",
+      "target": "Quantity",
+      "expression": "0.3 \u00d7 Sales",
+      "formula": "0.3 * [Sales]",
+      "kind": "linear",
+      "operands": [
+       "Sales"
+      ],
+      "sample_support_pct": 5.64,
+      "rows_matching": 543,
+      "coverage_pct": 5.64
+     },
+     {
+      "rule": "Quantity = Profit",
+      "target": "Quantity",
+      "expression": "Profit",
+      "formula": "[Profit]",
+      "kind": "linear",
+      "operands": [
+       "Profit"
+      ],
+      "sample_support_pct": 2.316,
+      "rows_matching": 223,
+      "coverage_pct": 2.316
+     },
+     {
+      "rule": "Quantity = 0.6 \u00d7 Profit",
+      "target": "Quantity",
+      "expression": "0.6 \u00d7 Profit",
+      "formula": "0.6 * [Profit]",
+      "kind": "linear",
+      "operands": [
+       "Profit"
+      ],
+      "sample_support_pct": 1.755,
+      "rows_matching": 169,
+      "coverage_pct": 1.755
+     }
+    ],
+    "pattern_count": 6,
+    "rows": 9627,
+    "zero_rows": 0,
+    "explained_rows": 5123,
+    "exceptions": 4504,
+    "uncheckable_rows": 0,
+    "consistent": false,
+    "pattern_depends_on": null,
+    "exception_sample": [
+     {
+      "__row": 6581,
+      "Quantity": 5,
+      "Profit": 8399.976,
+      "Sales": 17499.95,
+      "expected": 2519.9928,
+      "delta": -2514.9928
+     },
+     {
+      "__row": 7861,
+      "Quantity": 4,
+      "Profit": 6719.9808,
+      "Sales": 13999.96,
+      "expected": 2015.99424,
+      "delta": -2011.99424
+     },
+     {
+      "__row": 7492,
+      "Quantity": 5,
+      "Profit": -6599.978,
+      "Sales": 4499.985,
+      "expected": -1979.9933999999998,
+      "delta": 1984.9933999999998
+     },
+     {
+      "__row": 4035,
+      "Quantity": 3,
+      "Profit": 5039.9856,
+      "Sales": 10499.97,
+      "expected": 1511.99568,
+      "delta": -1508.99568
+     },
+     {
+      "__row": 8702,
+      "Quantity": 13,
+      "Profit": 4946.37,
+      "Sales": 9892.74,
+      "expected": 1483.9109999999998,
+      "delta": -1470.9109999999998
+     },
+     {
+      "__row": 3946,
+      "Quantity": 5,
+      "Profit": 4630.4755,
+      "Sales": 9449.95,
+      "expected": 1389.1426499999998,
+      "delta": -1384.1426499999998
+     },
+     {
+      "__row": 2518,
+      "Quantity": 4,
+      "Profit": 3919.9888,
+      "Sales": 11199.968,
+      "expected": 1175.99664,
+      "delta": -1171.99664
+     },
+     {
+      "__row": 649,
+      "Quantity": 4,
+      "Profit": -3839.9904,
+      "Sales": 7999.98,
+      "expected": -1151.99712,
+      "delta": 1155.99712
+     },
+     {
+      "__row": 9414,
+      "Quantity": 8,
+      "Profit": -3701.8928,
+      "Sales": 2177.584,
+      "expected": -1110.56784,
+      "delta": 1118.56784
+     },
+     {
+      "__row": 2898,
+      "Quantity": 5,
+      "Profit": -3399.98,
+      "Sales": 2549.985,
+      "expected": -1019.9939999999999,
+      "delta": 1024.994
+     },
+     {
+      "__row": 485,
+      "Quantity": 5,
+      "Profit": 3177.475,
+      "Sales": 6354.95,
+      "expected": 953.2425,
+      "delta": -948.2425
+     },
+     {
+      "__row": 4822,
+      "Quantity": 5,
+      "Profit": -2929.4845,
+      "Sales": 1889.99,
+      "expected": -878.8453499999999,
+      "delta": 883.8453499999999
+     },
+     {
+      "__row": 8184,
+      "Quantity": 5,
+      "Profit": 2799.984,
+      "Sales": 8749.95,
+      "expected": 839.9952,
+      "delta": -834.9952
+     },
+     {
+      "__row": 3035,
+      "Quantity": 2,
+      "Profit": -2639.9912,
+      "Sales": 1799.994,
+      "expected": -791.99736,
+      "delta": 793.99736
+     },
+     {
+      "__row": 7389,
+      "Quantity": 9,
+      "Profit": 2591.9568,
+      "Sales": 5399.91,
+      "expected": 777.58704,
+      "delta": -768.58704
+     },
+     {
+      "__row": 6293,
+      "Quantity": 4,
+      "Profit": 2504.2216,
+      "Sales": 5443.96,
+      "expected": 751.2664799999999,
+      "delta": -747.2664799999999
+     },
+     {
+      "__row": 1035,
+      "Quantity": 7,
+      "Profit": 2400.9657,
+      "Sales": 4899.93,
+      "expected": 720.28971,
+      "delta": -713.28971
+     },
+     {
+      "__row": 4119,
+      "Quantity": 7,
+      "Profit": 2365.9818,
+      "Sales": 9099.93,
+      "expected": 709.79454,
+      "delta": -702.79454
+     },
+     {
+      "__row": 5130,
+      "Quantity": 6,
+      "Profit": -2287.782,
+      "Sales": 1525.188,
+      "expected": -686.3346,
+      "delta": 692.3346
+     },
+     {
+      "__row": 8655,
+      "Quantity": 7,
+      "Profit": 2302.9671,
+      "Sales": 4899.93,
+      "expected": 690.8901299999999,
+      "delta": -683.8901299999999
+     },
+     {
+      "__row": 6395,
+      "Quantity": 4,
+      "Profit": 2239.9872,
+      "Sales": 6999.96,
+      "expected": 671.99616,
+      "delta": -667.99616
+     },
+     {
+      "__row": 7907,
+      "Quantity": 4,
+      "Profit": 2229.024,
+      "Sales": 4643.8,
+      "expected": 668.7072,
+      "delta": -664.7072
+     },
+     {
+      "__row": 304,
+      "Quantity": 2,
+      "Profit": 1995.99,
+      "Sales": 3991.98,
+      "expected": 598.797,
+      "delta": -596.797
+     },
+     {
+      "__row": 9283,
+      "Quantity": 13,
+      "Profit": -1862.3124,
+      "Sales": 4297.644,
+      "expected": -558.69372,
+      "delta": 571.69372
+     },
+     {
+      "__row": 7406,
+      "Quantity": 3,
+      "Profit": 1906.485,
+      "Sales": 3812.97,
+      "expected": 571.9454999999999,
+      "delta": -568.9454999999999
+     },
+     {
+      "__row": 8530,
+      "Quantity": 5,
+      "Profit": 1906.485,
+      "Sales": 5083.96,
+      "expected": 571.9454999999999,
+      "delta": -566.9454999999999
+     },
+     {
+      "__row": 1145,
+      "Quantity": 4,
+      "Profit": -1850.9464,
+      "Sales": 1088.792,
+      "expected": -555.28392,
+      "delta": 559.28392
+     },
+     {
+      "__row": 2590,
+      "Quantity": 6,
+      "Profit": -1811.0784,
+      "Sales": 22638.48,
+      "expected": -543.32352,
+      "delta": 549.32352
+     },
+     {
+      "__row": 25,
+      "Quantity": 7,
+      "Profit": -1665.0522,
+      "Sales": 3083.43,
+      "expected": -499.51566,
+      "delta": 506.51566
+     },
+     {
+      "__row": 7629,
+      "Quantity": 5,
+      "Profit": 1668.205,
+      "Sales": 3404.5,
+      "expected": 500.46149999999994,
+      "delta": -495.46149999999994
+     },
+     {
+      "__row": 7536,
+      "Quantity": 3,
+      "Profit": 1644.2913,
+      "Sales": 4535.976,
+      "expected": 493.28739,
+      "delta": -490.28739
+     },
+     {
+      "__row": 3203,
+      "Quantity": 5,
+      "Profit": -1480.0335,
+      "Sales": 896.99,
+      "expected": -444.01005,
+      "delta": 449.01005
+     },
+     {
+      "__row": 1578,
+      "Quantity": 7,
+      "Profit": 1480.4671,
+      "Sales": 3149.93,
+      "expected": 444.14013,
+      "delta": -437.14013
+     },
+     {
+      "__row": 8925,
+      "Quantity": 6,
+      "Profit": 1453.1238,
+      "Sales": 4305.552,
+      "expected": 435.93714,
+      "delta": -429.93714
+     },
+     {
+      "__row": 1392,
+      "Quantity": 8,
+      "Profit": 1459.2,
+      "Sales": 3040.0,
+      "expected": 437.76,
+      "delta": -429.76
+     },
+     {
+      "__row": 5367,
+      "Quantity": 5,
+      "Profit": 1439.976,
+      "Sales": 2999.95,
+      "expected": 431.99280000000005,
+      "delta": -426.99280000000005
+     },
+     {
+      "__row": 338,
+      "Quantity": 4,
+      "Profit": 1415.4296,
+      "Sales": 4355.168,
+      "expected": 424.62888,
+      "delta": -420.62888
+     },
+     {
+      "__row": 3941,
+      "Quantity": 7,
+      "Profit": 1416.8,
+      "Sales": 3080.0,
+      "expected": 425.03999999999996,
+      "delta": -418.03999999999996
+     },
+     {
+      "__row": 157,
+      "Quantity": 8,
+      "Profit": -1359.992,
+      "Sales": 8159.952,
+      "expected": -407.9976,
+      "delta": 415.9976
+     },
+     {
+      "__row": 491,
+      "Quantity": 5,
+      "Profit": 1379.977,
+      "Sales": 2999.95,
+      "expected": 413.9931,
+      "delta": -408.9931
+     },
+     {
+      "__row": 4953,
+      "Quantity": 4,
+      "Profit": 1371.9804,
+      "Sales": 2799.96,
+      "expected": 411.59412,
+      "delta": -407.59412
+     },
+     {
+      "__row": 6116,
+      "Quantity": 4,
+      "Profit": 1351.9896,
+      "Sales": 5199.96,
+      "expected": 405.59688,
+      "delta": -401.59688
+     },
+     {
+      "__row": 2815,
+      "Quantity": 4,
+      "Profit": -1306.5504,
+      "Sales": 1633.188,
+      "expected": -391.96512,
+      "delta": 395.96512
+     },
+     {
+      "__row": 7016,
+      "Quantity": 2,
+      "Profit": 1270.99,
+      "Sales": 2541.98,
+      "expected": 381.29699999999997,
+      "delta": -379.29699999999997
+     },
+     {
+      "__row": 7613,
+      "Quantity": 6,
+      "Profit": -1237.8462,
+      "Sales": 1614.582,
+      "expected": -371.35386,
+      "delta": 377.35386
+     },
+     {
+      "__row": 2736,
+      "Quantity": 3,
+      "Profit": 1264.7559,
+      "Sales": 2690.97,
+      "expected": 379.42677000000003,
+      "delta": -376.42677000000003
+     },
+     {
+      "__row": 944,
+      "Quantity": 7,
+      "Profit": 1276.4871,
+      "Sales": 2715.93,
+      "expected": 382.94613,
+      "delta": -375.94613
+     },
+     {
+      "__row": 4653,
+      "Quantity": 8,
+      "Profit": -1181.2824,
+      "Sales": 463.248,
+      "expected": -354.38472,
+      "delta": 362.38472
+     },
+     {
+      "__row": 2392,
+      "Quantity": 7,
+      "Profit": 1228.1787,
+      "Sales": 4548.81,
+      "expected": 368.45360999999997,
+      "delta": -361.45360999999997
+     },
+     {
+      "__row": 8329,
+      "Quantity": 5,
+      "Profit": -1141.47,
+      "Sales": 760.98,
+      "expected": -342.441,
+      "delta": 347.441
+     }
+    ],
+    "exception_sql": "(\"Quantity\" IS NOT NULL AND \"Quantity\" <> 0) AND ((\"Profit\" IS NOT NULL) OR (\"Sales\" IS NOT NULL) OR (\"Sales\" IS NOT NULL) OR (\"Sales\" IS NOT NULL) OR (\"Profit\" IS NOT NULL) OR (\"Profit\" IS NOT NULL)) AND NOT coalesce(abs(((0.3) * CAST(\"Profit\" AS DOUBLE)) - CAST(\"Quantity\" AS DOUBLE)) <= (0.999015 + 1e-07 * abs(CAST(\"Quantity\" AS DOUBLE)) + 1e-9), false) AND NOT coalesce(abs(((0.01) * CAST(\"Sales\" AS DOUBLE)) - CAST(\"Quantity\" AS DOUBLE)) <= (0.999005 + 1e-07 * abs(CAST(\"Quantity\" AS DOUBLE)) + 1e-9), false) AND NOT coalesce(abs(((0.2) * CAST(\"Sales\" AS DOUBLE)) - CAST(\"Quantity\" AS DOUBLE)) <= (0.9991 + 1e-07 * abs(CAST(\"Quantity\" AS DOUBLE)) + 1e-9), false) AND NOT coalesce(abs(((0.3) * CAST(\"Sales\" AS DOUBLE)) - CAST(\"Quantity\" AS DOUBLE)) <= (0.99915 + 1e-07 * abs(CAST(\"Quantity\" AS DOUBLE)) + 1e-9), false) AND NOT coalesce(abs(((1.0) * CAST(\"Profit\" AS DOUBLE)) - CAST(\"Quantity\" AS DOUBLE)) <= (0.99905 + 1e-07 * abs(CAST(\"Quantity\" AS DOUBLE)) + 1e-9), false) AND NOT coalesce(abs(((0.6) * CAST(\"Profit\" AS DOUBLE)) - CAST(\"Quantity\" AS DOUBLE)) <= (0.99903 + 1e-07 * abs(CAST(\"Quantity\" AS DOUBLE)) + 1e-9), false)"
+   }
+  ],
+  "modules_run": [
+   "formulas",
+   "text",
+   "classes",
+   "time"
+  ],
+  "timings": {
+   "load_s": 0.202,
+   "profile_s": 0.208,
+   "discovery_s": 0.163,
+   "audit_s": 0.023,
+   "classes_s": 0.632,
+   "modules_s": 0.642,
+   "total_s": 2.388
+  }
+ },
+ "flows": null,
+ "logs": null,
+ "time": {
+  "column": "Order Date",
+  "first_day": "2014-01-03 00:00:00",
+  "last_day": "2017-12-30 00:00:00",
+  "active_days": 1225,
+  "span_days": 1458,
+  "missing_days": 233,
+  "unusual_days": [
+   {
+    "day": "2016-09-05 00:00:00",
+    "rows": 38
+   },
+   {
+    "day": "2017-09-02 00:00:00",
+    "rows": 35
+   },
+   {
+    "day": "2016-11-10 00:00:00",
+    "rows": 35
+   },
+   {
+    "day": "2017-12-09 00:00:00",
+    "rows": 33
+   },
+   {
+    "day": "2017-12-01 00:00:00",
+    "rows": 33
+   },
+   {
+    "day": "2017-12-02 00:00:00",
+    "rows": 33
+   }
+  ],
+  "median_rows_per_day": 6.0,
+  "by_weekday": [
+   {
+    "weekday": 1,
+    "n_rows": 1818.0
+   },
+   {
+    "weekday": 2,
+    "n_rows": 1058.0
+   },
+   {
+    "weekday": 3,
+    "n_rows": 344.0
+   },
+   {
+    "weekday": 4,
+    "n_rows": 1417.0
+   },
+   {
+    "weekday": 5,
+    "n_rows": 1752.0
+   },
+   {
+    "weekday": 6,
+    "n_rows": 1580.0
+   },
+   {
+    "weekday": 7,
+    "n_rows": 1658.0
+   }
+  ]
+ },
+ "text": [
+  {
+   "column": "Order ID",
+   "rows": 9627,
+   "distinct_values": 5137,
+   "templates_learned": 2,
+   "templates_applied": 2,
+   "rows_matched": 9627,
+   "rows_unmatched": 0,
+   "coverage_pct": 100.0,
+   "learned_from_rows": 9627,
+   "parties_found": 0,
+   "rows_with_party": 0,
+   "templates": [
+    {
+     "id": 1,
+     "template": "CA-{n}-{n:6}",
+     "rows": 7996,
+     "share_pct": 83.058,
+     "examples": [
+      "CA-2017-157987",
+      "CA-2016-165330"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 4,
+       "recurring_values": [
+        [
+         "2017",
+         2636
+        ],
+        [
+         "2016",
+         2032
+        ],
+        [
+         "2015",
+         1720
+        ],
+        [
+         "2014",
+         1608
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{n:6}",
+       "distinct_in_sample": 4099,
+       "recurring_values": [
+        [
+         "157987",
+         12
+        ],
+        [
+         "165330",
+         11
+        ],
+        [
+         "131338",
+         10
+        ],
+        [
+         "105732",
+         10
+        ],
+        [
+         "100111",
+         10
+        ],
+        [
+         "104346",
+         9
+        ],
+        [
+         "132626",
+         9
+        ],
+        [
+         "158421",
+         9
+        ],
+        [
+         "145177",
+         9
+        ],
+        [
+         "117457",
+         9
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "template": "US-{n}-{n:6}",
+     "rows": 1631,
+     "share_pct": 16.942,
+     "examples": [
+      "US-2015-126977",
+      "US-2016-108504"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 4,
+       "recurring_values": [
+        [
+         "2017",
+         559
+        ],
+        [
+         "2016",
+         451
+        ],
+        [
+         "2014",
+         311
+        ],
+        [
+         "2015",
+         310
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{n:6}",
+       "distinct_in_sample": 796,
+       "recurring_values": [
+        [
+         "126977",
+         10
+        ],
+        [
+         "108504",
+         10
+        ],
+        [
+         "163433",
+         9
+        ],
+        [
+         "114013",
+         9
+        ],
+        [
+         "110156",
+         8
+        ],
+        [
+         "118087",
+         8
+        ],
+        [
+         "155502",
+         7
+        ],
+        [
+         "126753",
+         7
+        ],
+        [
+         "150630",
+         7
+        ],
+        [
+         "103674",
+         7
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "column": "Product Name",
+   "rows": 9627,
+   "distinct_values": 1806,
+   "templates_learned": 895,
+   "templates_applied": 160,
+   "rows_matched": 8087,
+   "rows_unmatched": 1540,
+   "coverage_pct": 84.0,
+   "learned_from_rows": 9627,
+   "parties_found": 685,
+   "rows_with_party": 4102,
+   "templates": [
+    {
+     "id": 1,
+     "template": "{text}",
+     "rows": 2633,
+     "share_pct": 27.35,
+     "examples": [
+      "STAPLE ENVELOPE",
+      "STAPLES"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 453,
+       "recurring_values": [
+        [
+         "STAPLE ENVELOPE",
+         48
+        ],
+        [
+         "STAPLES",
+         46
+        ],
+        [
+         "STAPLES IN MISC. COLORS",
+         19
+        ],
+        [
+         "STAPLE REMOVER",
+         18
+        ],
+        [
+         "STOREX DURA PRO BINDERS",
+         17
+        ],
+        [
+         "ELDON WAVE DESK ACCESSORIES",
+         14
+        ],
+        [
+         "GBC PREMIUM TRANSPARENT COVERS WITH DIAGONAL LINED PATTERN",
+         14
+        ],
+        [
+         "AVERY FILE FOLDER LABELS",
+         13
+        ],
+        [
+         "CHROMCRAFT ROUND CONFERENCE TABLES",
+         13
+        ],
+        [
+         "GBC INSTANT REPORT KIT",
+         13
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "template": "XEROX {n}",
+     "rows": 843,
+     "share_pct": 8.757,
+     "examples": [
+      "XEROX 1881",
+      "XEROX 1893"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 170,
+       "recurring_values": [
+        [
+         "1881",
+         12
+        ],
+        [
+         "1893",
+         11
+        ],
+        [
+         "1898",
+         11
+        ],
+        [
+         "226",
+         11
+        ],
+        [
+         "191",
+         10
+        ],
+        [
+         "1909",
+         9
+        ],
+        [
+         "1915",
+         9
+        ],
+        [
+         "1919",
+         9
+        ],
+        [
+         "1988",
+         9
+        ],
+        [
+         "2",
+         9
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "template": "{text} {code} {text}",
+     "rows": 626,
+     "share_pct": 6.503,
+     "examples": [
+      "AT&T SB67148 SYNJ",
+      "DYMO CARDSCAN PERSONAL V9 BUSINESS CARD SCANNER"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 14,
+       "recurring_values": [
+        [
+         "AT&T",
+         4
+        ],
+        [
+         "DYMO CARDSCAN PERSONAL",
+         3
+        ],
+        [
+         "GEAR HEAD",
+         3
+        ],
+        [
+         "GRIFFIN",
+         3
+        ],
+        [
+         "SHOCKSOCK GALAXY",
+         3
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{code}",
+       "distinct_in_sample": 16,
+       "recurring_values": [
+        [
+         "SB67148",
+         3
+        ],
+        [
+         "V9",
+         3
+        ],
+        [
+         "AU3700S",
+         3
+        ],
+        [
+         "GC36547",
+         3
+        ],
+        [
+         "S4",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 15,
+       "recurring_values": [
+        [
+         "SYNJ",
+         3
+        ],
+        [
+         "BUSINESS CARD SCANNER",
+         3
+        ],
+        [
+         "HEADSET",
+         3
+        ],
+        [
+         "POWERJOLT SE LIGHTNING CHARGER",
+         3
+        ],
+        [
+         "ARMBAND",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "template": "{text}-{text}",
+     "rows": 491,
+     "share_pct": 5.1,
+     "examples": [
+      "BOSTON KS MULTI-SIZE MANUAL PENCIL SHARPENER",
+      "C-LINE CUBICLE KEEPERS POLYPROPLYENE HOLDER WITH VELCRO BACKINGS"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 36,
+       "recurring_values": [
+        [
+         "BOSTON KS MULTI",
+         7
+        ],
+        [
+         "C",
+         7
+        ],
+        [
+         "DIXON TICONDEROGA CORE",
+         7
+        ],
+        [
+         "INVISIBLESHIELD BY ZAGG SMUDGE",
+         7
+        ],
+        [
+         "MANCO DRY",
+         7
+        ],
+        [
+         "MARTIN",
+         7
+        ],
+        [
+         "PEEL",
+         7
+        ],
+        [
+         "TUF",
+         7
+        ],
+        [
+         "BEVIS BOAT",
+         6
+        ],
+        [
+         "EURO",
+         6
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 36,
+       "recurring_values": [
+        [
+         "SIZE MANUAL PENCIL SHARPENER",
+         7
+        ],
+        [
+         "LINE CUBICLE KEEPERS POLYPROPLYENE HOLDER WITH VELCRO BACKINGS",
+         7
+        ],
+        [
+         "LOCK COLORED PENCILS",
+         7
+        ],
+        [
+         "FREE SCREEN PROTECTOR",
+         7
+        ],
+        [
+         "LIGHTER ERASABLE HIGHLIGHTER",
+         7
+        ],
+        [
+         "YALE PREMIER LETTER OPENER",
+         7
+        ],
+        [
+         "OFF CHINA MARKERS",
+         7
+        ],
+        [
+         "VIN BINDERS",
+         7
+        ],
+        [
+         "SHAPED CONFERENCE TABLE",
+         6
+        ],
+        [
+         "PRO SHARK TURBO VACUUM",
+         6
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 121,
+     "template": "{text}, {text}",
+     "rows": 356,
+     "share_pct": 3.698,
+     "examples": [
+      "MASTER CASTER DOOR STOP, BROWN",
+      "FELLOWES PERSONAL HANGING FOLDER FILES, NAVY"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 3,
+     "template": "NEWELL {n}",
+     "rows": 262,
+     "share_pct": 2.722,
+     "examples": [
+      "NEWELL 312",
+      "NEWELL 333"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 50,
+       "recurring_values": [
+        [
+         "312",
+         11
+        ],
+        [
+         "333",
+         11
+        ],
+        [
+         "345",
+         9
+        ],
+        [
+         "35",
+         9
+        ],
+        [
+         "311",
+         8
+        ],
+        [
+         "319",
+         8
+        ],
+        [
+         "310",
+         7
+        ],
+        [
+         "314",
+         7
+        ],
+        [
+         "320",
+         7
+        ],
+        [
+         "324",
+         7
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "template": "AVERY {n}",
+     "rows": 257,
+     "share_pct": 2.67,
+     "examples": [
+      "AVERY 499",
+      "AVERY 476"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 53,
+       "recurring_values": [
+        [
+         "499",
+         11
+        ],
+        [
+         "476",
+         10
+        ],
+        [
+         "474",
+         9
+        ],
+        [
+         "486",
+         9
+        ],
+        [
+         "485",
+         8
+        ],
+        [
+         "501",
+         8
+        ],
+        [
+         "518",
+         8
+        ],
+        [
+         "487",
+         7
+        ],
+        [
+         "505",
+         7
+        ],
+        [
+         "480",
+         6
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 125,
+     "template": "{text} {n}-{text}",
+     "rows": 96,
+     "share_pct": 0.997,
+     "examples": [
+      "BELKIN PREMIERE SURGE MASTER II 8-OUTLET SURGE PROTECTOR",
+      "O'SULLIVAN 2-DOOR BARRISTER BOOKCASE IN ODESSA PINE"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 126,
+     "template": "{text} {n}\" {text}",
+     "rows": 83,
+     "share_pct": 0.862,
+     "examples": [
+      "ACME 10\" EASY GRIP ASSISTIVE SCISSORS",
+      "EXECUTIVE IMPRESSIONS 13\" CLAIRMONT WALL CLOCK"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 127,
+     "template": "{text} {code}",
+     "rows": 72,
+     "share_pct": 0.748,
+     "examples": [
+      "VTECH CS6719",
+      "VTECH DS6151"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 129,
+     "template": "{text}/{text}",
+     "rows": 63,
+     "share_pct": 0.654,
+     "examples": [
+      "FELLOWES BANKERS BOX STAXONSTEEL DRAWER FILE/STACKING SYSTEM",
+      "FELLOWES STOR/DRAWER STEEL PLUS STORAGE DRAWERS"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 130,
+     "template": "{text} & {text}",
+     "rows": 63,
+     "share_pct": 0.654,
+     "examples": [
+      "FISKARS HOME & OFFICE SCISSORS",
+      "ANDERSON HICKEY CONGA TABLE TOPS & ACCESSORIES"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 9,
+     "template": "LOGITECH {text} {code}",
+     "rows": 54,
+     "share_pct": 0.561,
+     "examples": [
+      "LOGITECH WIRELESS MARATHON MOUSE M705",
+      "LOGITECH WIRELESS GAMING HEADSET G930"
+     ],
+     "variable_slots": [
+      {
+       "slot": "LOGITECH {text}",
+       "distinct_in_sample": 6,
+       "recurring_values": [
+        [
+         "WIRELESS MARATHON MOUSE",
+         8
+        ],
+        [
+         "WIRELESS GAMING HEADSET",
+         6
+        ],
+        [
+         "WIRELESS HEADSET",
+         6
+        ],
+        [
+         "MEDIA KEYBOARD",
+         4
+        ],
+        [
+         "KEYBOARD",
+         3
+        ],
+        [
+         "WIRELESS TOUCH KEYBOARD",
+         3
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{code}",
+       "distinct_in_sample": 6,
+       "recurring_values": [
+        [
+         "M705",
+         8
+        ],
+        [
+         "G930",
+         6
+        ],
+        [
+         "H800",
+         6
+        ],
+        [
+         "K200",
+         4
+        ],
+        [
+         "K120",
+         3
+        ],
+        [
+         "K400",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 131,
+     "template": "{text}, {n}/{text}",
+     "rows": 53,
+     "share_pct": 0.551,
+     "examples": [
+      "CRAYOLA ANTI DUST CHALK, 12/PACK",
+      "LIFETIME ADVANTAGE FOLDING CHAIRS, 4/CARTON"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 136,
+     "template": "{code} {text}",
+     "rows": 51,
+     "share_pct": 0.53,
+     "examples": [
+      "3M HANGERS WITH COMMAND ADHESIVE",
+      "3M ORGANIZER STRIPS"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 6,
+     "template": "{text} {n}",
+     "rows": 48,
+     "share_pct": 0.499,
+     "examples": [
+      "JABRA SPEAK 410",
+      "APPLE IPHONE 5"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 10,
+       "recurring_values": [
+        [
+         "JABRA SPEAK",
+         9
+        ],
+        [
+         "APPLE IPHONE",
+         6
+        ],
+        [
+         "GOOGLE NEXUS",
+         5
+        ],
+        [
+         "MICROSOFT NATURAL ERGONOMIC KEYBOARD",
+         5
+        ],
+        [
+         "SAMSUNG GALAXY NOTE",
+         5
+        ],
+        [
+         "CLARITY",
+         4
+        ],
+        [
+         "MICROSOFT WIRELESS MOBILE MOUSE",
+         4
+        ],
+        [
+         "PLANTRONICS",
+         4
+        ],
+        [
+         "NOKIA LUMIA",
+         4
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 9,
+       "recurring_values": [
+        [
+         "5",
+         11
+        ],
+        [
+         "410",
+         9
+        ],
+        [
+         "4000",
+         9
+        ],
+        [
+         "3",
+         5
+        ],
+        [
+         "53712",
+         4
+        ],
+        [
+         "81402",
+         4
+        ],
+        [
+         "925",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "template": "EASY-STAPLE PAPER",
+     "rows": 45,
+     "share_pct": 0.467,
+     "examples": [
+      "EASY-STAPLE PAPER"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 140,
+     "template": "{text} {code} {text}-{text}",
+     "rows": 43,
+     "share_pct": 0.447,
+     "examples": [
+      "NETGEAR N750 DUAL BAND WI-FI GIGABIT ROUTER",
+      "PLANTRONICS SAVI W720 MULTI-DEVICE WIRELESS HEADSET SYSTEM"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 132,
+     "template": "{text} {n}-{text}, {text}",
+     "rows": 41,
+     "share_pct": 0.426,
+     "examples": [
+      "ATLANTIC METALS MOBILE 3-SHELF BOOKCASES, CUSTOM COLORS",
+      "ATLANTIC METALS MOBILE 5-SHELF BOOKCASES, CUSTOM COLORS"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 133,
+     "template": "{text}, {text}, {text}",
+     "rows": 39,
+     "share_pct": 0.405,
+     "examples": [
+      "COMMERCIAL WINDTUNNEL CLEAN AIR UPRIGHT VACUUM, REPLACEMENT BELTS, FILTRATION BAGS",
+      "TENEX FILE BOX, PERSONAL FILING TOTE WITH LID, BLACK"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 134,
+     "template": "{text} {n}-{n}/{n}\" {text}",
+     "rows": 38,
+     "share_pct": 0.395,
+     "examples": [
+      "HOWARD MILLER 13-3/4\" DIAMETER BRUSHED CHROME ROUND WALL CLOCK",
+      "HOWARD MILLER 11-1/2\" DIAMETER GRANTWOOD WALL CLOCK"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 8,
+     "template": "BELKIN {n} OUTLET {text}",
+     "rows": 36,
+     "share_pct": 0.374,
+     "examples": [
+      "BELKIN 5 OUTLET SURGEMASTER POWER CENTERS",
+      "BELKIN 6 OUTLET METALLIC SURGE STRIP"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 4,
+       "recurring_values": [
+        [
+         "8",
+         13
+        ],
+        [
+         "5",
+         10
+        ],
+        [
+         "6",
+         9
+        ],
+        [
+         "7",
+         4
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "OUTLET {text}",
+       "distinct_in_sample": 7,
+       "recurring_values": [
+        [
+         "SURGEMASTER POWER CENTERS",
+         10
+        ],
+        [
+         "METALLIC SURGE STRIP",
+         9
+        ],
+        [
+         "SURGE PROTECTOR",
+         7
+        ],
+        [
+         "SURGEMASTER II GOLD SURGE PROTECTOR",
+         5
+        ],
+        [
+         "SURGEMASTER II",
+         3
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 135,
+     "template": "{text} {n} {text} {n} {text}",
+     "rows": 35,
+     "share_pct": 0.364,
+     "examples": [
+      "BEVIS 36 X 72 CONFERENCE TABLES",
+      "SANDISK ULTRA 16 GB MICROSDHC CLASS 10 MEMORY CARD"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 137,
+     "template": "{text}, {text}, {n}/{text}",
+     "rows": 33,
+     "share_pct": 0.343,
+     "examples": [
+      "DOT MATRIX PRINTER TAPE REEL LABELS, WHITE, 5000/BOX",
+      "PADDED FOLDING CHAIRS, BLACK, 4/CARTON"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 138,
+     "template": "{text}-{text}-{text}",
+     "rows": 33,
+     "share_pct": 0.343,
+     "examples": [
+      "CRATE-A-FILES",
+      "AVERY HI-LITER SMEAR-SAFE HIGHLIGHTERS"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 139,
+     "template": "{text}-{n} {text}",
+     "rows": 33,
+     "share_pct": 0.343,
+     "examples": [
+      "IBICO EB-19 DUAL FUNCTION MANUAL BINDING SYSTEM",
+      "CANON PC-428 PERSONAL COPIER"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 141,
+     "template": "{text} {code}-{text}",
+     "rows": 29,
+     "share_pct": 0.301,
+     "examples": [
+      "PANASONIC KX T7736-B DIGITAL PHONE",
+      "PANASONIC KX T7731-B DIGITAL PHONE"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 142,
+     "template": "{text}-{code} {text}",
+     "rows": 29,
+     "share_pct": 0.301,
+     "examples": [
+      "PANASONIC KP-380BK CLASSIC ELECTRIC PENCIL SHARPENER",
+      "PANASONIC KX-TG6844B EXPANDABLE DIGITAL CORDLESS TELEPHONE"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 143,
+     "template": "{text}, {text}/{text}",
+     "rows": 28,
+     "share_pct": 0.291,
+     "examples": [
+      "FELLOWES STRICTLY BUSINESS DRAWER FILE, LETTER/LEGAL SIZE",
+      "PERSONAL FILING TOTE WITH LID, BLACK/GRAY"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 11,
+     "template": "KINGSTON DIGITAL DATATRAVELER {code} USB 2.0",
+     "rows": 25,
+     "share_pct": 0.26,
+     "examples": [
+      "KINGSTON DIGITAL DATATRAVELER 16GB USB 2.0",
+      "KINGSTON DIGITAL DATATRAVELER 32GB USB 2.0"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{code}",
+       "distinct_in_sample": 4,
+       "recurring_values": [
+        [
+         "16GB",
+         13
+        ],
+        [
+         "32GB",
+         7
+        ],
+        [
+         "8GB",
+         3
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 50,
+     "template": "BOSTON {n} {text} PENCIL SHARPENER",
+     "rows": 25,
+     "share_pct": 0.26,
+     "examples": [
+      "BOSTON 1730 STANDUP ELECTRIC PENCIL SHARPENER",
+      "BOSTON 1799 POWERHOUSE ELECTRIC PENCIL SHARPENER"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 5,
+       "recurring_values": [
+        [
+         "1730",
+         3
+        ],
+        [
+         "1799",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text} PENCIL SHARPENER",
+       "distinct_in_sample": 5,
+       "recurring_values": [
+        [
+         "STANDUP ELECTRIC",
+         3
+        ],
+        [
+         "POWERHOUSE ELECTRIC",
+         3
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 151,
+     "template": "{text} {code} {text} {n} {text} {code} {text}",
+     "rows": 25,
+     "share_pct": 0.26,
+     "examples": [
+      "SONY 64GB CLASS 10 MICRO SDHC R40 MEMORY CARD",
+      "SONY 16GB CLASS 10 MICRO SDHC R40 MEMORY CARD"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 12,
+     "template": "ACCO PRESSBOARD COVERS WITH STORAGE HOOKS, 14 7/8\" X 11\", {text}",
+     "rows": 24,
+     "share_pct": 0.249,
+     "examples": [
+      "ACCO PRESSBOARD COVERS WITH STORAGE HOOKS, 14 7/8\" X 11\", LIGHT BLUE",
+      "ACCO PRESSBOARD COVERS WITH STORAGE HOOKS, 14 7/8\" X 11\", EXECUTIVE RED"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 3,
+       "recurring_values": [
+        [
+         "LIGHT BLUE",
+         11
+        ],
+        [
+         "EXECUTIVE RED",
+         8
+        ],
+        [
+         "DARK BLUE",
+         5
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 144,
+     "template": "{text} {n}.{n} {text}",
+     "rows": 24,
+     "share_pct": 0.249,
+     "examples": [
+      "AVANTI 4.4 CU. FT. REFRIGERATOR",
+      "RAZER TIAMAT OVER EAR 7.1 SURROUND SOUND PC GAMING HEADSET"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 13,
+     "template": "MEMOREX MICRO TRAVEL DRIVE {n} GB",
+     "rows": 23,
+     "share_pct": 0.239,
+     "examples": [
+      "MEMOREX MICRO TRAVEL DRIVE 8 GB",
+      "MEMOREX MICRO TRAVEL DRIVE 16 GB"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 4,
+       "recurring_values": [
+        [
+         "8",
+         8
+        ],
+        [
+         "16",
+         7
+        ],
+        [
+         "32",
+         5
+        ],
+        [
+         "4",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 145,
+     "template": "{text} {n} {text}, {text}",
+     "rows": 22,
+     "share_pct": 0.229,
+     "examples": [
+      "ELDON 400 CLASS DESK ACCESSORIES, BLACK CARBON",
+      "ELDON 200 CLASS DESK ACCESSORIES, BURGUNDY"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 14,
+     "template": "SANDISK CRUZER {n} GB USB FLASH DRIVE",
+     "rows": 21,
+     "share_pct": 0.218,
+     "examples": [
+      "SANDISK CRUZER 64 GB USB FLASH DRIVE",
+      "SANDISK CRUZER 32 GB USB FLASH DRIVE"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 5,
+       "recurring_values": [
+        [
+         "64",
+         9
+        ],
+        [
+         "32",
+         6
+        ],
+        [
+         "16",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 146,
+     "template": "{text} & {text}, {text}",
+     "rows": 20,
+     "share_pct": 0.208,
+     "examples": [
+      "WILSON JONES CLIP & CARRY FOLDER BINDER TOOL FOR RING BINDERS, CLEAR",
+      "PEEL & SEEL RECYCLED CATALOG ENVELOPES, BROWN"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 147,
+     "template": "{text}, {n}\" {text} {n}\", {text}",
+     "rows": 20,
+     "share_pct": 0.208,
+     "examples": [
+      "AMPAD GOLD FIBRE WIREBOUND STENO BOOKS, 6\" X 9\", GREGG RULED",
+      "ELDON DELTA TRIANGULAR CHAIR MAT, 52\" X 58\", CLEAR"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 15,
+     "template": "AVERY NON-STICK BINDERS",
+     "rows": 19,
+     "share_pct": 0.197,
+     "examples": [
+      "AVERY NON-STICK BINDERS"
+     ],
+     "variable_slots": []
+    }
+   ]
+  },
+  {
+   "column": "Product ID",
+   "rows": 9627,
+   "distinct_values": 1860,
+   "templates_learned": 17,
+   "templates_applied": 17,
+   "rows_matched": 9627,
+   "rows_unmatched": 0,
+   "coverage_pct": 100.0,
+   "learned_from_rows": 9627,
+   "parties_found": 1554,
+   "rows_with_party": 9627,
+   "templates": [
+    {
+     "id": 1,
+     "template": "OFF-BI-1000{n:4}",
+     "rows": 1501,
+     "share_pct": 15.592,
+     "examples": [
+      "OFF-BI-10001524",
+      "OFF-BI-10002026"
+     ],
+     "variable_slots": [
+      {
+       "slot": "1000{n:4}",
+       "distinct_in_sample": 209,
+       "recurring_values": [
+        [
+         "10001524",
+         14
+        ],
+        [
+         "10002026",
+         14
+        ],
+        [
+         "10004632",
+         14
+        ],
+        [
+         "10000145",
+         13
+        ],
+        [
+         "10000301",
+         13
+        ],
+        [
+         "10000977",
+         13
+        ],
+        [
+         "10004728",
+         13
+        ],
+        [
+         "10004970",
+         13
+        ],
+        [
+         "10000343",
+         12
+        ],
+        [
+         "10000546",
+         12
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "template": "OFF-PA-1000{n:4}",
+     "rows": 1326,
+     "share_pct": 13.774,
+     "examples": [
+      "OFF-PA-10001970",
+      "OFF-PA-10002377"
+     ],
+     "variable_slots": [
+      {
+       "slot": "1000{n:4}",
+       "distinct_in_sample": 270,
+       "recurring_values": [
+        [
+         "10001970",
+         19
+        ],
+        [
+         "10002377",
+         13
+        ],
+        [
+         "10000357",
+         12
+        ],
+        [
+         "10002195",
+         12
+        ],
+        [
+         "10000474",
+         11
+        ],
+        [
+         "10001033",
+         11
+        ],
+        [
+         "10002986",
+         11
+        ],
+        [
+         "10003441",
+         11
+        ],
+        [
+         "10000157",
+         10
+        ],
+        [
+         "10001166",
+         10
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "template": "FUR-FU-1000{n:4}",
+     "rows": 946,
+     "share_pct": 9.827,
+     "examples": [
+      "FUR-FU-10004270",
+      "FUR-FU-10001473"
+     ],
+     "variable_slots": [
+      {
+       "slot": "1000{n:4}",
+       "distinct_in_sample": 181,
+       "recurring_values": [
+        [
+         "10004270",
+         16
+        ],
+        [
+         "10001473",
+         14
+        ],
+        [
+         "10004848",
+         12
+        ],
+        [
+         "10004864",
+         12
+        ],
+        [
+         "10002364",
+         11
+        ],
+        [
+         "10004973",
+         11
+        ],
+        [
+         "10000010",
+         10
+        ],
+        [
+         "10001706",
+         10
+        ],
+        [
+         "10001940",
+         10
+        ],
+        [
+         "10000023",
+         9
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "template": "OFF-ST-1000{n:4}",
+     "rows": 843,
+     "share_pct": 8.757,
+     "examples": [
+      "OFF-ST-10001490",
+      "OFF-ST-10000563"
+     ],
+     "variable_slots": [
+      {
+       "slot": "1000{n:4}",
+       "distinct_in_sample": 131,
+       "recurring_values": [
+        [
+         "10001490",
+         13
+        ],
+        [
+         "10000563",
+         12
+        ],
+        [
+         "10000736",
+         12
+        ],
+        [
+         "10003208",
+         12
+        ],
+        [
+         "10003716",
+         12
+        ],
+        [
+         "10000078",
+         11
+        ],
+        [
+         "10001325",
+         11
+        ],
+        [
+         "10001558",
+         11
+        ],
+        [
+         "10001809",
+         11
+        ],
+        [
+         "10004950",
+         11
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "template": "OFF-AR-1000{n:4}",
+     "rows": 791,
+     "share_pct": 8.216,
+     "examples": [
+      "OFF-AR-10003732",
+      "OFF-AR-10004078"
+     ],
+     "variable_slots": [
+      {
+       "slot": "1000{n:4}",
+       "distinct_in_sample": 162,
+       "recurring_values": [
+        [
+         "10003732",
+         11
+        ],
+        [
+         "10004078",
+         11
+        ],
+        [
+         "10004757",
+         11
+        ],
+        [
+         "10000380",
+         10
+        ],
+        [
+         "10000588",
+         9
+        ],
+        [
+         "10001044",
+         9
+        ],
+        [
+         "10003829",
+         9
+        ],
+        [
+         "10001547",
+         8
+        ],
+        [
+         "10001868",
+         8
+        ],
+        [
+         "10001955",
+         8
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "template": "TEC-PH-1000{n:4}",
+     "rows": 791,
+     "share_pct": 8.216,
+     "examples": [
+      "TEC-PH-10003505",
+      "TEC-PH-10001552"
+     ],
+     "variable_slots": [
+      {
+       "slot": "1000{n:4}",
+       "distinct_in_sample": 165,
+       "recurring_values": [
+        [
+         "10003505",
+         11
+        ],
+        [
+         "10001552",
+         10
+        ],
+        [
+         "10001557",
+         10
+        ],
+        [
+         "10001817",
+         10
+        ],
+        [
+         "10002890",
+         10
+        ],
+        [
+         "10003012",
+         10
+        ],
+        [
+         "10001336",
+         9
+        ],
+        [
+         "10001530",
+         9
+        ],
+        [
+         "10002103",
+         9
+        ],
+        [
+         "10002496",
+         9
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "template": "TEC-AC-1000{n:4}",
+     "rows": 633,
+     "share_pct": 6.575,
+     "examples": [
+      "TEC-AC-10002049",
+      "TEC-AC-10003628"
+     ],
+     "variable_slots": [
+      {
+       "slot": "1000{n:4}",
+       "distinct_in_sample": 118,
+       "recurring_values": [
+        [
+         "10002049",
+         15
+        ],
+        [
+         "10003628",
+         15
+        ],
+        [
+         "10003038",
+         13
+        ],
+        [
+         "10004510",
+         12
+        ],
+        [
+         "10002323",
+         11
+        ],
+        [
+         "10002473",
+         11
+        ],
+        [
+         "10004469",
+         10
+        ],
+        [
+         "10000109",
+         9
+        ],
+        [
+         "10000158",
+         9
+        ],
+        [
+         "10001109",
+         9
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "template": "FUR-CH-1000{n:4}",
+     "rows": 605,
+     "share_pct": 6.284,
+     "examples": [
+      "FUR-CH-10001146",
+      "FUR-CH-10002647"
+     ],
+     "variable_slots": [
+      {
+       "slot": "1000{n:4}",
+       "distinct_in_sample": 86,
+       "recurring_values": [
+        [
+         "10001146",
+         15
+        ],
+        [
+         "10002647",
+         15
+        ],
+        [
+         "10002880",
+         14
+        ],
+        [
+         "10003774",
+         13
+        ],
+        [
+         "10004287",
+         13
+        ],
+        [
+         "10000454",
+         12
+        ],
+        [
+         "10002602",
+         11
+        ],
+        [
+         "10002965",
+         11
+        ],
+        [
+         "10000785",
+         10
+        ],
+        [
+         "10000988",
+         10
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "template": "OFF-AP-1000{n:4}",
+     "rows": 459,
+     "share_pct": 4.768,
+     "examples": [
+      "OFF-AP-10001205",
+      "OFF-AP-10002311"
+     ],
+     "variable_slots": [
+      {
+       "slot": "1000{n:4}",
+       "distinct_in_sample": 98,
+       "recurring_values": [
+        [
+         "10001205",
+         10
+        ],
+        [
+         "10002311",
+         10
+        ],
+        [
+         "10000358",
+         9
+        ],
+        [
+         "10001492",
+         9
+        ],
+        [
+         "10003971",
+         9
+        ],
+        [
+         "10004708",
+         9
+        ],
+        [
+         "10000696",
+         8
+        ],
+        [
+         "10001242",
+         8
+        ],
+        [
+         "10002945",
+         8
+        ],
+        [
+         "10004859",
+         8
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "template": "OFF-LA-1000{n:4}",
+     "rows": 361,
+     "share_pct": 3.75,
+     "examples": [
+      "OFF-LA-10001613",
+      "OFF-LA-10001569"
+     ],
+     "variable_slots": [
+      {
+       "slot": "1000{n:4}",
+       "distinct_in_sample": 70,
+       "recurring_values": [
+        [
+         "10001613",
+         13
+        ],
+        [
+         "10001569",
+         11
+        ],
+        [
+         "10003510",
+         11
+        ],
+        [
+         "10004484",
+         10
+        ],
+        [
+         "10003190",
+         9
+        ],
+        [
+         "10004093",
+         9
+        ],
+        [
+         "10000443",
+         8
+        ],
+        [
+         "10001641",
+         8
+        ],
+        [
+         "10002762",
+         8
+        ],
+        [
+         "10003923",
+         8
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "template": "FUR-TA-1000{n:4}",
+     "rows": 312,
+     "share_pct": 3.241,
+     "examples": [
+      "FUR-TA-10001095",
+      "FUR-TA-10003473"
+     ],
+     "variable_slots": [
+      {
+       "slot": "1000{n:4}",
+       "distinct_in_sample": 55,
+       "recurring_values": [
+        [
+         "10001095",
+         13
+        ],
+        [
+         "10003473",
+         12
+        ],
+        [
+         "10001039",
+         11
+        ],
+        [
+         "10001520",
+         9
+        ],
+        [
+         "10001539",
+         9
+        ],
+        [
+         "10001676",
+         9
+        ],
+        [
+         "10000577",
+         8
+        ],
+        [
+         "10002607",
+         8
+        ],
+        [
+         "10002958",
+         8
+        ],
+        [
+         "10003008",
+         8
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "template": "OFF-EN-1000{n:4}",
+     "rows": 252,
+     "share_pct": 2.618,
+     "examples": [
+      "OFF-EN-10001509",
+      "OFF-EN-10004459"
+     ],
+     "variable_slots": [
+      {
+       "slot": "1000{n:4}",
+       "distinct_in_sample": 54,
+       "recurring_values": [
+        [
+         "10001509",
+         11
+        ],
+        [
+         "10004459",
+         9
+        ],
+        [
+         "10000056",
+         8
+        ],
+        [
+         "10000461",
+         8
+        ],
+        [
+         "10001219",
+         8
+        ],
+        [
+         "10001539",
+         7
+        ],
+        [
+         "10002500",
+         7
+        ],
+        [
+         "10002504",
+         7
+        ],
+        [
+         "10002600",
+         7
+        ],
+        [
+         "10003055",
+         7
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 13,
+     "template": "FUR-BO-1000{n:4}",
+     "rows": 228,
+     "share_pct": 2.368,
+     "examples": [
+      "FUR-BO-10001337",
+      "FUR-BO-10002213"
+     ],
+     "variable_slots": [
+      {
+       "slot": "1000{n:4}",
+       "distinct_in_sample": 49,
+       "recurring_values": [
+        [
+         "10001337",
+         10
+        ],
+        [
+         "10002213",
+         10
+        ],
+        [
+         "10004015",
+         9
+        ],
+        [
+         "10004709",
+         9
+        ],
+        [
+         "10001811",
+         8
+        ],
+        [
+         "10002545",
+         8
+        ],
+        [
+         "10004218",
+         8
+        ],
+        [
+         "10004467",
+         8
+        ],
+        [
+         "10001972",
+         7
+        ],
+        [
+         "10003159",
+         7
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "template": "OFF-FA-1000{n:4}",
+     "rows": 213,
+     "share_pct": 2.213,
+     "examples": [
+      "OFF-FA-10002280",
+      "OFF-FA-10000585"
+     ],
+     "variable_slots": [
+      {
+       "slot": "1000{n:4}",
+       "distinct_in_sample": 43,
+       "recurring_values": [
+        [
+         "10002280",
+         10
+        ],
+        [
+         "10000585",
+         8
+        ],
+        [
+         "10001561",
+         8
+        ],
+        [
+         "10002988",
+         8
+        ],
+        [
+         "10003059",
+         8
+        ],
+        [
+         "10000304",
+         7
+        ],
+        [
+         "10000611",
+         7
+        ],
+        [
+         "10000621",
+         7
+        ],
+        [
+         "10000624",
+         7
+        ],
+        [
+         "10003112",
+         7
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 15,
+     "template": "OFF-SU-1000{n:4}",
+     "rows": 185,
+     "share_pct": 1.922,
+     "examples": [
+      "OFF-SU-10001574",
+      "OFF-SU-10000157"
+     ],
+     "variable_slots": [
+      {
+       "slot": "1000{n:4}",
+       "distinct_in_sample": 38,
+       "recurring_values": [
+        [
+         "10001574",
+         9
+        ],
+        [
+         "10000157",
+         8
+        ],
+        [
+         "10000381",
+         8
+        ],
+        [
+         "10001225",
+         8
+        ],
+        [
+         "10002573",
+         8
+        ],
+        [
+         "10003505",
+         8
+        ],
+        [
+         "10000898",
+         7
+        ],
+        [
+         "10001218",
+         7
+        ],
+        [
+         "10001664",
+         7
+        ],
+        [
+         "10004498",
+         7
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "template": "TEC-MA-1000{n:4}",
+     "rows": 114,
+     "share_pct": 1.184,
+     "examples": [
+      "TEC-MA-10001148",
+      "TEC-MA-10001972"
+     ],
+     "variable_slots": [
+      {
+       "slot": "1000{n:4}",
+       "distinct_in_sample": 62,
+       "recurring_values": [
+        [
+         "10001148",
+         5
+        ],
+        [
+         "10001972",
+         5
+        ],
+        [
+         "10000488",
+         4
+        ],
+        [
+         "10000822",
+         4
+        ],
+        [
+         "10004679",
+         4
+        ],
+        [
+         "10000418",
+         3
+        ],
+        [
+         "10000423",
+         3
+        ],
+        [
+         "10001127",
+         3
+        ],
+        [
+         "10002428",
+         3
+        ],
+        [
+         "10002930",
+         3
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "template": "TEC-CO-1000{n:4}",
+     "rows": 67,
+     "share_pct": 0.696,
+     "examples": [
+      "TEC-CO-10001449",
+      "TEC-CO-10001571"
+     ],
+     "variable_slots": [
+      {
+       "slot": "1000{n:4}",
+       "distinct_in_sample": 13,
+       "recurring_values": [
+        [
+         "10001449",
+         8
+        ],
+        [
+         "10001571",
+         7
+        ],
+        [
+         "10002095",
+         7
+        ],
+        [
+         "10004202",
+         7
+        ],
+        [
+         "10000971",
+         6
+        ],
+        [
+         "10001046",
+         5
+        ],
+        [
+         "10001943",
+         5
+        ],
+        [
+         "10004722",
+         5
+        ],
+        [
+         "10002313",
+         4
+        ],
+        [
+         "10003763",
+         4
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ledger": null,
+ "classes": [
+  {
+   "entity": "Customer ID",
+   "source": "column",
+   "entities": 787,
+   "entities_capped": false,
+   "classes_found": 1,
+   "iterations": [
+    {
+     "iteration": 0,
+     "uses": "behaviour only",
+     "classes": 1,
+     "changed": null,
+     "silhouette": 0.118,
+     "classes_found_among_misfits": 0
+    }
+   ],
+   "converged": true,
+   "classes": [
+    {
+     "class": 1,
+     "name": "typical",
+     "entities": 787,
+     "rows": 9627,
+     "traits": [],
+     "examples": [
+      "WB-21850",
+      "JL-15835",
+      "MA-17560",
+      "PP-18955",
+      "CK-12205"
+     ]
+    }
+   ],
+   "entities_fitting_no_class": 0,
+   "outliers": [],
+   "features": [
+    "rows",
+    "active days",
+    "days between first and last row",
+    "weekend share",
+    "typical amount (log)",
+    "amount spread (log)",
+    "round-amount share",
+    "share Ship Mode = Standard Class",
+    "share Ship Mode = Second Class",
+    "share Ship Mode = First Class",
+    "share Ship Mode = Same Day",
+    "distinct Ship Mode values",
+    "share Segment = Consumer",
+    "share Segment = Corporate",
+    "share Segment = Home Office",
+    "distinct Segment values",
+    "share State = California",
+    "share State = New York",
+    "share State = Texas",
+    "share State = Pennsylvania",
+    "share State = Washington",
+    "share State = Illinois",
+    "distinct State values"
+   ]
+  }
+ ],
+ "unusual_rows": [
+  {
+   "kind_column": "Ship Mode",
+   "rows": 0,
+   "by_kind": [],
+   "top": []
+  }
+ ],
+ "ok": true,
+ "wall_seconds": 2.5218651349999845,
+ "peak_memory_mb": 324.60546875
+}

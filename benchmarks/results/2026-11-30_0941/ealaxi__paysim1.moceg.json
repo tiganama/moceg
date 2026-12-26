@@ -1,0 +1,1744 @@
+{
+ "seconds": 25.357660806000013,
+ "summary": "PS_20174392719_1491204439457_log: 1,000,000 rows, 11 columns\nColumn roles: measure: step, amount, oldbalanceOrg, newbalanceOrig, oldbalanceDest, newbalanceDest; category: type; account: nameOrig, nameDest; flag: isFraud; constant: isFlaggedFraud\namount: 3 patterns, 294,813 exception rows (pattern depends on type)\n    29.67%  amount = newbalanceDest \u2212 oldbalanceDest  when type in (CASH_OUT, DEBIT, TRANSFER)\n    21.86%  amount = newbalanceOrig \u2212 oldbalanceOrg  when type in (CASH_IN)\n    18.98%  amount = oldbalanceOrg \u2212 newbalanceOrig  when type in (PAYMENT)\nClasses of accounts: 9 learned from 200,000 entities (4 refinement passes using who they deal with, classes per pass 10 \u2192 9 \u2192 9 \u2192 9 \u2192 9, not yet stable); 1183 fit no class\n   class 1: 42,835 entities, 154,179 rows: money in only, low counterparties' share of rows that are money in\n   class 2: 34,905 entities, 498,658 rows: money in only, many counterparties\n   class 3: 33,420 entities, 33,520 rows: money out only, high share of counterparties in class 2\n   class 4: 29,959 entities, 29,995 rows: money out only, mostly PAYMENT\n   class 5: 25,744 entities, 25,809 rows: money out only, mostly CASH_IN\n   class 6: 10,889 entities, 10,938 rows: money out only, high share of counterparties in class 1\n   class 7: 10,624 entities, 10,641 rows: money out only, low typical amount (log)\n   class 8: 10,043 entities, 10,167 rows: money out only, mostly TRANSFER\n   class 9: 1,581 entities, 3,476 rows: mostly DEBIT, high counterparties' share type = DEBIT\nUnusual amounts for their type: 4,264 rows\nFlows (nameOrig \u2192 nameDest): 1,000,000 transfers, 1,422,617 accounts; 0 balanced pass-through, 3 rapid pass-through, 0 matched round trips (of 0), 0 matched loops of three (of 0)\nDone in 25.30s",
+ "report": {
+  "dataset": "PS_20174392719_1491204439457_log",
+  "rows": 1000000,
+  "columns": 11,
+  "roles": {
+   "measure": [
+    "step",
+    "amount",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "oldbalanceDest",
+    "newbalanceDest"
+   ],
+   "category": [
+    "type"
+   ],
+   "account": [
+    "nameOrig",
+    "nameDest"
+   ],
+   "flag": [
+    "isFraud"
+   ],
+   "constant": [
+    "isFlaggedFraud"
+   ]
+  },
+  "formulas": [
+   {
+    "target": "amount",
+    "patterns": [
+     {
+      "rule": "amount = newbalanceDest \u2212 oldbalanceDest",
+      "target": "amount",
+      "expression": "newbalanceDest \u2212 oldbalanceDest",
+      "formula": "[newbalanceDest] - 1 * [oldbalanceDest]",
+      "kind": "linear",
+      "operands": [
+       "newbalanceDest",
+       "oldbalanceDest"
+      ],
+      "sample_support_pct": 29.6,
+      "rows_matching": 296734,
+      "coverage_pct": 29.673,
+      "applies_when": "type in (CASH_OUT, DEBIT, TRANSFER)"
+     },
+     {
+      "rule": "amount = newbalanceOrig \u2212 oldbalanceOrg",
+      "target": "amount",
+      "expression": "newbalanceOrig \u2212 oldbalanceOrg",
+      "formula": "[newbalanceOrig] - 1 * [oldbalanceOrg]",
+      "kind": "linear",
+      "operands": [
+       "newbalanceOrig",
+       "oldbalanceOrg"
+      ],
+      "sample_support_pct": 21.78,
+      "rows_matching": 218643,
+      "coverage_pct": 21.864,
+      "applies_when": "type in (CASH_IN)"
+     },
+     {
+      "rule": "amount = oldbalanceOrg \u2212 newbalanceOrig",
+      "target": "amount",
+      "expression": "oldbalanceOrg \u2212 newbalanceOrig",
+      "formula": "[oldbalanceOrg] - 1 * [newbalanceOrig]",
+      "kind": "linear",
+      "operands": [
+       "oldbalanceOrg",
+       "newbalanceOrig"
+      ],
+      "sample_support_pct": 19.435,
+      "rows_matching": 189810,
+      "coverage_pct": 18.981,
+      "applies_when": "type in (PAYMENT)"
+     }
+    ],
+    "pattern_count": 3,
+    "rows": 1000000,
+    "zero_rows": 0,
+    "explained_rows": 705187,
+    "exceptions": 294813,
+    "uncheckable_rows": 0,
+    "consistent": false,
+    "pattern_depends_on": "type",
+    "exception_sample": [
+     {
+      "__row": 97729,
+      "amount": 3749893.1,
+      "newbalanceDest": 38946233.02,
+      "oldbalanceDest": 54183.46,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 647.0,
+      "expected": 38892049.56,
+      "delta": -35142156.46
+     },
+     {
+      "__row": 468413,
+      "amount": 35104.18,
+      "newbalanceDest": 31317446.24,
+      "oldbalanceDest": 52750.41,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 0.0,
+      "expected": 31264695.83,
+      "delta": -31229591.65
+     },
+     {
+      "__row": 338022,
+      "amount": 112473.17,
+      "newbalanceDest": 29448088.59,
+      "oldbalanceDest": 35079.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 916.0,
+      "expected": 29413009.59,
+      "delta": -29300536.419999998
+     },
+     {
+      "__row": 541610,
+      "amount": 190169.79,
+      "newbalanceDest": 29339796.65,
+      "oldbalanceDest": 331762.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 0.0,
+      "expected": 29008034.65,
+      "delta": -28817864.86
+     },
+     {
+      "__row": 19287,
+      "amount": 294099.35,
+      "newbalanceDest": 28783585.38,
+      "oldbalanceDest": 11666.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 564.0,
+      "expected": 28771919.38,
+      "delta": -28477820.029999997
+     },
+     {
+      "__row": 19453,
+      "amount": 154184.05,
+      "newbalanceDest": 28783585.38,
+      "oldbalanceDest": 305765.35,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 0.0,
+      "expected": 28477820.029999997,
+      "delta": -28323635.979999997
+     },
+     {
+      "__row": 865763,
+      "amount": 48505.01,
+      "newbalanceDest": 27169792.29,
+      "oldbalanceDest": 14618.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 42563.0,
+      "expected": 27155174.29,
+      "delta": -27106669.279999997
+     },
+     {
+      "__row": 879187,
+      "amount": 274796.69,
+      "newbalanceDest": 27169792.29,
+      "oldbalanceDest": 63123.01,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 51380.0,
+      "expected": 27106669.279999997,
+      "delta": -26831872.589999996
+     },
+     {
+      "__row": 165943,
+      "amount": 617260.58,
+      "newbalanceDest": 27804788.18,
+      "oldbalanceDest": 383419.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 21223.0,
+      "expected": 27421369.18,
+      "delta": -26804108.6
+     },
+     {
+      "__row": 56757,
+      "amount": 1611762.94,
+      "newbalanceDest": 28309318.32,
+      "oldbalanceDest": 0.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 7431.0,
+      "expected": 28309318.32,
+      "delta": -26697555.38
+     },
+     {
+      "__row": 378015,
+      "amount": 334425.17,
+      "newbalanceDest": 26834367.1,
+      "oldbalanceDest": 103810.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 201702.0,
+      "expected": 26730557.1,
+      "delta": -26396131.93
+     },
+     {
+      "__row": 314266,
+      "amount": 20271.26,
+      "newbalanceDest": 26575706.13,
+      "oldbalanceDest": 240494.45,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 0.0,
+      "expected": 26335211.68,
+      "delta": -26314940.419999998
+     },
+     {
+      "__row": 379124,
+      "amount": 404482.97,
+      "newbalanceDest": 26834367.1,
+      "oldbalanceDest": 438235.17,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 0.0,
+      "expected": 26396131.93,
+      "delta": -25991648.96
+     },
+     {
+      "__row": 311978,
+      "amount": 87756.19,
+      "newbalanceDest": 25542331.57,
+      "oldbalanceDest": 24737.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 163.0,
+      "expected": 25517594.57,
+      "delta": -25429838.38
+     },
+     {
+      "__row": 341342,
+      "amount": 245710.43,
+      "newbalanceDest": 25542331.57,
+      "oldbalanceDest": 112493.19,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 10542.0,
+      "expected": 25429838.38,
+      "delta": -25184127.95
+     },
+     {
+      "__row": 361404,
+      "amount": 265765.43,
+      "newbalanceDest": 25383102.23,
+      "oldbalanceDest": 157553.27,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 4562.0,
+      "expected": 25225548.96,
+      "delta": -24959783.53
+     },
+     {
+      "__row": 477590,
+      "amount": 113449.89,
+      "newbalanceDest": 25082098.1,
+      "oldbalanceDest": 54883.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 32244.0,
+      "expected": 25027215.1,
+      "delta": -24913765.21
+     },
+     {
+      "__row": 482355,
+      "amount": 87984.88,
+      "newbalanceDest": 23985430.37,
+      "oldbalanceDest": 2665.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 16796.0,
+      "expected": 23982765.37,
+      "delta": -23894780.490000002
+     },
+     {
+      "__row": 150921,
+      "amount": 195918.62,
+      "newbalanceDest": 23642480.47,
+      "oldbalanceDest": 25605.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 87357.0,
+      "expected": 23616875.47,
+      "delta": -23420956.849999998
+     },
+     {
+      "__row": 371452,
+      "amount": 612821.45,
+      "newbalanceDest": 23610624.33,
+      "oldbalanceDest": 19887.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 9056.08,
+      "expected": 23590737.33,
+      "delta": -22977915.88
+     },
+     {
+      "__row": 98535,
+      "amount": 323810.99,
+      "newbalanceDest": 23142373.37,
+      "oldbalanceDest": 24312.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 21497.0,
+      "expected": 23118061.37,
+      "delta": -22794250.380000003
+     },
+     {
+      "__row": 110545,
+      "amount": 71529.58,
+      "newbalanceDest": 23142373.37,
+      "oldbalanceDest": 348122.99,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 0.0,
+      "expected": 22794250.380000003,
+      "delta": -22722720.800000004
+     },
+     {
+      "__row": 102360,
+      "amount": 44242.17,
+      "newbalanceDest": 22598847.45,
+      "oldbalanceDest": 102178.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 0.0,
+      "expected": 22496669.45,
+      "delta": -22452427.279999997
+     },
+     {
+      "__row": 127854,
+      "amount": 41054.6,
+      "newbalanceDest": 22622605.43,
+      "oldbalanceDest": 450692.16,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 0.0,
+      "expected": 22171913.27,
+      "delta": -22130858.669999998
+     },
+     {
+      "__row": 135012,
+      "amount": 95415.62,
+      "newbalanceDest": 22622605.43,
+      "oldbalanceDest": 491746.76,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 0.0,
+      "expected": 22130858.669999998,
+      "delta": -22035443.049999997
+     },
+     {
+      "__row": 412624,
+      "amount": 109574.83,
+      "newbalanceDest": 21500715.91,
+      "oldbalanceDest": 78837.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 61321.0,
+      "expected": 21421878.91,
+      "delta": -21312304.080000002
+     },
+     {
+      "__row": 58912,
+      "amount": 42481.09,
+      "newbalanceDest": 21081009.72,
+      "oldbalanceDest": 44330.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 0.0,
+      "expected": 21036679.72,
+      "delta": -20994198.63
+     },
+     {
+      "__row": 365112,
+      "amount": 135592.55,
+      "newbalanceDest": 19693899.98,
+      "oldbalanceDest": 0.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 20891.0,
+      "expected": 19693899.98,
+      "delta": -19558307.43
+     },
+     {
+      "__row": 369555,
+      "amount": 319317.08,
+      "newbalanceDest": 19999614.46,
+      "oldbalanceDest": 181047.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 87097.61,
+      "expected": 19818567.46,
+      "delta": -19499250.380000003
+     },
+     {
+      "__row": 378468,
+      "amount": 115721.96,
+      "newbalanceDest": 19693899.98,
+      "oldbalanceDest": 135592.55,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 109746.6,
+      "expected": 19558307.43,
+      "delta": -19442585.47
+     },
+     {
+      "__row": 175200,
+      "amount": 116719.51,
+      "newbalanceDest": 19587097.03,
+      "oldbalanceDest": 41840.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 10907.0,
+      "expected": 19545257.03,
+      "delta": -19428537.52
+     },
+     {
+      "__row": 213336,
+      "amount": 194204.15,
+      "newbalanceDest": 19561034.72,
+      "oldbalanceDest": 2228.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 25461.0,
+      "expected": 19558806.72,
+      "delta": -19364602.57
+     },
+     {
+      "__row": 238441,
+      "amount": 285509.95,
+      "newbalanceDest": 19254283.34,
+      "oldbalanceDest": 71405.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 880.0,
+      "expected": 19182878.34,
+      "delta": -18897368.39
+     },
+     {
+      "__row": 169566,
+      "amount": 379831.2,
+      "newbalanceDest": 18422976.04,
+      "oldbalanceDest": 8612.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 17.0,
+      "expected": 18414364.04,
+      "delta": -18034532.84
+     },
+     {
+      "__row": 84,
+      "amount": 379856.23,
+      "newbalanceDest": 19169204.93,
+      "oldbalanceDest": 900180.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 0.0,
+      "expected": 18269024.93,
+      "delta": -17889168.7
+     },
+     {
+      "__row": 411121,
+      "amount": 275103.91,
+      "newbalanceDest": 18054275.23,
+      "oldbalanceDest": 22534.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 2568.0,
+      "expected": 18031741.23,
+      "delta": -17756637.32
+     },
+     {
+      "__row": 178248,
+      "amount": 232954.23,
+      "newbalanceDest": 17570294.99,
+      "oldbalanceDest": 556.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 997.0,
+      "expected": 17569738.99,
+      "delta": -17336784.759999998
+     },
+     {
+      "__row": 88,
+      "amount": 761507.39,
+      "newbalanceDest": 19169204.93,
+      "oldbalanceDest": 1280036.23,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 0.0,
+      "expected": 17889168.7,
+      "delta": -17127661.31
+     },
+     {
+      "__row": 440436,
+      "amount": 6851.92,
+      "newbalanceDest": 17148064.18,
+      "oldbalanceDest": 14641.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 0.0,
+      "expected": 17133423.18,
+      "delta": -17126571.259999998
+     },
+     {
+      "__row": 959189,
+      "amount": 154602.19,
+      "newbalanceDest": 16484424.05,
+      "oldbalanceDest": 9012.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 20192.0,
+      "expected": 16475412.05,
+      "delta": -16320809.860000001
+     },
+     {
+      "__row": 89,
+      "amount": 1429051.47,
+      "newbalanceDest": 19169204.93,
+      "oldbalanceDest": 2041543.62,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 0.0,
+      "expected": 17127661.31,
+      "delta": -15698609.839999998
+     },
+     {
+      "__row": 10357,
+      "amount": 125802.97,
+      "newbalanceDest": 16532032.16,
+      "oldbalanceDest": 916266.8,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 0.0,
+      "expected": 15615765.36,
+      "delta": -15489962.389999999
+     },
+     {
+      "__row": 968461,
+      "amount": 247220.22,
+      "newbalanceDest": 15804818.68,
+      "oldbalanceDest": 157459.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 11906.0,
+      "expected": 15647359.68,
+      "delta": -15400139.459999999
+     },
+     {
+      "__row": 10500,
+      "amount": 230972.18,
+      "newbalanceDest": 16532032.16,
+      "oldbalanceDest": 1042069.77,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 0.0,
+      "expected": 15489962.39,
+      "delta": -15258990.21
+     },
+     {
+      "__row": 10515,
+      "amount": 232661.42,
+      "newbalanceDest": 16532032.16,
+      "oldbalanceDest": 1273041.95,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 0.0,
+      "expected": 15258990.21,
+      "delta": -15026328.790000001
+     },
+     {
+      "__row": 11290,
+      "amount": 156138.02,
+      "newbalanceDest": 16532032.16,
+      "oldbalanceDest": 1505703.37,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 0.0,
+      "expected": 15026328.79,
+      "delta": -14870190.77
+     },
+     {
+      "__row": 11770,
+      "amount": 213620.13,
+      "newbalanceDest": 16532032.16,
+      "oldbalanceDest": 1661841.39,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 0.0,
+      "expected": 14870190.77,
+      "delta": -14656570.639999999
+     },
+     {
+      "__row": 242629,
+      "amount": 172478.85,
+      "newbalanceDest": 14503157.12,
+      "oldbalanceDest": 47854.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 49484.0,
+      "expected": 14455303.12,
+      "delta": -14282824.27
+     },
+     {
+      "__row": 10000,
+      "amount": 929560.4,
+      "newbalanceDest": 15128076.87,
+      "oldbalanceDest": 8171.0,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 150562.57,
+      "expected": 15119905.87,
+      "delta": -14190345.469999999
+     },
+     {
+      "__row": 94,
+      "amount": 1724887.05,
+      "newbalanceDest": 19169204.93,
+      "oldbalanceDest": 3470595.1,
+      "newbalanceOrig": 0.0,
+      "oldbalanceOrg": 0.0,
+      "expected": 15698609.83,
+      "delta": -13973722.78
+     }
+    ],
+    "exception_sql": "(\"amount\" IS NOT NULL AND \"amount\" <> 0) AND ((\"newbalanceDest\" IS NOT NULL AND \"oldbalanceDest\" IS NOT NULL) OR (\"newbalanceOrig\" IS NOT NULL AND \"oldbalanceOrg\" IS NOT NULL) OR (\"oldbalanceOrg\" IS NOT NULL AND \"newbalanceOrig\" IS NOT NULL)) AND NOT coalesce(abs(((1.0) * CAST(\"newbalanceDest\" AS DOUBLE) + (-1.0) * CAST(\"oldbalanceDest\" AS DOUBLE)) - CAST(\"amount\" AS DOUBLE)) <= (0.01999 + 1e-07 * abs(CAST(\"amount\" AS DOUBLE)) + 1e-9), false) AND NOT coalesce(abs(((1.0) * CAST(\"newbalanceOrig\" AS DOUBLE) + (-1.0) * CAST(\"oldbalanceOrg\" AS DOUBLE)) - CAST(\"amount\" AS DOUBLE)) <= (0.01999 + 1e-07 * abs(CAST(\"amount\" AS DOUBLE)) + 1e-9), false) AND NOT coalesce(abs(((1.0) * CAST(\"oldbalanceOrg\" AS DOUBLE) + (-1.0) * CAST(\"newbalanceOrig\" AS DOUBLE)) - CAST(\"amount\" AS DOUBLE)) <= (0.01999 + 1e-07 * abs(CAST(\"amount\" AS DOUBLE)) + 1e-9), false)"
+   }
+  ],
+  "modules_run": [
+   "formulas",
+   "classes",
+   "flows"
+  ],
+  "timings": {
+   "load_s": 0.865,
+   "profile_s": 0.631,
+   "discovery_s": 0.272,
+   "audit_s": 0.101,
+   "classes_s": 21.939,
+   "modules_s": 21.939,
+   "total_s": 25.303
+  }
+ },
+ "flows": {
+  "roles": {
+   "source": "nameOrig",
+   "destination": "nameDest",
+   "amount": "amount",
+   "time": "step",
+   "time_is_timestamp": false,
+   "shared_accounts": 0
+  },
+  "transfers": 1000000,
+  "accounts": 1422617,
+  "total_amount": 160249922308.5088,
+  "self_transfers": 0,
+  "only_send": 999721,
+  "only_receive": 422858,
+  "send_and_receive": 38,
+  "distinct_links": 1000000,
+  "degree_fingerprint": [
+   {
+    "transfers_per_account": "1",
+    "accounts": 1346333
+   },
+   {
+    "transfers_per_account": "2-5",
+    "accounts": 35505
+   },
+   {
+    "transfers_per_account": "6-20",
+    "accounts": 34647
+   },
+   {
+    "transfers_per_account": "21-100",
+    "accounts": 6132
+   }
+  ],
+  "top_accounts": [
+   {
+    "account": "C97730845",
+    "out_n": 0,
+    "out_amt": 0.0,
+    "out_cp": 0,
+    "in_n": 79,
+    "in_amt": 41811504.75,
+    "in_cp": 79,
+    "net": 41811504.75
+   },
+   {
+    "account": "C665576141",
+    "out_n": 0,
+    "out_amt": 0.0,
+    "out_cp": 0,
+    "in_n": 87,
+    "in_amt": 40908865.37000002,
+    "in_cp": 87,
+    "net": 40908865.37000002
+   },
+   {
+    "account": "C1590550415",
+    "out_n": 0,
+    "out_amt": 0.0,
+    "out_cp": 0,
+    "in_n": 88,
+    "in_amt": 40463820.05000001,
+    "in_cp": 88,
+    "net": 40463820.05000001
+   },
+   {
+    "account": "C248609774",
+    "out_n": 0,
+    "out_amt": 0.0,
+    "out_cp": 0,
+    "in_n": 88,
+    "in_amt": 37516489.17000001,
+    "in_cp": 88,
+    "net": 37516489.17000001
+   },
+   {
+    "account": "C2083562754",
+    "out_n": 0,
+    "out_amt": 0.0,
+    "out_cp": 0,
+    "in_n": 86,
+    "in_amt": 35149804.66,
+    "in_cp": 86,
+    "net": 35149804.66
+   },
+   {
+    "account": "C1286084959",
+    "out_n": 0,
+    "out_amt": 0.0,
+    "out_cp": 0,
+    "in_n": 96,
+    "in_amt": 33821294.1,
+    "in_cp": 96,
+    "net": 33821294.1
+   },
+   {
+    "account": "C1883840933",
+    "out_n": 0,
+    "out_amt": 0.0,
+    "out_cp": 0,
+    "in_n": 64,
+    "in_amt": 33538648.709999993,
+    "in_cp": 64,
+    "net": 33538648.709999993
+   },
+   {
+    "account": "C985934102",
+    "out_n": 0,
+    "out_amt": 0.0,
+    "out_cp": 0,
+    "in_n": 96,
+    "in_amt": 32769139.999999985,
+    "in_cp": 96,
+    "net": 32769139.999999985
+   },
+   {
+    "account": "C1787868648",
+    "out_n": 0,
+    "out_amt": 0.0,
+    "out_cp": 0,
+    "in_n": 50,
+    "in_amt": 32268715.00000001,
+    "in_cp": 50,
+    "net": 32268715.00000001
+   },
+   {
+    "account": "C863811613",
+    "out_n": 0,
+    "out_amt": 0.0,
+    "out_cp": 0,
+    "in_n": 49,
+    "in_amt": 32245193.209999997,
+    "in_cp": 49,
+    "net": 32245193.209999997
+   },
+   {
+    "account": "C1360767589",
+    "out_n": 0,
+    "out_amt": 0.0,
+    "out_cp": 0,
+    "in_n": 81,
+    "in_amt": 32135227.159999996,
+    "in_cp": 81,
+    "net": 32135227.159999996
+   },
+   {
+    "account": "C716083600",
+    "out_n": 0,
+    "out_amt": 0.0,
+    "out_cp": 0,
+    "in_n": 77,
+    "in_amt": 31540950.12,
+    "in_cp": 77,
+    "net": 31540950.12
+   },
+   {
+    "account": "C451111351",
+    "out_n": 0,
+    "out_amt": 0.0,
+    "out_cp": 0,
+    "in_n": 80,
+    "in_amt": 31206375.340000007,
+    "in_cp": 80,
+    "net": 31206375.340000007
+   },
+   {
+    "account": "C766681183",
+    "out_n": 0,
+    "out_amt": 0.0,
+    "out_cp": 0,
+    "in_n": 58,
+    "in_amt": 29558968.919999994,
+    "in_cp": 58,
+    "net": 29558968.919999994
+   },
+   {
+    "account": "C1262822392",
+    "out_n": 0,
+    "out_amt": 0.0,
+    "out_cp": 0,
+    "in_n": 63,
+    "in_amt": 29411755.12,
+    "in_cp": 63,
+    "net": 29411755.12
+   }
+  ],
+  "pass_through_accounts": 0,
+  "pass_through_top": [],
+  "rapid_pass_through_accounts": 3,
+  "rapid_pass_through_top": [
+   {
+    "account": "C1939958280",
+    "hops": 1,
+    "amount_in": 420986.32,
+    "amount_out": 400729.53
+   },
+   {
+    "account": "C387805098",
+    "hops": 1,
+    "amount_in": 266297.1,
+    "amount_out": 253068.97
+   },
+   {
+    "account": "C1692434834",
+    "hops": 1,
+    "amount_in": 185346.44,
+    "amount_out": 177369.73
+   }
+  ],
+  "round_trips": 0,
+  "matched_round_trips": 0,
+  "round_trips_top": [],
+  "loops_of_three": 0,
+  "matched_loops": 0,
+  "loops_top": [],
+  "fan_out_threshold": 9.0,
+  "fan_out_outliers": 0,
+  "fan_out_top": [],
+  "fan_in_threshold": 9.0,
+  "fan_in_outliers": 24403,
+  "fan_in_top": [
+   {
+    "account": "C1286084959",
+    "counterparties": 96,
+    "out_amt": 0.0,
+    "in_amt": 33821294.1
+   },
+   {
+    "account": "C985934102",
+    "counterparties": 96,
+    "out_amt": 0.0,
+    "in_amt": 32769139.999999985
+   },
+   {
+    "account": "C1590550415",
+    "counterparties": 88,
+    "out_amt": 0.0,
+    "in_amt": 40463820.05000001
+   },
+   {
+    "account": "C248609774",
+    "counterparties": 88,
+    "out_amt": 0.0,
+    "in_amt": 37516489.17000001
+   },
+   {
+    "account": "C665576141",
+    "counterparties": 87,
+    "out_amt": 0.0,
+    "in_amt": 40908865.37000002
+   },
+   {
+    "account": "C2083562754",
+    "counterparties": 86,
+    "out_amt": 0.0,
+    "in_amt": 35149804.66
+   },
+   {
+    "account": "C977993101",
+    "counterparties": 82,
+    "out_amt": 0.0,
+    "in_amt": 18950630.669999994
+   },
+   {
+    "account": "C1360767589",
+    "counterparties": 81,
+    "out_amt": 0.0,
+    "in_amt": 32135227.159999996
+   },
+   {
+    "account": "C451111351",
+    "counterparties": 80,
+    "out_amt": 0.0,
+    "in_amt": 31206375.340000007
+   },
+   {
+    "account": "C306206744",
+    "counterparties": 79,
+    "out_amt": 0.0,
+    "in_amt": 24331178.880000003
+   },
+   {
+    "account": "C97730845",
+    "counterparties": 79,
+    "out_amt": 0.0,
+    "in_amt": 41811504.75
+   },
+   {
+    "account": "C716083600",
+    "counterparties": 77,
+    "out_amt": 0.0,
+    "in_amt": 31540950.12
+   },
+   {
+    "account": "C1899073220",
+    "counterparties": 74,
+    "out_amt": 0.0,
+    "in_amt": 23187894.849999994
+   },
+   {
+    "account": "C667346055",
+    "counterparties": 73,
+    "out_amt": 0.0,
+    "in_amt": 25382158.07
+   },
+   {
+    "account": "C1023714065",
+    "counterparties": 72,
+    "out_amt": 0.0,
+    "in_amt": 25361906.5
+   }
+  ]
+ },
+ "logs": null,
+ "time": null,
+ "text": [],
+ "ledger": null,
+ "classes": [
+  {
+   "entity": "accounts",
+   "source": "flows",
+   "entities": 200000,
+   "entities_capped": true,
+   "classes_found": 9,
+   "iterations": [
+    {
+     "iteration": 0,
+     "uses": "behaviour only",
+     "classes": 10,
+     "changed": null,
+     "silhouette": 0.579,
+     "classes_found_among_misfits": 6
+    },
+    {
+     "iteration": 1,
+     "uses": "behaviour + who they deal with",
+     "classes": 9,
+     "changed": 39029,
+     "classes_found_among_misfits": 0
+    },
+    {
+     "iteration": 2,
+     "uses": "behaviour + who they deal with",
+     "classes": 9,
+     "changed": 6179,
+     "classes_found_among_misfits": 0
+    },
+    {
+     "iteration": 3,
+     "uses": "behaviour + who they deal with",
+     "classes": 9,
+     "changed": 5419,
+     "classes_found_among_misfits": 0
+    },
+    {
+     "iteration": 4,
+     "uses": "behaviour + who they deal with",
+     "classes": 9,
+     "changed": 4206,
+     "classes_found_among_misfits": 0
+    }
+   ],
+   "converged": false,
+   "classes": [
+    {
+     "class": 1,
+     "name": "money in only, low counterparties' share of rows that are money in",
+     "entities": 42835,
+     "rows": 154179,
+     "traits": [
+      {
+       "trait": "share of rows that are money in",
+       "class": "98%",
+       "everyone": "39%",
+       "strength": 1.21
+      },
+      {
+       "trait": "counterparties' share of rows that are money in",
+       "class": "0%",
+       "everyone": "40%",
+       "strength": 0.81
+      },
+      {
+       "trait": "counterparties' distinct type values",
+       "class": "median 1",
+       "everyone": "median 1",
+       "strength": 0.76
+      },
+      {
+       "trait": "counterparties' distinct counterparties",
+       "class": "median 0",
+       "everyone": "median 1",
+       "strength": 0.76
+      }
+     ],
+     "examples": [
+      "C1608846944",
+      "C1604477482",
+      "C16972726",
+      "C1983006443",
+      "C207553691"
+     ]
+    },
+    {
+     "class": 2,
+     "name": "money in only, many counterparties",
+     "entities": 34905,
+     "rows": 498658,
+     "traits": [
+      {
+       "trait": "distinct counterparties",
+       "class": "median 12",
+       "everyone": "median 1",
+       "strength": 1.86
+      },
+      {
+       "trait": "rows",
+       "class": "median 12",
+       "everyone": "median 1",
+       "strength": 1.82
+      },
+      {
+       "trait": "distinct type values",
+       "class": "median 3",
+       "everyone": "median 1",
+       "strength": 1.65
+      },
+      {
+       "trait": "share of counterparties in class 3",
+       "class": "40%",
+       "everyone": "8%",
+       "strength": 1.36
+      }
+     ],
+     "examples": [
+      "C1286084959",
+      "C985934102",
+      "C1590550415",
+      "C248609774",
+      "C665576141"
+     ]
+    },
+    {
+     "class": 3,
+     "name": "money out only, high share of counterparties in class 2",
+     "entities": 33420,
+     "rows": 33520,
+     "traits": [
+      {
+       "trait": "share of counterparties in class 2",
+       "class": "95%",
+       "everyone": "31%",
+       "strength": 1.38
+      },
+      {
+       "trait": "counterparties' rows",
+       "class": "median 16",
+       "everyone": "median 1",
+       "strength": 1.38
+      },
+      {
+       "trait": "share type = CASH_OUT",
+       "class": "100%",
+       "everyone": "43%",
+       "strength": 1.37
+      },
+      {
+       "trait": "counterparties' distinct counterparties",
+       "class": "median 16",
+       "everyone": "median 1",
+       "strength": 1.34
+      }
+     ],
+     "examples": [
+      "C1883839983",
+      "C654237876",
+      "C1842217364",
+      "C628560339",
+      "C1026010130"
+     ]
+    },
+    {
+     "class": 4,
+     "name": "money out only, mostly PAYMENT",
+     "entities": 29959,
+     "rows": 29995,
+     "traits": [
+      {
+       "trait": "share type = PAYMENT",
+       "class": "99%",
+       "everyone": "20%",
+       "strength": 1.97
+      },
+      {
+       "trait": "counterparties' typical amount (log)",
+       "class": "median 0.00",
+       "everyone": "median 85,375.40",
+       "strength": 1.25
+      },
+      {
+       "trait": "typical amount (log)",
+       "class": "median 11,786.84",
+       "everyone": "median 114,176.22",
+       "strength": 1.15
+      },
+      {
+       "trait": "share type = CASH_OUT",
+       "class": "1%",
+       "everyone": "43%",
+       "strength": 1.03
+      }
+     ],
+     "examples": [
+      "C1362689728",
+      "C1389563190",
+      "C1444381011",
+      "C1511206394",
+      "C1537934179"
+     ]
+    },
+    {
+     "class": 5,
+     "name": "money out only, mostly CASH_IN",
+     "entities": 25744,
+     "rows": 25809,
+     "traits": [
+      {
+       "trait": "share type = CASH_IN",
+       "class": "100%",
+       "everyone": "27%",
+       "strength": 2.04
+      },
+      {
+       "trait": "counterparties' share of rows that are money in",
+       "class": "100%",
+       "everyone": "40%",
+       "strength": 1.23
+      },
+      {
+       "trait": "counterparties' distinct type values",
+       "class": "median 3",
+       "everyone": "median 1",
+       "strength": 1.14
+      },
+      {
+       "trait": "counterparties' rows",
+       "class": "median 12",
+       "everyone": "median 1",
+       "strength": 1.12
+      }
+     ],
+     "examples": [
+      "C1377774115",
+      "C246135233",
+      "C1096172522",
+      "C110179857",
+      "C111557025"
+     ]
+    },
+    {
+     "class": 6,
+     "name": "money out only, high share of counterparties in class 1",
+     "entities": 10889,
+     "rows": 10938,
+     "traits": [
+      {
+       "trait": "share of counterparties in class 1",
+       "class": "90%",
+       "everyone": "9%",
+       "strength": 2.87
+      },
+      {
+       "trait": "share type = CASH_OUT",
+       "class": "99%",
+       "everyone": "43%",
+       "strength": 1.34
+      },
+      {
+       "trait": "counterparties' share of rows that are money in",
+       "class": "92%",
+       "everyone": "40%",
+       "strength": 1.07
+      },
+      {
+       "trait": "counterparties' share type = CASH_OUT",
+       "class": "63%",
+       "everyone": "33%",
+       "strength": 0.84
+      }
+     ],
+     "examples": [
+      "C1752252017",
+      "C1405964653",
+      "C1528908350",
+      "C1756210925",
+      "C840877032"
+     ]
+    },
+    {
+     "class": 7,
+     "name": "money out only, low typical amount (log)",
+     "entities": 10624,
+     "rows": 10641,
+     "traits": [
+      {
+       "trait": "typical amount (log)",
+       "class": "median 2,146.98",
+       "everyone": "median 114,176.22",
+       "strength": 2.47
+      },
+      {
+       "trait": "share type = PAYMENT",
+       "class": "99%",
+       "everyone": "20%",
+       "strength": 1.97
+      },
+      {
+       "trait": "counterparties' typical amount (log)",
+       "class": "median 0.00",
+       "everyone": "median 85,375.40",
+       "strength": 1.25
+      },
+      {
+       "trait": "share type = CASH_OUT",
+       "class": "1%",
+       "everyone": "43%",
+       "strength": 1.04
+      }
+     ],
+     "examples": [
+      "C1794437297",
+      "C1900095842",
+      "C1912353882",
+      "C1918750088",
+      "C211021377"
+     ]
+    },
+    {
+     "class": 8,
+     "name": "money out only, mostly TRANSFER",
+     "entities": 10043,
+     "rows": 10167,
+     "traits": [
+      {
+       "trait": "share type = TRANSFER",
+       "class": "100%",
+       "everyone": "9%",
+       "strength": 3.94
+      },
+      {
+       "trait": "counterparties' distinct type values",
+       "class": "median 3",
+       "everyone": "median 1",
+       "strength": 1.3
+      },
+      {
+       "trait": "share of counterparties in class 2",
+       "class": "87%",
+       "everyone": "31%",
+       "strength": 1.21
+      },
+      {
+       "trait": "counterparties' rows",
+       "class": "median 15",
+       "everyone": "median 1",
+       "strength": 1.2
+      }
+     ],
+     "examples": [
+      "C1111795873",
+      "C1229680878",
+      "C1490424204",
+      "C1505156608",
+      "C171897897"
+     ]
+    },
+    {
+     "class": 9,
+     "name": "mostly DEBIT, high counterparties' share type = DEBIT",
+     "entities": 1581,
+     "rows": 3476,
+     "traits": [
+      {
+       "trait": "share type = DEBIT",
+       "class": "66%",
+       "everyone": "1%",
+       "strength": 9.69
+      },
+      {
+       "trait": "counterparties' share type = DEBIT",
+       "class": "14%",
+       "everyone": "1%",
+       "strength": 3.1
+      },
+      {
+       "trait": "share of counterparties in class 9",
+       "class": "17%",
+       "everyone": "0%",
+       "strength": 2.96
+      },
+      {
+       "trait": "typical amount (log)",
+       "class": "median 9,310.07",
+       "everyone": "median 114,176.22",
+       "strength": 1.36
+      }
+     ],
+     "examples": [
+      "C2123923548",
+      "C265516192",
+      "C770984752",
+      "C776108624",
+      "C851070268"
+     ]
+    }
+   ],
+   "entities_fitting_no_class": 1183,
+   "outliers": [
+    {
+     "entity": "C1056850407",
+     "rows": 1,
+     "nearest_class": 5,
+     "distance": 8.03,
+     "why": [
+      {
+       "trait": "round-amount share",
+       "value": "100%"
+      },
+      {
+       "trait": "typical amount (log)",
+       "value": "median 150.00"
+      },
+      {
+       "trait": "counterparties' round-amount share",
+       "value": "9%"
+      }
+     ]
+    },
+    {
+     "entity": "C1065370362",
+     "rows": 1,
+     "nearest_class": 3,
+     "distance": 7.91,
+     "why": [
+      {
+       "trait": "round-amount share",
+       "value": "100%"
+      },
+      {
+       "trait": "typical amount (log)",
+       "value": "median 170.00"
+      },
+      {
+       "trait": "counterparties' round-amount share",
+       "value": "6%"
+      }
+     ]
+    },
+    {
+     "entity": "C88480146",
+     "rows": 11,
+     "nearest_class": 2,
+     "distance": 7.78,
+     "why": [
+      {
+       "trait": "round-amount share",
+       "value": "9%"
+      },
+      {
+       "trait": "counterparties' typical amount (log)",
+       "value": "median 150.00"
+      },
+      {
+       "trait": "counterparties' round-amount share",
+       "value": "100%"
+      }
+     ]
+    },
+    {
+     "entity": "C1115658697",
+     "rows": 1,
+     "nearest_class": 9,
+     "distance": 7.74,
+     "why": [
+      {
+       "trait": "round-amount share",
+       "value": "100%"
+      },
+      {
+       "trait": "counterparties' round-amount share",
+       "value": "33%"
+      },
+      {
+       "trait": "counterparties' share type = DEBIT",
+       "value": "33%"
+      }
+     ]
+    },
+    {
+     "entity": "C1088032325",
+     "rows": 1,
+     "nearest_class": 7,
+     "distance": 7.22,
+     "why": [
+      {
+       "trait": "counterparties' share type = DEBIT",
+       "value": "50%"
+      },
+      {
+       "trait": "counterparties' amount spread (log)",
+       "value": "3.00"
+      },
+      {
+       "trait": "counterparties' typical amount (log)",
+       "value": "median 246.50"
+      }
+     ]
+    },
+    {
+     "entity": "C34257403",
+     "rows": 2,
+     "nearest_class": 1,
+     "distance": 7.17,
+     "why": [
+      {
+       "trait": "share type = TRANSFER",
+       "value": "100%"
+      },
+      {
+       "trait": "amount spread (log)",
+       "value": "3.85"
+      },
+      {
+       "trait": "counterparties' share type = TRANSFER",
+       "value": "100%"
+      }
+     ]
+    },
+    {
+     "entity": "C1037384301",
+     "rows": 8,
+     "nearest_class": 2,
+     "distance": 6.71,
+     "why": [
+      {
+       "trait": "round-amount share",
+       "value": "12%"
+      },
+      {
+       "trait": "counterparties' round-amount share",
+       "value": "100%"
+      },
+      {
+       "trait": "counterparties' share type = CASH_IN",
+       "value": "100%"
+      }
+     ]
+    },
+    {
+     "entity": "C1156790380",
+     "rows": 1,
+     "nearest_class": 8,
+     "distance": 6.52,
+     "why": [
+      {
+       "trait": "typical amount (log)",
+       "value": "median 95.14"
+      },
+      {
+       "trait": "counterparties' amount spread (log)",
+       "value": "3.41"
+      },
+      {
+       "trait": "counterparties' typical amount (log)",
+       "value": "median 22,224.07"
+      }
+     ]
+    },
+    {
+     "entity": "C1065486531",
+     "rows": 1,
+     "nearest_class": 7,
+     "distance": 6.37,
+     "why": [
+      {
+       "trait": "counterparties' amount spread (log)",
+       "value": "5.97"
+      },
+      {
+       "trait": "share type = CASH_IN",
+       "value": "100%"
+      },
+      {
+       "trait": "share type = PAYMENT",
+       "value": "0%"
+      }
+     ]
+    },
+    {
+     "entity": "C1032918138",
+     "rows": 1,
+     "nearest_class": 8,
+     "distance": 6.33,
+     "why": [
+      {
+       "trait": "typical amount (log)",
+       "value": "median 1,842.00"
+      },
+      {
+       "trait": "counterparties' share type = TRANSFER",
+       "value": "100%"
+      },
+      {
+       "trait": "counterparties' amount spread (log)",
+       "value": "3.85"
+      }
+     ]
+    },
+    {
+     "entity": "C1161727045",
+     "rows": 1,
+     "nearest_class": 5,
+     "distance": 6.3,
+     "why": [
+      {
+       "trait": "typical amount (log)",
+       "value": "median 227.15"
+      },
+      {
+       "trait": "counterparties' amount spread (log)",
+       "value": "3.63"
+      },
+      {
+       "trait": "counterparties' typical amount (log)",
+       "value": "median 4,930.33"
+      }
+     ]
+    },
+    {
+     "entity": "C1295141662",
+     "rows": 9,
+     "nearest_class": 2,
+     "distance": 6.28,
+     "why": [
+      {
+       "trait": "counterparties' share type = DEBIT",
+       "value": "100%"
+      },
+      {
+       "trait": "share type = DEBIT",
+       "value": "22%"
+      },
+      {
+       "trait": "amount spread (log)",
+       "value": "2.78"
+      }
+     ]
+    }
+   ],
+   "features": [
+    "rows",
+    "typical amount (log)",
+    "amount spread (log)",
+    "round-amount share",
+    "share of rows that are money in",
+    "distinct counterparties",
+    "share type = CASH_OUT",
+    "share type = PAYMENT",
+    "share type = CASH_IN",
+    "share type = TRANSFER",
+    "share type = DEBIT",
+    "distinct type values",
+    "counterparties' rows",
+    "counterparties' typical amount (log)",
+    "counterparties' amount spread (log)",
+    "counterparties' round-amount share",
+    "counterparties' share of rows that are money in",
+    "counterparties' distinct counterparties",
+    "counterparties' share type = CASH_OUT",
+    "counterparties' share type = PAYMENT",
+    "counterparties' share type = CASH_IN",
+    "counterparties' share type = TRANSFER",
+    "counterparties' share type = DEBIT",
+    "counterparties' distinct type values",
+    "share of counterparties in class 1",
+    "share of counterparties in class 2",
+    "share of counterparties in class 3",
+    "share of counterparties in class 4",
+    "share of counterparties in class 5",
+    "share of counterparties in class 6",
+    "share of counterparties in class 7",
+    "share of counterparties in class 8",
+    "share of counterparties in class 9"
+   ]
+  }
+ ],
+ "unusual_rows": [
+  {
+   "kind_column": "type",
+   "rows": 4264,
+   "by_kind": [
+    {
+     "kind": "CASH_OUT",
+     "rows": 1840
+    },
+    {
+     "kind": "PAYMENT",
+     "rows": 1178
+    },
+    {
+     "kind": "CASH_IN",
+     "rows": 1080
+    },
+    {
+     "kind": "TRANSFER",
+     "rows": 158
+    },
+    {
+     "kind": "DEBIT",
+     "rows": 8
+    }
+   ],
+   "top": [
+    {
+     "kind": "CASH_OUT",
+     "ent": "C1351855997",
+     "at_time": null,
+     "amount": 0.37,
+     "z": -13.39
+    },
+    {
+     "kind": "CASH_OUT",
+     "ent": "C935371578",
+     "at_time": null,
+     "amount": -0.37,
+     "z": -13.39
+    },
+    {
+     "kind": "CASH_OUT",
+     "ent": "C204086290",
+     "at_time": null,
+     "amount": 1.58,
+     "z": -12.66
+    },
+    {
+     "kind": "CASH_OUT",
+     "ent": "C336054500",
+     "at_time": null,
+     "amount": -1.58,
+     "z": -12.66
+    },
+    {
+     "kind": "CASH_IN",
+     "ent": "C1084289907",
+     "at_time": null,
+     "amount": 1.42,
+     "z": -12.61
+    },
+    {
+     "kind": "CASH_IN",
+     "ent": "C1822231188",
+     "at_time": null,
+     "amount": -1.42,
+     "z": -12.61
+    },
+    {
+     "kind": "CASH_OUT",
+     "ent": "C316106307",
+     "at_time": null,
+     "amount": 1.9,
+     "z": -12.53
+    },
+    {
+     "kind": "CASH_OUT",
+     "ent": "C461019229",
+     "at_time": null,
+     "amount": -1.9,
+     "z": -12.53
+    },
+    {
+     "kind": "CASH_OUT",
+     "ent": "C2071891967",
+     "at_time": null,
+     "amount": 2.05,
+     "z": -12.47
+    },
+    {
+     "kind": "CASH_OUT",
+     "ent": "C911129389",
+     "at_time": null,
+     "amount": -2.05,
+     "z": -12.47
+    },
+    {
+     "kind": "CASH_OUT",
+     "ent": "C1873099533",
+     "at_time": null,
+     "amount": 5.04,
+     "z": -11.68
+    },
+    {
+     "kind": "CASH_OUT",
+     "ent": "C2000746145",
+     "at_time": null,
+     "amount": -5.04,
+     "z": -11.68
+    },
+    {
+     "kind": "CASH_IN",
+     "ent": "C1105788996",
+     "at_time": null,
+     "amount": 4.71,
+     "z": -11.62
+    },
+    {
+     "kind": "CASH_IN",
+     "ent": "C1805377644",
+     "at_time": null,
+     "amount": -4.71,
+     "z": -11.62
+    },
+    {
+     "kind": "CASH_IN",
+     "ent": "C1657344377",
+     "at_time": null,
+     "amount": 5.44,
+     "z": -11.48
+    }
+   ]
+  }
+ ],
+ "ok": true,
+ "wall_seconds": 25.467848887999992,
+ "peak_memory_mb": 1122.8359375
+}

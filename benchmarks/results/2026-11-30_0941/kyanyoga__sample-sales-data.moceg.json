@@ -1,0 +1,2443 @@
+{
+ "seconds": 1.4165615040000148,
+ "summary": "sales_data_sample: 2,749 rows, 25 columns\nLoading: 74 malformed line(s) skipped (wrong number of fields or broken quotes)\nColumn roles: measure: ORDERNUMBER, QUANTITYORDERED, PRICEEACH, ORDERLINENUMBER, SALES, QTR_ID \u2026; datetime: ORDERDATE; category: STATUS, PRODUCTLINE, PRODUCTCODE, CUSTOMERNAME, PHONE, ADDRESSLINE1 \u2026\nYEAR_ID: 1 pattern\n   100.00%  YEAR_ID = 0.0067 \u00d7 ORDERNUMBER \u2212 0.0113 \u00d7 QTR_ID \u2212 0.0718 \u00d7 MONTH_ID \u2212 0.0002 \u00d7 QUANTITYORDERED + 0.0009 \u00d7 ORDERLINENUMBER + 1935.1363\nMONTH_ID: 4 patterns, 21 exception rows (pattern depends on MONTH_ID)\n    73.81%  MONTH_ID = 2.7 \u00d7 QTR_ID  when MONTH_ID in (10, 11, 2, 3, 5, 6, 8, 9)\n    11.57%  MONTH_ID = 2.3 \u00d7 QTR_ID  when MONTH_ID in (4, 7)\n     7.38%  MONTH_ID = QTR_ID \u00f7 PRICEEACH \u00d7 100  when MONTH_ID in (1)\n     6.47%  MONTH_ID = 2.8 \u00d7 QTR_ID  when MONTH_ID in (12)\nQTR_ID: 1 pattern, 317 exception rows\n    88.47%  QTR_ID = 0.3 \u00d7 MONTH_ID\nSALES: 1 pattern, 1,269 exception rows\n    53.84%  SALES = QUANTITYORDERED \u00d7 PRICEEACH\nText ADDRESSLINE1: 66 templates cover 100.0% of rows, 11 parties found in the text\n     9.42%  C/ MORALZARZAL, 86\n     8.08%  {n} {text}\n     6.55%  5677 STRONG ST.\n     4.91%  {n} FURTH CIRCLE\n     2.84%  {n} POMPTON ST.\n     2.69%  {n} NORTH PENDALE STREET\n     2.33%  {n} DOUGLAS AV.\n     2.00%  636 ST KILDA ROAD\nText CUSTOMERNAME: 58 templates cover 100.0% of rows, 32 parties found in the text\n    26.30%  {text}\n     9.42%  EURO SHOPPING CHANNEL\n     6.55%  MINI GIFTS DISTRIBUTORS LTD.\n     2.00%  AUSTRALIAN COLLECTORS, CO.\n     1.93%  LA ROCHELLE GIFTS\n     1.85%  AV STORES, CO.\n     1.78%  LAND OF TOYS INC.\n     1.75%  MUSCLE MACHINE INC\nClasses of PRODUCTCODE: 3 learned from 109 entities (behaviour only); 1 fit no class\n   class 1: 85 entities, 2,184 rows: typical\n   class 2: 13 entities, 293 rows: mostly 2nd Floor, mostly Suite 400\n   class 3: 11 entities, 272 rows: mostly Ships, mostly Cancelled\nTime (ORDERDATE): 2003-01-06 00:00:00 to 2005-05-31 00:00:00, 630 missing days, 0 unusual days\nDone in 1.41s",
+ "report": {
+  "dataset": "sales_data_sample",
+  "rows": 2749,
+  "columns": 25,
+  "roles": {
+   "measure": [
+    "ORDERNUMBER",
+    "QUANTITYORDERED",
+    "PRICEEACH",
+    "ORDERLINENUMBER",
+    "SALES",
+    "QTR_ID",
+    "MONTH_ID",
+    "YEAR_ID",
+    "MSRP"
+   ],
+   "datetime": [
+    "ORDERDATE"
+   ],
+   "category": [
+    "STATUS",
+    "PRODUCTLINE",
+    "PRODUCTCODE",
+    "CUSTOMERNAME",
+    "PHONE",
+    "ADDRESSLINE1",
+    "ADDRESSLINE2",
+    "CITY",
+    "STATE",
+    "POSTALCODE",
+    "COUNTRY",
+    "TERRITORY",
+    "CONTACTLASTNAME",
+    "CONTACTFIRSTNAME",
+    "DEALSIZE"
+   ]
+  },
+  "formulas": [
+   {
+    "target": "YEAR_ID",
+    "patterns": [
+     {
+      "rule": "YEAR_ID = 0.0067 \u00d7 ORDERNUMBER \u2212 0.0113 \u00d7 QTR_ID \u2212 0.0718 \u00d7 MONTH_ID \u2212 0.0002 \u00d7 QUANTITYORDERED + 0.0009 \u00d7 ORDERLINENUMBER + 1935.1363",
+      "target": "YEAR_ID",
+      "expression": "0.0067 \u00d7 ORDERNUMBER \u2212 0.0113 \u00d7 QTR_ID \u2212 0.0718 \u00d7 MONTH_ID \u2212 0.0002 \u00d7 QUANTITYORDERED + 0.0009 \u00d7 ORDERLINENUMBER + 1935.1363",
+      "formula": "0.0067 * [ORDERNUMBER] - 0.0113 * [QTR_ID] - 0.0718 * [MONTH_ID] - 0.0002 * [QUANTITYORDERED] + 0.0009 * [ORDERLINENUMBER] + 1935.1363",
+      "kind": "linear",
+      "operands": [
+       "ORDERNUMBER",
+       "QTR_ID",
+       "MONTH_ID",
+       "QUANTITYORDERED",
+       "ORDERLINENUMBER"
+      ],
+      "sample_support_pct": 100.0,
+      "rows_matching": 2749,
+      "coverage_pct": 100.0
+     }
+    ],
+    "pattern_count": 1,
+    "rows": 2749,
+    "zero_rows": 0,
+    "explained_rows": 2749,
+    "exceptions": 0,
+    "uncheckable_rows": 0,
+    "consistent": true,
+    "pattern_depends_on": null,
+    "exception_sample": [],
+    "exception_sql": null
+   },
+   {
+    "target": "MONTH_ID",
+    "patterns": [
+     {
+      "rule": "MONTH_ID = 2.7 \u00d7 QTR_ID",
+      "target": "MONTH_ID",
+      "expression": "2.7 \u00d7 QTR_ID",
+      "formula": "2.7 * [QTR_ID]",
+      "kind": "linear",
+      "operands": [
+       "QTR_ID"
+      ],
+      "sample_support_pct": 73.809,
+      "rows_matching": 2029,
+      "coverage_pct": 73.809,
+      "applies_when": "MONTH_ID in (10, 11, 2, 3, 5, 6, 8, 9)"
+     },
+     {
+      "rule": "MONTH_ID = 2.3 \u00d7 QTR_ID",
+      "target": "MONTH_ID",
+      "expression": "2.3 \u00d7 QTR_ID",
+      "formula": "2.3 * [QTR_ID]",
+      "kind": "linear",
+      "operands": [
+       "QTR_ID"
+      ],
+      "sample_support_pct": 11.568,
+      "rows_matching": 318,
+      "coverage_pct": 11.568,
+      "applies_when": "MONTH_ID in (4, 7)"
+     },
+     {
+      "rule": "MONTH_ID = QTR_ID \u00f7 PRICEEACH \u00d7 100",
+      "target": "MONTH_ID",
+      "expression": "QTR_ID \u00f7 PRICEEACH \u00d7 100",
+      "formula": "([QTR_ID] / [PRICEEACH]) * 100",
+      "kind": "quotient",
+      "operands": [
+       "QTR_ID",
+       "PRICEEACH"
+      ],
+      "sample_support_pct": 7.385,
+      "rows_matching": 203,
+      "coverage_pct": 7.385,
+      "applies_when": "MONTH_ID in (1)"
+     },
+     {
+      "rule": "MONTH_ID = 2.8 \u00d7 QTR_ID",
+      "target": "MONTH_ID",
+      "expression": "2.8 \u00d7 QTR_ID",
+      "formula": "2.8 * [QTR_ID]",
+      "kind": "linear",
+      "operands": [
+       "QTR_ID"
+      ],
+      "sample_support_pct": 6.475,
+      "rows_matching": 178,
+      "coverage_pct": 6.475,
+      "applies_when": "MONTH_ID in (12)"
+     }
+    ],
+    "pattern_count": 4,
+    "rows": 2749,
+    "zero_rows": 0,
+    "explained_rows": 2728,
+    "exceptions": 21,
+    "uncheckable_rows": 0,
+    "consistent": false,
+    "pattern_depends_on": "MONTH_ID",
+    "exception_sample": [
+     {
+      "__row": 379,
+      "MONTH_ID": 1,
+      "QTR_ID": 1,
+      "PRICEEACH": 35.71,
+      "expected": 2.7,
+      "delta": -1.7000000000000002
+     },
+     {
+      "__row": 498,
+      "MONTH_ID": 1,
+      "QTR_ID": 1,
+      "PRICEEACH": 43.13,
+      "expected": 2.7,
+      "delta": -1.7000000000000002
+     },
+     {
+      "__row": 794,
+      "MONTH_ID": 1,
+      "QTR_ID": 1,
+      "PRICEEACH": 49.67,
+      "expected": 2.7,
+      "delta": -1.7000000000000002
+     },
+     {
+      "__row": 806,
+      "MONTH_ID": 1,
+      "QTR_ID": 1,
+      "PRICEEACH": 49.67,
+      "expected": 2.7,
+      "delta": -1.7000000000000002
+     },
+     {
+      "__row": 908,
+      "MONTH_ID": 1,
+      "QTR_ID": 1,
+      "PRICEEACH": 44.21,
+      "expected": 2.7,
+      "delta": -1.7000000000000002
+     },
+     {
+      "__row": 1308,
+      "MONTH_ID": 1,
+      "QTR_ID": 1,
+      "PRICEEACH": 47.29,
+      "expected": 2.7,
+      "delta": -1.7000000000000002
+     },
+     {
+      "__row": 1317,
+      "MONTH_ID": 1,
+      "QTR_ID": 1,
+      "PRICEEACH": 45.28,
+      "expected": 2.7,
+      "delta": -1.7000000000000002
+     },
+     {
+      "__row": 1476,
+      "MONTH_ID": 1,
+      "QTR_ID": 1,
+      "PRICEEACH": 38.5,
+      "expected": 2.7,
+      "delta": -1.7000000000000002
+     },
+     {
+      "__row": 1503,
+      "MONTH_ID": 1,
+      "QTR_ID": 1,
+      "PRICEEACH": 31.2,
+      "expected": 2.7,
+      "delta": -1.7000000000000002
+     },
+     {
+      "__row": 1522,
+      "MONTH_ID": 1,
+      "QTR_ID": 1,
+      "PRICEEACH": 36.29,
+      "expected": 2.7,
+      "delta": -1.7000000000000002
+     },
+     {
+      "__row": 1596,
+      "MONTH_ID": 1,
+      "QTR_ID": 1,
+      "PRICEEACH": 30.59,
+      "expected": 2.7,
+      "delta": -1.7000000000000002
+     },
+     {
+      "__row": 1672,
+      "MONTH_ID": 1,
+      "QTR_ID": 1,
+      "PRICEEACH": 39.6,
+      "expected": 2.7,
+      "delta": -1.7000000000000002
+     },
+     {
+      "__row": 1757,
+      "MONTH_ID": 1,
+      "QTR_ID": 1,
+      "PRICEEACH": 43.42,
+      "expected": 2.7,
+      "delta": -1.7000000000000002
+     },
+     {
+      "__row": 1831,
+      "MONTH_ID": 1,
+      "QTR_ID": 1,
+      "PRICEEACH": 48.98,
+      "expected": 2.7,
+      "delta": -1.7000000000000002
+     },
+     {
+      "__row": 1975,
+      "MONTH_ID": 1,
+      "QTR_ID": 1,
+      "PRICEEACH": 34.47,
+      "expected": 2.7,
+      "delta": -1.7000000000000002
+     },
+     {
+      "__row": 1992,
+      "MONTH_ID": 1,
+      "QTR_ID": 1,
+      "PRICEEACH": 37.34,
+      "expected": 2.7,
+      "delta": -1.7000000000000002
+     },
+     {
+      "__row": 2149,
+      "MONTH_ID": 1,
+      "QTR_ID": 1,
+      "PRICEEACH": 42.24,
+      "expected": 2.7,
+      "delta": -1.7000000000000002
+     },
+     {
+      "__row": 2162,
+      "MONTH_ID": 1,
+      "QTR_ID": 1,
+      "PRICEEACH": 48.28,
+      "expected": 2.7,
+      "delta": -1.7000000000000002
+     },
+     {
+      "__row": 2166,
+      "MONTH_ID": 1,
+      "QTR_ID": 1,
+      "PRICEEACH": 47.62,
+      "expected": 2.7,
+      "delta": -1.7000000000000002
+     },
+     {
+      "__row": 2300,
+      "MONTH_ID": 1,
+      "QTR_ID": 1,
+      "PRICEEACH": 41.02,
+      "expected": 2.7,
+      "delta": -1.7000000000000002
+     },
+     {
+      "__row": 2706,
+      "MONTH_ID": 1,
+      "QTR_ID": 1,
+      "PRICEEACH": 44.69,
+      "expected": 2.7,
+      "delta": -1.7000000000000002
+     }
+    ],
+    "exception_sql": "(\"MONTH_ID\" IS NOT NULL AND \"MONTH_ID\" <> 0) AND ((\"QTR_ID\" IS NOT NULL) OR (\"QTR_ID\" IS NOT NULL) OR (\"QTR_ID\" IS NOT NULL AND \"PRICEEACH\" IS NOT NULL) OR (\"QTR_ID\" IS NOT NULL)) AND NOT coalesce(abs(((2.7) * CAST(\"QTR_ID\" AS DOUBLE)) - CAST(\"MONTH_ID\" AS DOUBLE)) <= (0.999 + 1e-07 * abs(CAST(\"MONTH_ID\" AS DOUBLE)) + 1e-9), false) AND NOT coalesce(abs(((2.3) * CAST(\"QTR_ID\" AS DOUBLE)) - CAST(\"MONTH_ID\" AS DOUBLE)) <= (0.999 + 1e-07 * abs(CAST(\"MONTH_ID\" AS DOUBLE)) + 1e-9), false) AND NOT coalesce(abs(((100.0) * (CAST(\"QTR_ID\" AS DOUBLE) / NULLIF(CAST(\"PRICEEACH\" AS DOUBLE), 0))) - CAST(\"MONTH_ID\" AS DOUBLE)) <= ((0.999 + 100.0 * ((0.0 + abs((CAST(\"QTR_ID\" AS DOUBLE) / NULLIF(CAST(\"PRICEEACH\" AS DOUBLE), 0))) * 0.005) / abs(NULLIF(CAST(\"PRICEEACH\" AS DOUBLE), 0)))) + 1e-07 * abs(CAST(\"MONTH_ID\" AS DOUBLE)) + 1e-9), false) AND NOT coalesce(abs(((2.8) * CAST(\"QTR_ID\" AS DOUBLE)) - CAST(\"MONTH_ID\" AS DOUBLE)) <= (0.999 + 1e-07 * abs(CAST(\"MONTH_ID\" AS DOUBLE)) + 1e-9), false)"
+   },
+   {
+    "target": "QTR_ID",
+    "patterns": [
+     {
+      "rule": "QTR_ID = 0.3 \u00d7 MONTH_ID",
+      "target": "QTR_ID",
+      "expression": "0.3 \u00d7 MONTH_ID",
+      "formula": "0.3 * [MONTH_ID]",
+      "kind": "linear",
+      "operands": [
+       "MONTH_ID"
+      ],
+      "sample_support_pct": 88.469,
+      "rows_matching": 2432,
+      "coverage_pct": 88.469
+     }
+    ],
+    "pattern_count": 1,
+    "rows": 2749,
+    "zero_rows": 0,
+    "explained_rows": 2432,
+    "exceptions": 317,
+    "uncheckable_rows": 0,
+    "consistent": false,
+    "pattern_depends_on": null,
+    "exception_sample": [
+     {
+      "__row": 4,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 5,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 17,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 29,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 41,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 42,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 56,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 57,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 69,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 82,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 83,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 95,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 108,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 109,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 119,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 134,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 146,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 147,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 160,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 172,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 173,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 185,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 196,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 197,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 209,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 221,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 222,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 236,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 249,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 263,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 274,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 275,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 286,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 298,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 299,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 311,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 322,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 323,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 336,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 348,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 349,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 361,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 373,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 374,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 387,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 399,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 400,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 413,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 425,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     },
+     {
+      "__row": 426,
+      "QTR_ID": 4,
+      "MONTH_ID": 10,
+      "expected": 3.0,
+      "delta": 1.0
+     }
+    ],
+    "exception_sql": "(\"QTR_ID\" IS NOT NULL AND \"QTR_ID\" <> 0) AND ((\"MONTH_ID\" IS NOT NULL)) AND NOT coalesce(abs(((0.3) * CAST(\"MONTH_ID\" AS DOUBLE)) - CAST(\"QTR_ID\" AS DOUBLE)) <= (0.999 + 1e-07 * abs(CAST(\"QTR_ID\" AS DOUBLE)) + 1e-9), false)"
+   },
+   {
+    "target": "SALES",
+    "patterns": [
+     {
+      "rule": "SALES = QUANTITYORDERED \u00d7 PRICEEACH",
+      "target": "SALES",
+      "expression": "QUANTITYORDERED \u00d7 PRICEEACH",
+      "formula": "[QUANTITYORDERED] * [PRICEEACH]",
+      "kind": "product",
+      "operands": [
+       "QUANTITYORDERED",
+       "PRICEEACH"
+      ],
+      "sample_support_pct": 53.838,
+      "rows_matching": 1480,
+      "coverage_pct": 53.838
+     }
+    ],
+    "pattern_count": 1,
+    "rows": 2749,
+    "zero_rows": 0,
+    "explained_rows": 1480,
+    "exceptions": 1269,
+    "uncheckable_rows": 0,
+    "consistent": false,
+    "pattern_depends_on": null,
+    "exception_sample": [
+     {
+      "__row": 727,
+      "SALES": 12536.5,
+      "QUANTITYORDERED": 50,
+      "PRICEEACH": 100.0,
+      "expected": 5000.0,
+      "delta": 7536.5
+     },
+     {
+      "__row": 51,
+      "SALES": 12001.0,
+      "QUANTITYORDERED": 50,
+      "PRICEEACH": 100.0,
+      "expected": 5000.0,
+      "delta": 7001.0
+     },
+     {
+      "__row": 42,
+      "SALES": 11623.7,
+      "QUANTITYORDERED": 48,
+      "PRICEEACH": 100.0,
+      "expected": 4800.0,
+      "delta": 6823.700000000001
+     },
+     {
+      "__row": 1105,
+      "SALES": 11336.7,
+      "QUANTITYORDERED": 46,
+      "PRICEEACH": 100.0,
+      "expected": 4600.0,
+      "delta": 6736.700000000001
+     },
+     {
+      "__row": 182,
+      "SALES": 11279.2,
+      "QUANTITYORDERED": 46,
+      "PRICEEACH": 100.0,
+      "expected": 4600.0,
+      "delta": 6679.200000000001
+     },
+     {
+      "__row": 28,
+      "SALES": 10993.5,
+      "QUANTITYORDERED": 45,
+      "PRICEEACH": 100.0,
+      "expected": 4500.0,
+      "delta": 6493.5
+     },
+     {
+      "__row": 584,
+      "SALES": 14082.8,
+      "QUANTITYORDERED": 76,
+      "PRICEEACH": 100.0,
+      "expected": 7600.0,
+      "delta": 6482.799999999999
+     },
+     {
+      "__row": 192,
+      "SALES": 10606.2,
+      "QUANTITYORDERED": 44,
+      "PRICEEACH": 100.0,
+      "expected": 4400.0,
+      "delta": 6206.200000000001
+     },
+     {
+      "__row": 1036,
+      "SALES": 11887.8,
+      "QUANTITYORDERED": 60,
+      "PRICEEACH": 100.0,
+      "expected": 6000.0,
+      "delta": 5887.799999999999
+     },
+     {
+      "__row": 2064,
+      "SALES": 10039.6,
+      "QUANTITYORDERED": 43,
+      "PRICEEACH": 100.0,
+      "expected": 4300.0,
+      "delta": 5739.6
+     },
+     {
+      "__row": 41,
+      "SALES": 10172.7,
+      "QUANTITYORDERED": 47,
+      "PRICEEACH": 100.0,
+      "expected": 4700.0,
+      "delta": 5472.700000000001
+     },
+     {
+      "__row": 2442,
+      "SALES": 10066.6,
+      "QUANTITYORDERED": 46,
+      "PRICEEACH": 100.0,
+      "expected": 4600.0,
+      "delta": 5466.6
+     },
+     {
+      "__row": 102,
+      "SALES": 11886.6,
+      "QUANTITYORDERED": 66,
+      "PRICEEACH": 100.0,
+      "expected": 6600.0,
+      "delta": 5286.6
+     },
+     {
+      "__row": 1793,
+      "SALES": 10758.0,
+      "QUANTITYORDERED": 55,
+      "PRICEEACH": 100.0,
+      "expected": 5500.0,
+      "delta": 5258.0
+     },
+     {
+      "__row": 204,
+      "SALES": 8677.8,
+      "QUANTITYORDERED": 36,
+      "PRICEEACH": 100.0,
+      "expected": 3600.0,
+      "delta": 5077.799999999999
+     },
+     {
+      "__row": 1524,
+      "SALES": 8344.71,
+      "QUANTITYORDERED": 33,
+      "PRICEEACH": 100.0,
+      "expected": 3300.0,
+      "delta": 5044.709999999999
+     },
+     {
+      "__row": 2185,
+      "SALES": 8844.12,
+      "QUANTITYORDERED": 38,
+      "PRICEEACH": 100.0,
+      "expected": 3800.0,
+      "delta": 5044.120000000001
+     },
+     {
+      "__row": 2567,
+      "SALES": 9558.8,
+      "QUANTITYORDERED": 46,
+      "PRICEEACH": 100.0,
+      "expected": 4600.0,
+      "delta": 4958.799999999999
+     },
+     {
+      "__row": 1521,
+      "SALES": 9720.0,
+      "QUANTITYORDERED": 48,
+      "PRICEEACH": 100.0,
+      "expected": 4800.0,
+      "delta": 4920.0
+     },
+     {
+      "__row": 88,
+      "SALES": 9774.03,
+      "QUANTITYORDERED": 49,
+      "PRICEEACH": 100.0,
+      "expected": 4900.0,
+      "delta": 4874.030000000001
+     },
+     {
+      "__row": 309,
+      "SALES": 9470.94,
+      "QUANTITYORDERED": 46,
+      "PRICEEACH": 100.0,
+      "expected": 4600.0,
+      "delta": 4870.9400000000005
+     },
+     {
+      "__row": 485,
+      "SALES": 9240.44,
+      "QUANTITYORDERED": 44,
+      "PRICEEACH": 100.0,
+      "expected": 4400.0,
+      "delta": 4840.4400000000005
+     },
+     {
+      "__row": 84,
+      "SALES": 8892.9,
+      "QUANTITYORDERED": 41,
+      "PRICEEACH": 100.0,
+      "expected": 4100.0,
+      "delta": 4792.9
+     },
+     {
+      "__row": 169,
+      "SALES": 9160.36,
+      "QUANTITYORDERED": 44,
+      "PRICEEACH": 100.0,
+      "expected": 4400.0,
+      "delta": 4760.360000000001
+     },
+     {
+      "__row": 183,
+      "SALES": 8023.29,
+      "QUANTITYORDERED": 33,
+      "PRICEEACH": 100.0,
+      "expected": 3300.0,
+      "delta": 4723.29
+     },
+     {
+      "__row": 79,
+      "SALES": 9264.86,
+      "QUANTITYORDERED": 46,
+      "PRICEEACH": 100.0,
+      "expected": 4600.0,
+      "delta": 4664.860000000001
+     },
+     {
+      "__row": 48,
+      "SALES": 8254.8,
+      "QUANTITYORDERED": 36,
+      "PRICEEACH": 100.0,
+      "expected": 3600.0,
+      "delta": 4654.799999999999
+     },
+     {
+      "__row": 170,
+      "SALES": 9631.0,
+      "QUANTITYORDERED": 50,
+      "PRICEEACH": 100.0,
+      "expected": 5000.0,
+      "delta": 4631.0
+     },
+     {
+      "__row": 30,
+      "SALES": 8014.82,
+      "QUANTITYORDERED": 34,
+      "PRICEEACH": 100.0,
+      "expected": 3400.0,
+      "delta": 4614.82
+     },
+     {
+      "__row": 39,
+      "SALES": 8014.82,
+      "QUANTITYORDERED": 34,
+      "PRICEEACH": 100.0,
+      "expected": 3400.0,
+      "delta": 4614.82
+     },
+     {
+      "__row": 180,
+      "SALES": 8690.36,
+      "QUANTITYORDERED": 41,
+      "PRICEEACH": 100.0,
+      "expected": 4100.0,
+      "delta": 4590.360000000001
+     },
+     {
+      "__row": 37,
+      "SALES": 7680.64,
+      "QUANTITYORDERED": 32,
+      "PRICEEACH": 100.0,
+      "expected": 3200.0,
+      "delta": 4480.64
+     },
+     {
+      "__row": 2370,
+      "SALES": 8977.05,
+      "QUANTITYORDERED": 45,
+      "PRICEEACH": 100.0,
+      "expected": 4500.0,
+      "delta": 4477.049999999999
+     },
+     {
+      "__row": 159,
+      "SALES": 9245.76,
+      "QUANTITYORDERED": 48,
+      "PRICEEACH": 100.0,
+      "expected": 4800.0,
+      "delta": 4445.76
+     },
+     {
+      "__row": 683,
+      "SALES": 8884.8,
+      "QUANTITYORDERED": 45,
+      "PRICEEACH": 100.0,
+      "expected": 4500.0,
+      "delta": 4384.799999999999
+     },
+     {
+      "__row": 33,
+      "SALES": 9064.89,
+      "QUANTITYORDERED": 47,
+      "PRICEEACH": 100.0,
+      "expected": 4700.0,
+      "delta": 4364.889999999999
+     },
+     {
+      "__row": 91,
+      "SALES": 8336.94,
+      "QUANTITYORDERED": 41,
+      "PRICEEACH": 100.0,
+      "expected": 4100.0,
+      "delta": 4236.9400000000005
+     },
+     {
+      "__row": 993,
+      "SALES": 8331.61,
+      "QUANTITYORDERED": 41,
+      "PRICEEACH": 100.0,
+      "expected": 4100.0,
+      "delta": 4231.610000000001
+     },
+     {
+      "__row": 85,
+      "SALES": 8714.7,
+      "QUANTITYORDERED": 45,
+      "PRICEEACH": 100.0,
+      "expected": 4500.0,
+      "delta": 4214.700000000001
+     },
+     {
+      "__row": 160,
+      "SALES": 8296.35,
+      "QUANTITYORDERED": 41,
+      "PRICEEACH": 100.0,
+      "expected": 4100.0,
+      "delta": 4196.35
+     },
+     {
+      "__row": 185,
+      "SALES": 8594.52,
+      "QUANTITYORDERED": 44,
+      "PRICEEACH": 100.0,
+      "expected": 4400.0,
+      "delta": 4194.52
+     },
+     {
+      "__row": 188,
+      "SALES": 8887.7,
+      "QUANTITYORDERED": 47,
+      "PRICEEACH": 100.0,
+      "expected": 4700.0,
+      "delta": 4187.700000000001
+     },
+     {
+      "__row": 191,
+      "SALES": 8378.58,
+      "QUANTITYORDERED": 42,
+      "PRICEEACH": 100.0,
+      "expected": 4200.0,
+      "delta": 4178.58
+     },
+     {
+      "__row": 197,
+      "SALES": 7975.44,
+      "QUANTITYORDERED": 38,
+      "PRICEEACH": 100.0,
+      "expected": 3800.0,
+      "delta": 4175.44
+     },
+     {
+      "__row": 186,
+      "SALES": 7474.5,
+      "QUANTITYORDERED": 33,
+      "PRICEEACH": 100.0,
+      "expected": 3300.0,
+      "delta": 4174.5
+     },
+     {
+      "__row": 653,
+      "SALES": 9169.0,
+      "QUANTITYORDERED": 50,
+      "PRICEEACH": 100.0,
+      "expected": 5000.0,
+      "delta": 4169.0
+     },
+     {
+      "__row": 649,
+      "SALES": 8448.64,
+      "QUANTITYORDERED": 43,
+      "PRICEEACH": 100.0,
+      "expected": 4300.0,
+      "delta": 4148.639999999999
+     },
+     {
+      "__row": 1022,
+      "SALES": 8940.96,
+      "QUANTITYORDERED": 48,
+      "PRICEEACH": 100.0,
+      "expected": 4800.0,
+      "delta": 4140.959999999999
+     },
+     {
+      "__row": 1946,
+      "SALES": 11739.7,
+      "QUANTITYORDERED": 76,
+      "PRICEEACH": 100.0,
+      "expected": 7600.0,
+      "delta": 4139.700000000001
+     },
+     {
+      "__row": 319,
+      "SALES": 7962.24,
+      "QUANTITYORDERED": 39,
+      "PRICEEACH": 100.0,
+      "expected": 3900.0,
+      "delta": 4062.24
+     }
+    ],
+    "exception_sql": "(\"SALES\" IS NOT NULL AND \"SALES\" <> 0) AND ((\"QUANTITYORDERED\" IS NOT NULL AND \"PRICEEACH\" IS NOT NULL)) AND NOT coalesce(abs(((1.0) * (CAST(\"QUANTITYORDERED\" AS DOUBLE) * CAST(\"PRICEEACH\" AS DOUBLE))) - CAST(\"SALES\" AS DOUBLE)) <= ((0.00999 + 1.0 * (abs(CAST(\"PRICEEACH\" AS DOUBLE)) * 0.0 + abs(CAST(\"QUANTITYORDERED\" AS DOUBLE)) * 0.005 + 0.0)) + 1e-07 * abs(CAST(\"SALES\" AS DOUBLE)) + 1e-9), false)"
+   }
+  ],
+  "modules_run": [
+   "formulas",
+   "text",
+   "classes",
+   "time"
+  ],
+  "timings": {
+   "load_s": 0.204,
+   "profile_s": 0.16,
+   "discovery_s": 0.753,
+   "audit_s": 0.033,
+   "classes_s": 0.131,
+   "modules_s": 0.141,
+   "total_s": 1.405
+  }
+ },
+ "flows": null,
+ "logs": null,
+ "time": {
+  "column": "ORDERDATE",
+  "first_day": "2003-01-06 00:00:00",
+  "last_day": "2005-05-31 00:00:00",
+  "active_days": 247,
+  "span_days": 877,
+  "missing_days": 630,
+  "unusual_days": [],
+  "median_rows_per_day": 10.0,
+  "by_weekday": [
+   {
+    "weekday": 1,
+    "n_rows": 348.0
+   },
+   {
+    "weekday": 2,
+    "n_rows": 509.0
+   },
+   {
+    "weekday": 3,
+    "n_rows": 518.0
+   },
+   {
+    "weekday": 4,
+    "n_rows": 538.0
+   },
+   {
+    "weekday": 5,
+    "n_rows": 592.0
+   },
+   {
+    "weekday": 6,
+    "n_rows": 123.0
+   },
+   {
+    "weekday": 7,
+    "n_rows": 121.0
+   }
+  ]
+ },
+ "text": [
+  {
+   "column": "ADDRESSLINE1",
+   "rows": 2749,
+   "distinct_values": 90,
+   "templates_learned": 66,
+   "templates_applied": 66,
+   "rows_matched": 2749,
+   "rows_unmatched": 0,
+   "coverage_pct": 100.0,
+   "learned_from_rows": 2749,
+   "parties_found": 11,
+   "rows_with_party": 222,
+   "templates": [
+    {
+     "id": 1,
+     "template": "C/ MORALZARZAL, 86",
+     "rows": 259,
+     "share_pct": 9.422,
+     "examples": [
+      "C/ MORALZARZAL, 86"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 2,
+     "template": "{n} {text}",
+     "rows": 222,
+     "share_pct": 8.076,
+     "examples": [
+      "23 TSAWASSEN BLVD.",
+      "35 KING GEORGE"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 11,
+       "recurring_values": [
+        [
+         "23",
+         26
+        ],
+        [
+         "35",
+         26
+        ],
+        [
+         "25593",
+         25
+        ],
+        [
+         "2678",
+         25
+        ],
+        [
+         "7",
+         23
+        ],
+        [
+         "1900",
+         22
+        ],
+        [
+         "7476",
+         21
+        ],
+        [
+         "25",
+         16
+        ],
+        [
+         "31",
+         15
+        ],
+        [
+         "120",
+         12
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 11,
+       "recurring_values": [
+        [
+         "TSAWASSEN BLVD.",
+         26
+        ],
+        [
+         "KING GEORGE",
+         26
+        ],
+        [
+         "SOUTH BAY LN.",
+         25
+        ],
+        [
+         "KINGSTON RD.",
+         25
+        ],
+        [
+         "ALLEN STREET",
+         23
+        ],
+        [
+         "OAK ST.",
+         22
+        ],
+        [
+         "MOSS RD.",
+         21
+        ],
+        [
+         "MAIDEN LANE",
+         16
+        ],
+        [
+         "DUNCAN ST. WEST END",
+         15
+        ],
+        [
+         "HANOVER SQ.",
+         12
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "template": "5677 STRONG ST.",
+     "rows": 180,
+     "share_pct": 6.548,
+     "examples": [
+      "5677 STRONG ST."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 4,
+     "template": "{n} FURTH CIRCLE",
+     "rows": 135,
+     "share_pct": 4.911,
+     "examples": [
+      "4092 FURTH CIRCLE",
+      "9408 FURTH CIRCLE"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 5,
+       "recurring_values": [
+        [
+         "4092",
+         48
+        ],
+        [
+         "9408",
+         34
+        ],
+        [
+         "361",
+         25
+        ],
+        [
+         "2793",
+         15
+        ],
+        [
+         "3675",
+         13
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "template": "{n} POMPTON ST.",
+     "rows": 78,
+     "share_pct": 2.837,
+     "examples": [
+      "7586 POMPTON ST.",
+      "5905 POMPTON ST."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 4,
+       "recurring_values": [
+        [
+         "7586",
+         31
+        ],
+        [
+         "5905",
+         20
+        ],
+        [
+         "2440",
+         19
+        ],
+        [
+         "16780",
+         8
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "template": "{n} NORTH PENDALE STREET",
+     "rows": 74,
+     "share_pct": 2.692,
+     "examples": [
+      "3758 NORTH PENDALE STREET",
+      "5557 NORTH PENDALE STREET"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 4,
+       "recurring_values": [
+        [
+         "3758",
+         26
+        ],
+        [
+         "5557",
+         21
+        ],
+        [
+         "567",
+         17
+        ],
+        [
+         "5290",
+         10
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "template": "{n} DOUGLAS AV.",
+     "rows": 64,
+     "share_pct": 2.328,
+     "examples": [
+      "7825 DOUGLAS AV.",
+      "11328 DOUGLAS AV."
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 4,
+       "recurring_values": [
+        [
+         "7825",
+         24
+        ],
+        [
+         "11328",
+         23
+        ],
+        [
+         "6047",
+         14
+        ],
+        [
+         "4097",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "template": "636 ST KILDA ROAD",
+     "rows": 55,
+     "share_pct": 2.001,
+     "examples": [
+      "636 ST KILDA ROAD"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 9,
+     "template": "67, RUE DES CINQUANTE OTAGES",
+     "rows": 53,
+     "share_pct": 1.928,
+     "examples": [
+      "67, RUE DES CINQUANTE OTAGES"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 10,
+     "template": "FAUNTLEROY CIRCUS",
+     "rows": 51,
+     "share_pct": 1.855,
+     "examples": [
+      "FAUNTLEROY CIRCUS"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 11,
+     "template": "897 LONG AIRPORT AVENUE",
+     "rows": 49,
+     "share_pct": 1.782,
+     "examples": [
+      "897 LONG AIRPORT AVENUE"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 12,
+     "template": "VIA LUDOVICO IL MORO 22",
+     "rows": 48,
+     "share_pct": 1.746,
+     "examples": [
+      "VIA LUDOVICO IL MORO 22"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 13,
+     "template": "201 MILLER STREET",
+     "rows": 46,
+     "share_pct": 1.673,
+     "examples": [
+      "201 MILLER STREET"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 14,
+     "template": "MONITOR MONEY BUILDING, 815 PACIFIC HWY",
+     "rows": 46,
+     "share_pct": 1.673,
+     "examples": [
+      "MONITOR MONEY BUILDING, 815 PACIFIC HWY"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 15,
+     "template": "BRONZ SOK., BRONZ APT. 3/6 TESVIKIYE",
+     "rows": 43,
+     "share_pct": 1.564,
+     "examples": [
+      "BRONZ SOK., BRONZ APT. 3/6 TESVIKIYE"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 16,
+     "template": "2, RUE DU COMMERCE",
+     "rows": 41,
+     "share_pct": 1.491,
+     "examples": [
+      "2, RUE DU COMMERCE"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 17,
+     "template": "59 RUE DE L'ABBAYE",
+     "rows": 41,
+     "share_pct": 1.491,
+     "examples": [
+      "59 RUE DE L'ABBAYE"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 18,
+     "template": "7734 STRONG ST.",
+     "rows": 41,
+     "share_pct": 1.491,
+     "examples": [
+      "7734 STRONG ST."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 19,
+     "template": "3086 INGLE LN.",
+     "rows": 40,
+     "share_pct": 1.455,
+     "examples": [
+      "3086 INGLE LN."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 20,
+     "template": "GEISLWEG 14",
+     "rows": 40,
+     "share_pct": 1.455,
+     "examples": [
+      "GEISLWEG 14"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 21,
+     "template": "STRADA PROVINCIALE 124",
+     "rows": 39,
+     "share_pct": 1.419,
+     "examples": [
+      "STRADA PROVINCIALE 124"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 22,
+     "template": "?KERGATAN 24",
+     "rows": 38,
+     "share_pct": 1.382,
+     "examples": [
+      "?KERGATAN 24"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 23,
+     "template": "VILLAGE CLOSE - 106 LINDEN ROAD SANDOWN",
+     "rows": 36,
+     "share_pct": 1.31,
+     "examples": [
+      "VILLAGE CLOSE - 106 LINDEN ROAD SANDOWN"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 24,
+     "template": "VINB'LTET 34",
+     "rows": 36,
+     "share_pct": 1.31,
+     "examples": [
+      "VINB'LTET 34"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 25,
+     "template": "4575 HILLSIDE DR.",
+     "rows": 35,
+     "share_pct": 1.273,
+     "examples": [
+      "4575 HILLSIDE DR."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 26,
+     "template": "2304 LONG AIRPORT AVENUE",
+     "rows": 34,
+     "share_pct": 1.237,
+     "examples": [
+      "2304 LONG AIRPORT AVENUE"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 27,
+     "template": "2-2-8 ROPPONGI",
+     "rows": 32,
+     "share_pct": 1.164,
+     "examples": [
+      "2-2-8 ROPPONGI"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 28,
+     "template": "ERLING SKAKKES GATE 78",
+     "rows": 32,
+     "share_pct": 1.164,
+     "examples": [
+      "ERLING SKAKKES GATE 78"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 29,
+     "template": "TORIKATU 38",
+     "rows": 32,
+     "share_pct": 1.164,
+     "examples": [
+      "TORIKATU 38"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 30,
+     "template": "GRENZACHERWEG 237",
+     "rows": 31,
+     "share_pct": 1.128,
+     "examples": [
+      "GRENZACHERWEG 237"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 31,
+     "template": "78934 HILLSIDE DR.",
+     "rows": 30,
+     "share_pct": 1.091,
+     "examples": [
+      "78934 HILLSIDE DR."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 32,
+     "template": "KESKUSKATU 45",
+     "rows": 30,
+     "share_pct": 1.091,
+     "examples": [
+      "KESKUSKATU 45"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 33,
+     "template": "SOFTWARE ENGINEERING CENTER, SEC OY",
+     "rows": 30,
+     "share_pct": 1.091,
+     "examples": [
+      "SOFTWARE ENGINEERING CENTER, SEC OY"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 34,
+     "template": "8489 STRONG ST.",
+     "rows": 29,
+     "share_pct": 1.055,
+     "examples": [
+      "8489 STRONG ST."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 35,
+     "template": "BERKELEY GARDENS 12 BREWERY",
+     "rows": 29,
+     "share_pct": 1.055,
+     "examples": [
+      "BERKELEY GARDENS 12  BREWERY"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 36,
+     "template": "DRAMMEN 121, PR 744 SENTRUM",
+     "rows": 29,
+     "share_pct": 1.055,
+     "examples": [
+      "DRAMMEN 121, PR 744 SENTRUM"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 37,
+     "template": "25, RUE LAURISTON",
+     "rows": 27,
+     "share_pct": 0.982,
+     "examples": [
+      "25, RUE LAURISTON"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 38,
+     "template": "39323 SPINNAKER DR.",
+     "rows": 27,
+     "share_pct": 0.982,
+     "examples": [
+      "39323 SPINNAKER DR."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 39,
+     "template": "SMAGSLOGET 45",
+     "rows": 27,
+     "share_pct": 0.982,
+     "examples": [
+      "SMAGSLOGET 45"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 40,
+     "template": "15 MCCALLUM STREET - NATWEST CENTER #13-03",
+     "rows": 26,
+     "share_pct": 0.946,
+     "examples": [
+      "15 MCCALLUM STREET - NATWEST CENTER #13-03"
+     ],
+     "variable_slots": []
+    }
+   ]
+  },
+  {
+   "column": "CUSTOMERNAME",
+   "rows": 2749,
+   "distinct_values": 84,
+   "templates_learned": 58,
+   "templates_applied": 58,
+   "rows_matched": 2749,
+   "rows_unmatched": 0,
+   "coverage_pct": 100.0,
+   "learned_from_rows": 2749,
+   "parties_found": 32,
+   "rows_with_party": 723,
+   "templates": [
+    {
+     "id": 1,
+     "template": "{text}",
+     "rows": 723,
+     "share_pct": 26.3,
+     "examples": [
+      "SCANDINAVIAN GIFT IDEAS",
+      "DANISH WHOLESALE IMPORTS"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 32,
+       "recurring_values": [
+        [
+         "SCANDINAVIAN GIFT IDEAS",
+         38
+        ],
+        [
+         "DANISH WHOLESALE IMPORTS",
+         36
+        ],
+        [
+         "TECHNICS STORES INC.",
+         34
+        ],
+        [
+         "BAANE MINI IMPORTS",
+         32
+        ],
+        [
+         "SUOMINEN SOUVENIERS",
+         30
+        ],
+        [
+         "HERKKU GIFTS",
+         29
+        ],
+        [
+         "AUTO CANAL PETIT",
+         27
+        ],
+        [
+         "HEINTZE COLLECTABLES",
+         27
+        ],
+        [
+         "MARTA'S REPLICAS CO.",
+         27
+        ],
+        [
+         "FUNGIFTIDEAS.COM",
+         26
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "template": "EURO SHOPPING CHANNEL",
+     "rows": 259,
+     "share_pct": 9.422,
+     "examples": [
+      "EURO SHOPPING CHANNEL"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 3,
+     "template": "MINI GIFTS DISTRIBUTORS LTD.",
+     "rows": 180,
+     "share_pct": 6.548,
+     "examples": [
+      "MINI GIFTS DISTRIBUTORS LTD."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 4,
+     "template": "AUSTRALIAN COLLECTORS, CO.",
+     "rows": 55,
+     "share_pct": 2.001,
+     "examples": [
+      "AUSTRALIAN COLLECTORS, CO."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 5,
+     "template": "LA ROCHELLE GIFTS",
+     "rows": 53,
+     "share_pct": 1.928,
+     "examples": [
+      "LA ROCHELLE GIFTS"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 6,
+     "template": "AV STORES, CO.",
+     "rows": 51,
+     "share_pct": 1.855,
+     "examples": [
+      "AV STORES, CO."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 7,
+     "template": "LAND OF TOYS INC.",
+     "rows": 49,
+     "share_pct": 1.782,
+     "examples": [
+      "LAND OF TOYS INC."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 8,
+     "template": "MUSCLE MACHINE INC",
+     "rows": 48,
+     "share_pct": 1.746,
+     "examples": [
+      "MUSCLE MACHINE INC"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 9,
+     "template": "ROVELLI GIFTS",
+     "rows": 48,
+     "share_pct": 1.746,
+     "examples": [
+      "ROVELLI GIFTS"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 10,
+     "template": "ANNA'S DECORATIONS, LTD",
+     "rows": 46,
+     "share_pct": 1.673,
+     "examples": [
+      "ANNA'S DECORATIONS, LTD"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 11,
+     "template": "SOUVENIERS AND THINGS CO.",
+     "rows": 46,
+     "share_pct": 1.673,
+     "examples": [
+      "SOUVENIERS AND THINGS CO."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 12,
+     "template": "DRAGON SOUVENIERS, LTD.",
+     "rows": 43,
+     "share_pct": 1.564,
+     "examples": [
+      "DRAGON SOUVENIERS, LTD."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 13,
+     "template": "CORPORATE GIFT IDEAS CO.",
+     "rows": 41,
+     "share_pct": 1.491,
+     "examples": [
+      "CORPORATE GIFT IDEAS CO."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 14,
+     "template": "REIMS COLLECTABLES",
+     "rows": 41,
+     "share_pct": 1.491,
+     "examples": [
+      "REIMS COLLECTABLES"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 15,
+     "template": "SAVELEY & HENRIOT, CO.",
+     "rows": 41,
+     "share_pct": 1.491,
+     "examples": [
+      "SAVELEY & HENRIOT, CO."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 16,
+     "template": "SALZBURG COLLECTABLES",
+     "rows": 40,
+     "share_pct": 1.455,
+     "examples": [
+      "SALZBURG COLLECTABLES"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 17,
+     "template": "THE SHARP GIFTS WAREHOUSE",
+     "rows": 40,
+     "share_pct": 1.455,
+     "examples": [
+      "THE SHARP GIFTS WAREHOUSE"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 18,
+     "template": "L'ORDINE SOUVENIERS",
+     "rows": 39,
+     "share_pct": 1.419,
+     "examples": [
+      "L'ORDINE SOUVENIERS"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 19,
+     "template": "HANDJI GIFTS& CO",
+     "rows": 36,
+     "share_pct": 1.31,
+     "examples": [
+      "HANDJI GIFTS& CO"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 20,
+     "template": "MINI CREATIONS LTD.",
+     "rows": 35,
+     "share_pct": 1.273,
+     "examples": [
+      "MINI CREATIONS LTD."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 21,
+     "template": "ONLINE DIECAST CREATIONS CO.",
+     "rows": 34,
+     "share_pct": 1.237,
+     "examples": [
+      "ONLINE DIECAST CREATIONS CO."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 22,
+     "template": "OULU TOY SUPPLIES, INC.",
+     "rows": 32,
+     "share_pct": 1.164,
+     "examples": [
+      "OULU TOY SUPPLIES, INC."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 23,
+     "template": "TOKYO COLLECTABLES, LTD",
+     "rows": 32,
+     "share_pct": 1.164,
+     "examples": [
+      "TOKYO COLLECTABLES, LTD"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 24,
+     "template": "DIECAST CLASSICS INC.",
+     "rows": 31,
+     "share_pct": 1.128,
+     "examples": [
+      "DIECAST CLASSICS INC."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 25,
+     "template": "VIDA SPORT, LTD",
+     "rows": 31,
+     "share_pct": 1.128,
+     "examples": [
+      "VIDA SPORT, LTD"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 26,
+     "template": "TOYS OF FINLAND, CO.",
+     "rows": 30,
+     "share_pct": 1.091,
+     "examples": [
+      "TOYS OF FINLAND, CO."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 27,
+     "template": "TOYS4GROWNUPS.COM",
+     "rows": 30,
+     "share_pct": 1.091,
+     "examples": [
+      "TOYS4GROWNUPS.COM"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 28,
+     "template": "SIGNAL GIFT STORES",
+     "rows": 29,
+     "share_pct": 1.055,
+     "examples": [
+      "SIGNAL GIFT STORES"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 29,
+     "template": "UK COLLECTABLES, LTD.",
+     "rows": 29,
+     "share_pct": 1.055,
+     "examples": [
+      "UK COLLECTABLES, LTD."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 30,
+     "template": "AMICA MODELS & CO.",
+     "rows": 26,
+     "share_pct": 0.946,
+     "examples": [
+      "AMICA MODELS & CO."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 31,
+     "template": "CRUZ & SONS CO.",
+     "rows": 26,
+     "share_pct": 0.946,
+     "examples": [
+      "CRUZ & SONS CO."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 32,
+     "template": "GIFTS4ALLAGES.COM",
+     "rows": 26,
+     "share_pct": 0.946,
+     "examples": [
+      "GIFTS4ALLAGES.COM"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 33,
+     "template": "MINI CLASSICS",
+     "rows": 26,
+     "share_pct": 0.946,
+     "examples": [
+      "MINI CLASSICS"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 34,
+     "template": "ROYAL CANADIAN COLLECTABLES, LTD.",
+     "rows": 26,
+     "share_pct": 0.946,
+     "examples": [
+      "ROYAL CANADIAN COLLECTABLES, LTD."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 35,
+     "template": "STYLISH DESK DECORS, CO.",
+     "rows": 26,
+     "share_pct": 0.946,
+     "examples": [
+      "STYLISH DESK DECORS, CO."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 36,
+     "template": "TOMS SPEZIALITTEN, LTD",
+     "rows": 26,
+     "share_pct": 0.946,
+     "examples": [
+      "TOMS SPEZIALITTEN, LTD"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 37,
+     "template": "GIFT DEPOT INC.",
+     "rows": 25,
+     "share_pct": 0.909,
+     "examples": [
+      "GIFT DEPOT INC."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 38,
+     "template": "NORWAY GIFTS BY MAIL, CO.",
+     "rows": 24,
+     "share_pct": 0.873,
+     "examples": [
+      "NORWAY GIFTS BY MAIL, CO."
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 39,
+     "template": "AUSTRALIAN COLLECTABLES, LTD",
+     "rows": 23,
+     "share_pct": 0.837,
+     "examples": [
+      "AUSTRALIAN COLLECTABLES, LTD"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 40,
+     "template": "LA CORNE D'ABONDANCE, CO.",
+     "rows": 23,
+     "share_pct": 0.837,
+     "examples": [
+      "LA CORNE D'ABONDANCE, CO."
+     ],
+     "variable_slots": []
+    }
+   ]
+  }
+ ],
+ "ledger": null,
+ "classes": [
+  {
+   "entity": "PRODUCTCODE",
+   "source": "column",
+   "entities": 109,
+   "entities_capped": false,
+   "classes_found": 3,
+   "iterations": [
+    {
+     "iteration": 0,
+     "uses": "behaviour only",
+     "classes": 3,
+     "changed": null,
+     "silhouette": 0.263,
+     "classes_found_among_misfits": 0
+    }
+   ],
+   "converged": true,
+   "classes": [
+    {
+     "class": 1,
+     "name": "typical",
+     "entities": 85,
+     "rows": 2184,
+     "traits": [],
+     "examples": [
+      "S18_3232",
+      "S24_1444",
+      "S24_2840",
+      "S32_2509",
+      "S50_1392"
+     ]
+    },
+    {
+     "class": 2,
+     "name": "mostly 2nd Floor, mostly Suite 400",
+     "entities": 13,
+     "rows": 293,
+     "traits": [
+      {
+       "trait": "share ADDRESSLINE2 = 2nd Floor",
+       "class": "5%",
+       "everyone": "1%",
+       "strength": 1.56
+      },
+      {
+       "trait": "share ADDRESSLINE2 = Suite 400",
+       "class": "6%",
+       "everyone": "2%",
+       "strength": 1.51
+      },
+      {
+       "trait": "share STATUS = In Process",
+       "class": "4%",
+       "everyone": "2%",
+       "strength": 1.5
+      },
+      {
+       "trait": "share ADDRESSLINE2 = Level 6",
+       "class": "4%",
+       "everyone": "2%",
+       "strength": 1.26
+      }
+     ],
+     "examples": [
+      "S18_2325",
+      "S24_1628",
+      "S24_1937",
+      "S24_1046",
+      "S24_2766"
+     ]
+    },
+    {
+     "class": 3,
+     "name": "mostly Ships, mostly Cancelled",
+     "entities": 11,
+     "rows": 272,
+     "traits": [
+      {
+       "trait": "share PRODUCTLINE = Ships",
+       "class": "82%",
+       "everyone": "8%",
+       "strength": 2.67
+      },
+      {
+       "trait": "share STATUS = Cancelled",
+       "class": "8%",
+       "everyone": "2%",
+       "strength": 2.01
+      },
+      {
+       "trait": "share STATUS = Shipped",
+       "class": "83%",
+       "everyone": "93%",
+       "strength": 1.8
+      },
+      {
+       "trait": "distinct ADDRESSLINE2 values",
+       "class": "median 1",
+       "everyone": "median 3",
+       "strength": 1.43
+      }
+     ],
+     "examples": [
+      "S700_2047",
+      "S18_3029",
+      "S18_3856",
+      "S700_1938",
+      "S700_2610"
+     ]
+    }
+   ],
+   "entities_fitting_no_class": 1,
+   "outliers": [
+    {
+     "entity": "S18_3856",
+     "rows": 25,
+     "nearest_class": 3,
+     "distance": 4.78,
+     "why": [
+      {
+       "trait": "share PRODUCTLINE = Ships",
+       "value": "0%"
+      },
+      {
+       "trait": "share STATUS = Disputed",
+       "value": "4%"
+      },
+      {
+       "trait": "share PRODUCTLINE = Vintage Cars",
+       "value": "100%"
+      }
+     ]
+    }
+   ],
+   "features": [
+    "rows",
+    "active days",
+    "days between first and last row",
+    "weekend share",
+    "typical amount (log)",
+    "amount spread (log)",
+    "round-amount share",
+    "share STATUS = Shipped",
+    "share STATUS = Cancelled",
+    "share STATUS = Resolved",
+    "share STATUS = In Process",
+    "share STATUS = On Hold",
+    "share STATUS = Disputed",
+    "distinct STATUS values",
+    "share PRODUCTLINE = Classic Cars",
+    "share PRODUCTLINE = Vintage Cars",
+    "share PRODUCTLINE = Motorcycles",
+    "share PRODUCTLINE = Planes",
+    "share PRODUCTLINE = Trucks and Buses",
+    "share PRODUCTLINE = Ships",
+    "distinct PRODUCTLINE values",
+    "share ADDRESSLINE2 = Level 3",
+    "share ADDRESSLINE2 = Suite 400",
+    "share ADDRESSLINE2 = Level 15",
+    "share ADDRESSLINE2 = Level 6",
+    "share ADDRESSLINE2 = 2nd Floor",
+    "share ADDRESSLINE2 = Suite 101",
+    "distinct ADDRESSLINE2 values"
+   ]
+  }
+ ],
+ "unusual_rows": [
+  {
+   "kind_column": "STATUS",
+   "rows": 0,
+   "by_kind": [],
+   "top": []
+  }
+ ],
+ "ok": true,
+ "wall_seconds": 1.5282718359999876,
+ "peak_memory_mb": 162.19140625
+}

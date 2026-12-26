@@ -1,0 +1,1686 @@
+{
+ "seconds": 5.615902805000019,
+ "summary": "fraudTrain: 500,000 rows, 23 columns\nColumn roles: measure: column00, cc_num, amt, zip, lat, long \u2026; datetime: trans_date_trans_time, dob; account: merchant; category: category, first, last, street, city, state \u2026; flag: gender, is_fraud; id: trans_num\nText street: 2 templates cover 100.0% of rows, 937 parties found in the text\n    51.16%  {n} {text}\n    48.84%  {n} {text} {n}\nText merchant: 3 templates cover 100.0% of rows, 520 parties found in the text\n    34.73%  FRAUD_{text}\n    34.29%  FRAUD_{text}-{text}\n    30.97%  FRAUD_{text}, {text}\nText job: 125 templates cover 100.0% of rows, 359 parties found in the text\n    69.78%  {text}\n     0.86%  {text}, {text}\n     0.75%  FILM/VIDEO EDITOR\n     0.67%  SURVEYOR, LAND/GEOMATICS\n     0.63%  DESIGNER, CERAMICS/POTTERY\n     0.56%  COPYWRITER, ADVERTISING\n     0.55%  SCIENTIST, AUDIOLOGICAL\n     0.49%  HISTORIC BUILDINGS INSPECTOR/CONSERVATION OFFICER\nClasses of merchant: 6 learned from 693 entities (behaviour only); 1 fit no class\n   class 1: 345 entities, 258,252 rows: low night share (00-06), rarely 1\n   class 2: 148 entities, 108,706 rows: rarely 1, rarely 0\n   class 3: 51 entities, 17,949 rows: low active days, low rows\n   class 4: 50 entities, 50,989 rows: mostly gas_transport, low amount spread (log)\n   class 5: 50 entities, 48,845 rows: mostly grocery_pos, high typical amount (log)\n   class 6: 49 entities, 15,259 rows: low active days, low rows\nUnusual amounts for their category: 2,364 rows\nTime (trans_date_trans_time): 2019-01-01 00:00:00 to 2019-08-05 00:00:00, 0 missing days, 0 unusual days\nDone in 5.58s",
+ "report": {
+  "dataset": "fraudTrain",
+  "rows": 500000,
+  "columns": 23,
+  "roles": {
+   "measure": [
+    "column00",
+    "cc_num",
+    "amt",
+    "zip",
+    "lat",
+    "long",
+    "city_pop",
+    "unix_time",
+    "merch_lat",
+    "merch_long"
+   ],
+   "datetime": [
+    "trans_date_trans_time",
+    "dob"
+   ],
+   "account": [
+    "merchant"
+   ],
+   "category": [
+    "category",
+    "first",
+    "last",
+    "street",
+    "city",
+    "state",
+    "job"
+   ],
+   "flag": [
+    "gender",
+    "is_fraud"
+   ],
+   "id": [
+    "trans_num"
+   ]
+  },
+  "formulas": [],
+  "modules_run": [
+   "text",
+   "classes",
+   "time"
+  ],
+  "timings": {
+   "load_s": 1.25,
+   "profile_s": 0.782,
+   "discovery_s": 0.938,
+   "audit_s": 0.0,
+   "classes_s": 0.999,
+   "modules_s": 1.012,
+   "total_s": 5.578
+  }
+ },
+ "flows": null,
+ "logs": null,
+ "time": {
+  "column": "trans_date_trans_time",
+  "first_day": "2019-01-01 00:00:00",
+  "last_day": "2019-08-05 00:00:00",
+  "active_days": 217,
+  "span_days": 217,
+  "missing_days": 0,
+  "unusual_days": [],
+  "median_rows_per_day": 2092.0,
+  "by_weekday": [
+   {
+    "weekday": 1,
+    "n_rows": 95574.0
+   },
+   {
+    "weekday": 2,
+    "n_rows": 57320.0
+   },
+   {
+    "weekday": 3,
+    "n_rows": 51073.0
+   },
+   {
+    "weekday": 4,
+    "n_rows": 58369.0
+   },
+   {
+    "weekday": 5,
+    "n_rows": 59470.0
+   },
+   {
+    "weekday": 6,
+    "n_rows": 80276.0
+   },
+   {
+    "weekday": 7,
+    "n_rows": 97918.0
+   }
+  ]
+ },
+ "text": [
+  {
+   "column": "street",
+   "rows": 500000,
+   "distinct_values": 932,
+   "templates_learned": 2,
+   "templates_applied": 2,
+   "rows_matched": 500000,
+   "rows_unmatched": 0,
+   "coverage_pct": 100.0,
+   "learned_from_rows": 500000,
+   "parties_found": 937,
+   "rows_with_party": 500000,
+   "templates": [
+    {
+     "id": 1,
+     "template": "{n} {text}",
+     "rows": 255783,
+     "share_pct": 51.157,
+     "examples": [
+      "864 REYNOLDS PLAINS",
+      "7618 GONZALES MISSION"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 470,
+       "recurring_values": [
+        [
+         "8030",
+         1595
+        ],
+        [
+         "010",
+         1570
+        ],
+        [
+         "329",
+         1385
+        ],
+        [
+         "950",
+         1243
+        ],
+        [
+         "864",
+         1242
+        ],
+        [
+         "7618",
+         1241
+        ],
+        [
+         "7952",
+         1224
+        ],
+        [
+         "2924",
+         1210
+        ],
+        [
+         "2481",
+         1207
+        ],
+        [
+         "1652",
+         1204
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 477,
+       "recurring_values": [
+        [
+         "MICHAEL RUE",
+         1408
+        ],
+        [
+         "REYNOLDS PLAINS",
+         1242
+        ],
+        [
+         "GONZALES MISSION",
+         1241
+        ],
+        [
+         "KAREN PIKE",
+         1224
+        ],
+        [
+         "BOBBY TRAFFICWAY",
+         1210
+        ],
+        [
+         "MILLS LOCK",
+         1207
+        ],
+        [
+         "JAMES MEWS",
+         1204
+        ],
+        [
+         "JEFFREY COURSE",
+         1196
+        ],
+        [
+         "BECK MOTORWAY",
+         1195
+        ],
+        [
+         "SCOTT ISLAND",
+         1194
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "template": "{n} {text} {n}",
+     "rows": 244217,
+     "share_pct": 48.843,
+     "examples": [
+      "11014 CHAD LAKE APT. 573",
+      "29606 MARTINEZ VIEWS SUITE 653"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 449,
+       "recurring_values": [
+        [
+         "144",
+         1754
+        ],
+        [
+         "622",
+         1624
+        ],
+        [
+         "838",
+         1534
+        ],
+        [
+         "594",
+         1389
+        ],
+        [
+         "11014",
+         1261
+        ],
+        [
+         "29606",
+         1222
+        ],
+        [
+         "5395",
+         1214
+        ],
+        [
+         "43039",
+         1211
+        ],
+        [
+         "2870",
+         1210
+        ],
+        [
+         "0069",
+         1207
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 460,
+       "recurring_values": [
+        [
+         "CHAD LAKE APT.",
+         1261
+        ],
+        [
+         "MARTINEZ VIEWS SUITE",
+         1222
+        ],
+        [
+         "COLON BURGS SUITE",
+         1214
+        ],
+        [
+         "BERRY LIGHTS APT.",
+         1212
+        ],
+        [
+         "RILEY GREENS SUITE",
+         1211
+        ],
+        [
+         "BEAN TERRACE APT.",
+         1210
+        ],
+        [
+         "ROBIN BROOKS APT.",
+         1207
+        ],
+        [
+         "ROBERTSON PARKWAYS SUITE",
+         1201
+        ],
+        [
+         "YOUNG TRACK SUITE",
+         1198
+        ],
+        [
+         "WALKER DALE SUITE",
+         1198
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 369,
+       "recurring_values": [
+        [
+         "080",
+         3215
+        ],
+        [
+         "651",
+         2050
+        ],
+        [
+         "653",
+         2045
+        ],
+        [
+         "504",
+         1999
+        ],
+        [
+         "179",
+         1968
+        ],
+        [
+         "132",
+         1804
+        ],
+        [
+         "072",
+         1792
+        ],
+        [
+         "951",
+         1751
+        ],
+        [
+         "543",
+         1745
+        ],
+        [
+         "952",
+         1742
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "column": "merchant",
+   "rows": 500000,
+   "distinct_values": 680,
+   "templates_learned": 3,
+   "templates_applied": 3,
+   "rows_matched": 500000,
+   "rows_unmatched": 0,
+   "coverage_pct": 100.0,
+   "learned_from_rows": 500000,
+   "parties_found": 520,
+   "rows_with_party": 500000,
+   "templates": [
+    {
+     "id": 1,
+     "template": "FRAUD_{text}",
+     "rows": 173669,
+     "share_pct": 34.734,
+     "examples": [
+      "FRAUD_KILBACK LLC",
+      "FRAUD_CORMIER LLC"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 235,
+       "recurring_values": [
+        [
+         "KILBACK LLC",
+         1688
+        ],
+        [
+         "CORMIER LLC",
+         1449
+        ],
+        [
+         "SCHUMM PLC",
+         1369
+        ],
+        [
+         "BOYER PLC",
+         1329
+        ],
+        [
+         "DICKINSON LTD",
+         1300
+        ],
+        [
+         "KUHN LLC",
+         1283
+        ],
+        [
+         "BERGE LLC",
+         1078
+        ],
+        [
+         "RODRIGUEZ GROUP",
+         1069
+        ],
+        [
+         "BREKKE AND SONS",
+         1052
+        ],
+        [
+         "KUVALIS LTD",
+         1046
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "template": "FRAUD_{text}-{text}",
+     "rows": 171461,
+     "share_pct": 34.292,
+     "examples": [
+      "FRAUD_BARTOLETTI-WUNSCH",
+      "FRAUD_HUELS-HAHN"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 178,
+       "recurring_values": [
+        [
+         "ERDMAN",
+         3089
+        ],
+        [
+         "PACOCHA",
+         2797
+        ],
+        [
+         "FRIESEN",
+         2742
+        ],
+        [
+         "PADBERG",
+         2570
+        ],
+        [
+         "BINS",
+         2419
+        ],
+        [
+         "KUTCH",
+         2230
+        ],
+        [
+         "HUELS",
+         2074
+        ],
+        [
+         "CORWIN",
+         1964
+        ],
+        [
+         "KOEPP",
+         1883
+        ],
+        [
+         "BERGE",
+         1881
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 189,
+       "recurring_values": [
+        [
+         "WEIMANN",
+         3060
+        ],
+        [
+         "CRUICKSHANK",
+         2652
+        ],
+        [
+         "WITTING",
+         2415
+        ],
+        [
+         "LEMKE",
+         2361
+        ],
+        [
+         "MORAR",
+         2299
+        ],
+        [
+         "ROGAHN",
+         2137
+        ],
+        [
+         "KERTZMANN",
+         2014
+        ],
+        [
+         "BOEHM",
+         1926
+        ],
+        [
+         "KILBACK",
+         1911
+        ],
+        [
+         "ULLRICH",
+         1891
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "template": "FRAUD_{text}, {text}",
+     "rows": 154870,
+     "share_pct": 30.974,
+     "examples": [
+      "FRAUD_OLSON, BECKER AND KOCH",
+      "FRAUD_STROMAN, HUDSON AND ERDMAN"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 170,
+       "recurring_values": [
+        [
+         "SCHAEFER",
+         2694
+        ],
+        [
+         "STREICH",
+         2644
+        ],
+        [
+         "BAUMBACH",
+         2533
+        ],
+        [
+         "BAHRINGER",
+         2485
+        ],
+        [
+         "REICHERT",
+         2230
+        ],
+        [
+         "RAYNOR",
+         1967
+        ],
+        [
+         "SWANIAWSKI",
+         1914
+        ],
+        [
+         "GREENHOLT",
+         1766
+        ],
+        [
+         "KUTCH",
+         1736
+        ],
+        [
+         "MOSCISKI",
+         1733
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 215,
+       "recurring_values": [
+        [
+         "BECKER AND KOCH",
+         1104
+        ],
+        [
+         "HUDSON AND ERDMAN",
+         1079
+        ],
+        [
+         "BOGAN AND RODRIGUEZ",
+         1041
+        ],
+        [
+         "WEST AND RUNTE",
+         1037
+        ],
+        [
+         "DICKINSON AND LABADIE",
+         1035
+        ],
+        [
+         "HAUCK AND FRIESEN",
+         1030
+        ],
+        [
+         "REICHERT AND FRITSCH",
+         1026
+        ],
+        [
+         "HERMISTON AND FARRELL",
+         1026
+        ],
+        [
+         "JACOBI AND GLEASON",
+         1019
+        ],
+        [
+         "HANSEN AND VEUM",
+         1019
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "column": "job",
+   "rows": 500000,
+   "distinct_values": 484,
+   "templates_learned": 134,
+   "templates_applied": 125,
+   "rows_matched": 500000,
+   "rows_unmatched": 0,
+   "coverage_pct": 100.0,
+   "learned_from_rows": 500000,
+   "parties_found": 359,
+   "rows_with_party": 359094,
+   "templates": [
+    {
+     "id": 1,
+     "template": "{text}",
+     "rows": 348887,
+     "share_pct": 69.777,
+     "examples": [
+      "EXHIBITION DESIGNER",
+      "NAVAL ARCHITECT"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 331,
+       "recurring_values": [
+        [
+         "EXHIBITION DESIGNER",
+         3585
+        ],
+        [
+         "NAVAL ARCHITECT",
+         3366
+        ],
+        [
+         "MATERIALS ENGINEER",
+         3158
+        ],
+        [
+         "SYSTEMS DEVELOPER",
+         3077
+        ],
+        [
+         "IT TRAINER",
+         2992
+        ],
+        [
+         "ENVIRONMENTAL CONSULTANT",
+         2933
+        ],
+        [
+         "FINANCIAL ADVISER",
+         2902
+        ],
+        [
+         "CHIEF EXECUTIVE OFFICER",
+         2780
+        ],
+        [
+         "CHARTERED PUBLIC FINANCE ACCOUNTANT",
+         2728
+        ],
+        [
+         "PARAMEDIC",
+         2623
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "template": "{text}, {text}",
+     "rows": 4284,
+     "share_pct": 0.857,
+     "examples": [
+      "PROGRAMMER, APPLICATIONS",
+      "NURSE, MENTAL HEALTH"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 12,
+       "recurring_values": [
+        [
+         "PROGRAMMER",
+         391
+        ],
+        [
+         "NURSE",
+         385
+        ],
+        [
+         "PRESENTER",
+         371
+        ],
+        [
+         "CHEMIST",
+         365
+        ],
+        [
+         "PRODUCTION ASSISTANT",
+         212
+        ],
+        [
+         "GENETICIST",
+         211
+        ],
+        [
+         "CONSERVATOR",
+         208
+        ],
+        [
+         "MERCHANDISER",
+         208
+        ],
+        [
+         "SOLICITOR",
+         207
+        ],
+        [
+         "RESTAURANT MANAGER",
+         201
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 11,
+       "recurring_values": [
+        [
+         "APPLICATIONS",
+         391
+        ],
+        [
+         "RETAIL",
+         387
+        ],
+        [
+         "MENTAL HEALTH",
+         385
+        ],
+        [
+         "BROADCASTING",
+         371
+        ],
+        [
+         "ANALYTICAL",
+         365
+        ],
+        [
+         "TELEVISION",
+         212
+        ],
+        [
+         "MOLECULAR",
+         211
+        ],
+        [
+         "FURNITURE",
+         208
+        ],
+        [
+         "SCOTLAND",
+         207
+        ],
+        [
+         "FAST FOOD",
+         201
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "template": "FILM/VIDEO EDITOR",
+     "rows": 3740,
+     "share_pct": 0.748,
+     "examples": [
+      "FILM/VIDEO EDITOR"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 3,
+     "template": "SURVEYOR, LAND/GEOMATICS",
+     "rows": 3340,
+     "share_pct": 0.668,
+     "examples": [
+      "SURVEYOR, LAND/GEOMATICS"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 4,
+     "template": "DESIGNER, CERAMICS/POTTERY",
+     "rows": 3170,
+     "share_pct": 0.634,
+     "examples": [
+      "DESIGNER, CERAMICS/POTTERY"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 6,
+     "template": "COPYWRITER, ADVERTISING",
+     "rows": 2791,
+     "share_pct": 0.558,
+     "examples": [
+      "COPYWRITER, ADVERTISING"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 7,
+     "template": "SCIENTIST, AUDIOLOGICAL",
+     "rows": 2731,
+     "share_pct": 0.546,
+     "examples": [
+      "SCIENTIST, AUDIOLOGICAL"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 8,
+     "template": "HISTORIC BUILDINGS INSPECTOR/CONSERVATION OFFICER",
+     "rows": 2443,
+     "share_pct": 0.489,
+     "examples": [
+      "HISTORIC BUILDINGS INSPECTOR/CONSERVATION OFFICER"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 9,
+     "template": "SCIENTIST, RESEARCH (MATHS)",
+     "rows": 2329,
+     "share_pct": 0.466,
+     "examples": [
+      "SCIENTIST, RESEARCH (MATHS)"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 10,
+     "template": "LIBRARIAN, PUBLIC",
+     "rows": 2326,
+     "share_pct": 0.465,
+     "examples": [
+      "LIBRARIAN, PUBLIC"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 11,
+     "template": "CLOTHING/TEXTILE TECHNOLOGIST",
+     "rows": 2300,
+     "share_pct": 0.46,
+     "examples": [
+      "CLOTHING/TEXTILE TECHNOLOGIST"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 12,
+     "template": "ENGINEER, AUTOMOTIVE",
+     "rows": 2206,
+     "share_pct": 0.441,
+     "examples": [
+      "ENGINEER, AUTOMOTIVE"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 13,
+     "template": "CLAIMS INSPECTOR/ASSESSOR",
+     "rows": 2198,
+     "share_pct": 0.44,
+     "examples": [
+      "CLAIMS INSPECTOR/ASSESSOR"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 14,
+     "template": "LAND/GEOMATICS SURVEYOR",
+     "rows": 2155,
+     "share_pct": 0.431,
+     "examples": [
+      "LAND/GEOMATICS SURVEYOR"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 15,
+     "template": "PSYCHOLOGIST, FORENSIC",
+     "rows": 2110,
+     "share_pct": 0.422,
+     "examples": [
+      "PSYCHOLOGIST, FORENSIC"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 16,
+     "template": "SALES PROFESSIONAL, IT",
+     "rows": 2074,
+     "share_pct": 0.415,
+     "examples": [
+      "SALES PROFESSIONAL, IT"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 17,
+     "template": "PSYCHOTHERAPIST, CHILD",
+     "rows": 2055,
+     "share_pct": 0.411,
+     "examples": [
+      "PSYCHOTHERAPIST, CHILD"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 18,
+     "template": "RESEARCH SCIENTIST (PHYSICAL SCIENCES)",
+     "rows": 2037,
+     "share_pct": 0.407,
+     "examples": [
+      "RESEARCH SCIENTIST (PHYSICAL SCIENCES)"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 19,
+     "template": "SCIENTIST, MARINE",
+     "rows": 2015,
+     "share_pct": 0.403,
+     "examples": [
+      "SCIENTIST, MARINE"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 20,
+     "template": "ENGINEER, BIOMEDICAL",
+     "rows": 1984,
+     "share_pct": 0.397,
+     "examples": [
+      "ENGINEER, BIOMEDICAL"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 21,
+     "template": "LIBRARIAN, ACADEMIC",
+     "rows": 1959,
+     "share_pct": 0.392,
+     "examples": [
+      "LIBRARIAN, ACADEMIC"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 22,
+     "template": "THERAPIST, OCCUPATIONAL",
+     "rows": 1780,
+     "share_pct": 0.356,
+     "examples": [
+      "THERAPIST, OCCUPATIONAL"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 23,
+     "template": "ENGINEER, PRODUCTION",
+     "rows": 1776,
+     "share_pct": 0.355,
+     "examples": [
+      "ENGINEER, PRODUCTION"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 24,
+     "template": "TEACHER, SPECIAL EDUCATIONAL NEEDS",
+     "rows": 1772,
+     "share_pct": 0.354,
+     "examples": [
+      "TEACHER, SPECIAL EDUCATIONAL NEEDS"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 25,
+     "template": "SURVEYOR, MINERALS",
+     "rows": 1756,
+     "share_pct": 0.351,
+     "examples": [
+      "SURVEYOR, MINERALS"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 26,
+     "template": "ENGINEER, CONTROL AND INSTRUMENTATION",
+     "rows": 1741,
+     "share_pct": 0.348,
+     "examples": [
+      "ENGINEER, CONTROL AND INSTRUMENTATION"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 27,
+     "template": "BUYER, INDUSTRIAL",
+     "rows": 1607,
+     "share_pct": 0.321,
+     "examples": [
+      "BUYER, INDUSTRIAL"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 28,
+     "template": "EXHIBITIONS OFFICER, MUSEUM/GALLERY",
+     "rows": 1603,
+     "share_pct": 0.321,
+     "examples": [
+      "EXHIBITIONS OFFICER, MUSEUM/GALLERY"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 29,
+     "template": "{text}, RADIO",
+     "rows": 1603,
+     "share_pct": 0.321,
+     "examples": [
+      "PRODUCER, RADIO",
+      "PRODUCTION ASSISTANT, RADIO"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 2,
+       "recurring_values": [
+        [
+         "PRODUCER",
+         1209
+        ],
+        [
+         "PRODUCTION ASSISTANT",
+         394
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "template": "PROGRAMME RESEARCHER, BROADCASTING/FILM/VIDEO",
+     "rows": 1593,
+     "share_pct": 0.319,
+     "examples": [
+      "PROGRAMME RESEARCHER, BROADCASTING/FILM/VIDEO"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 31,
+     "template": "SENIOR TAX PROFESSIONAL/TAX INSPECTOR",
+     "rows": 1579,
+     "share_pct": 0.316,
+     "examples": [
+      "SENIOR TAX PROFESSIONAL/TAX INSPECTOR"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 32,
+     "template": "TELEVISION/FILM/VIDEO PRODUCER",
+     "rows": 1574,
+     "share_pct": 0.315,
+     "examples": [
+      "TELEVISION/FILM/VIDEO PRODUCER"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 33,
+     "template": "PILOT, AIRLINE",
+     "rows": 1563,
+     "share_pct": 0.313,
+     "examples": [
+      "PILOT, AIRLINE"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 34,
+     "template": "RADIOGRAPHER, THERAPEUTIC",
+     "rows": 1557,
+     "share_pct": 0.311,
+     "examples": [
+      "RADIOGRAPHER, THERAPEUTIC"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 35,
+     "template": "SCIENTIST, BIOMEDICAL",
+     "rows": 1547,
+     "share_pct": 0.309,
+     "examples": [
+      "SCIENTIST, BIOMEDICAL"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 36,
+     "template": "DEVELOPMENT WORKER, COMMUNITY",
+     "rows": 1533,
+     "share_pct": 0.307,
+     "examples": [
+      "DEVELOPMENT WORKER, COMMUNITY"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 37,
+     "template": "DESIGNER, INDUSTRIAL/PRODUCT",
+     "rows": 1529,
+     "share_pct": 0.306,
+     "examples": [
+      "DESIGNER, INDUSTRIAL/PRODUCT"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 38,
+     "template": "EDITOR, COMMISSIONING",
+     "rows": 1434,
+     "share_pct": 0.287,
+     "examples": [
+      "EDITOR, COMMISSIONING"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 39,
+     "template": "ENGINEER, MINING",
+     "rows": 1408,
+     "share_pct": 0.282,
+     "examples": [
+      "ENGINEER, MINING"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 40,
+     "template": "{text}, HOSPITAL",
+     "rows": 1401,
+     "share_pct": 0.28,
+     "examples": [
+      "DOCTOR, HOSPITAL",
+      "PHARMACIST, HOSPITAL"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 2,
+       "recurring_values": [
+        [
+         "DOCTOR",
+         990
+        ],
+        [
+         "PHARMACIST",
+         411
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ledger": null,
+ "classes": [
+  {
+   "entity": "merchant",
+   "source": "column",
+   "entities": 693,
+   "entities_capped": false,
+   "classes_found": 6,
+   "iterations": [
+    {
+     "iteration": 0,
+     "uses": "behaviour only",
+     "classes": 6,
+     "changed": null,
+     "silhouette": 0.418,
+     "classes_found_among_misfits": 0
+    }
+   ],
+   "converged": true,
+   "classes": [
+    {
+     "class": 1,
+     "name": "low night share (00-06), rarely 1",
+     "entities": 345,
+     "rows": 258252,
+     "traits": [
+      {
+       "trait": "night share (00-06)",
+       "class": "6%",
+       "everyone": "20%",
+       "strength": 0.68
+      },
+      {
+       "trait": "share is_fraud = 1",
+       "class": "0%",
+       "everyone": "1%",
+       "strength": 0.6
+      },
+      {
+       "trait": "share is_fraud = 0",
+       "class": "100%",
+       "everyone": "99%",
+       "strength": 0.6
+      }
+     ],
+     "examples": [
+      "fraud_Dickinson Ltd",
+      "fraud_White and Sons",
+      "fraud_O'Connell, Botsford and Hand",
+      "fraud_Champlin-Casper",
+      "fraud_Jakubowski Inc"
+     ]
+    },
+    {
+     "class": 2,
+     "name": "rarely 1, rarely 0",
+     "entities": 148,
+     "rows": 108706,
+     "traits": [
+      {
+       "trait": "share is_fraud = 1",
+       "class": "1%",
+       "everyone": "1%",
+       "strength": 1.21
+      },
+      {
+       "trait": "share is_fraud = 0",
+       "class": "99%",
+       "everyone": "99%",
+       "strength": 1.21
+      },
+      {
+       "trait": "amount spread (log)",
+       "class": "1.63",
+       "everyone": "1.11",
+       "strength": 1.14
+      },
+      {
+       "trait": "share category = shopping_pos",
+       "class": "34%",
+       "everyone": "7%",
+       "strength": 1.03
+      }
+     ],
+     "examples": [
+      "fraud_Cormier LLC",
+      "fraud_Schumm PLC",
+      "fraud_Boyer PLC",
+      "fraud_Kuhn LLC",
+      "fraud_Quitzon, Green and Bashirian"
+     ]
+    },
+    {
+     "class": 3,
+     "name": "low active days, low rows",
+     "entities": 51,
+     "rows": 17949,
+     "traits": [
+      {
+       "trait": "active days",
+       "class": "median 166",
+       "everyone": "median 204",
+       "strength": 1.86
+      },
+      {
+       "trait": "rows",
+       "class": "median 351",
+       "everyone": "median 721",
+       "strength": 1.84
+      },
+      {
+       "trait": "night share (00-06)",
+       "class": "50%",
+       "everyone": "20%",
+       "strength": 1.53
+      },
+      {
+       "trait": "amount spread (log)",
+       "class": "0.48",
+       "everyone": "1.11",
+       "strength": 1.39
+      }
+     ],
+     "examples": [
+      "fraud_Kerluke, Considine and Macejkovic",
+      "fraud_Murray Ltd",
+      "fraud_Roob LLC",
+      "fraud_Bernier, Streich and Jewess",
+      "fraud_Ferry, Reichel and DuBuque"
+     ]
+    },
+    {
+     "class": 4,
+     "name": "mostly gas_transport, low amount spread (log)",
+     "entities": 50,
+     "rows": 50989,
+     "traits": [
+      {
+       "trait": "share category = gas_transport",
+       "class": "100%",
+       "everyone": "7%",
+       "strength": 3.59
+      },
+      {
+       "trait": "amount spread (log)",
+       "class": "0.27",
+       "everyone": "1.11",
+       "strength": 1.86
+      },
+      {
+       "trait": "night share (00-06)",
+       "class": "50%",
+       "everyone": "20%",
+       "strength": 1.54
+      },
+      {
+       "trait": "typical amount (log)",
+       "class": "median 61.27",
+       "everyone": "median 32.52",
+       "strength": 1.2
+      }
+     ],
+     "examples": [
+      "fraud_Olson, Becker and Koch",
+      "fraud_Bartoletti-Wunsch",
+      "fraud_Stroman, Hudson and Erdman",
+      "fraud_Berge LLC",
+      "fraud_Huels-Hahn"
+     ]
+    },
+    {
+     "class": 5,
+     "name": "mostly grocery_pos, high typical amount (log)",
+     "entities": 50,
+     "rows": 48845,
+     "traits": [
+      {
+       "trait": "share category = grocery_pos",
+       "class": "99%",
+       "everyone": "7%",
+       "strength": 3.58
+      },
+      {
+       "trait": "typical amount (log)",
+       "class": "median 105.85",
+       "everyone": "median 32.52",
+       "strength": 2.13
+      },
+      {
+       "trait": "night share (00-06)",
+       "class": "49%",
+       "everyone": "20%",
+       "strength": 1.48
+      },
+      {
+       "trait": "amount spread (log)",
+       "class": "0.46",
+       "everyone": "1.11",
+       "strength": 1.44
+      }
+     ],
+     "examples": [
+      "fraud_Kilback LLC",
+      "fraud_Lockman, West and Runte",
+      "fraud_Pacocha-O'Reilly",
+      "fraud_Hackett-Lueilwitz",
+      "fraud_Murray-Smitham"
+     ]
+    },
+    {
+     "class": 6,
+     "name": "low active days, low rows",
+     "entities": 49,
+     "rows": 15259,
+     "traits": [
+      {
+       "trait": "active days",
+       "class": "median 158",
+       "everyone": "median 204",
+       "strength": 2.55
+      },
+      {
+       "trait": "rows",
+       "class": "median 311",
+       "everyone": "median 721",
+       "strength": 2.18
+      },
+      {
+       "trait": "typical amount (log)",
+       "class": "median 10.45",
+       "everyone": "median 32.52",
+       "strength": 1.78
+      },
+      {
+       "trait": "share gender = M",
+       "class": "51%",
+       "everyone": "45%",
+       "strength": 1.48
+      }
+     ],
+     "examples": [
+      "fraud_Corwin-Romaguera",
+      "fraud_Hartmann, Rowe and Hermann",
+      "fraud_Romaguera and Sons",
+      "fraud_Bednar Inc",
+      "fraud_Kris-Kertzmann"
+     ]
+    }
+   ],
+   "entities_fitting_no_class": 1,
+   "outliers": [
+    {
+     "entity": "fraud_Kilback LLC",
+     "rows": 1688,
+     "nearest_class": 5,
+     "distance": 5.89,
+     "why": [
+      {
+       "trait": "distinct category values",
+       "value": "median 2"
+      },
+      {
+       "trait": "rows",
+       "value": "median 1,688"
+      },
+      {
+       "trait": "share category = grocery_pos",
+       "value": "56%"
+      }
+     ]
+    }
+   ],
+   "features": [
+    "rows",
+    "active days",
+    "days between first and last row",
+    "weekend share",
+    "night share (00-06)",
+    "typical amount (log)",
+    "amount spread (log)",
+    "round-amount share",
+    "share category = gas_transport",
+    "share category = grocery_pos",
+    "share category = home",
+    "share category = shopping_pos",
+    "share category = kids_pets",
+    "share category = shopping_net",
+    "distinct category values",
+    "share gender = F",
+    "share gender = M",
+    "distinct gender values",
+    "share is_fraud = 0",
+    "share is_fraud = 1",
+    "distinct is_fraud values"
+   ]
+  }
+ ],
+ "unusual_rows": [
+  {
+   "kind_column": "category",
+   "rows": 2364,
+   "by_kind": [
+    {
+     "kind": "travel",
+     "rows": 2142
+    },
+    {
+     "kind": "gas_transport",
+     "rows": 205
+    },
+    {
+     "kind": "grocery_net",
+     "rows": 17
+    }
+   ],
+   "top": [
+    {
+     "kind": "travel",
+     "ent": "fraud_Hackett Group",
+     "at_time": "2019-06-14 20:15:38",
+     "amount": 25086.94,
+     "z": 15.27
+    },
+    {
+     "kind": "travel",
+     "ent": "fraud_Tillman LLC",
+     "at_time": "2019-04-07 15:32:23",
+     "amount": 17897.24,
+     "z": 14.63
+    },
+    {
+     "kind": "travel",
+     "ent": "fraud_Larson, Quitzon and Spencer",
+     "at_time": "2019-03-22 13:17:34",
+     "amount": 15034.18,
+     "z": 14.31
+    },
+    {
+     "kind": "travel",
+     "ent": "fraud_Ankunding-Carroll",
+     "at_time": "2019-03-28 16:53:47",
+     "amount": 14630.68,
+     "z": 14.26
+    },
+    {
+     "kind": "travel",
+     "ent": "fraud_Kunze, Larkin and Mayert",
+     "at_time": "2019-07-27 23:29:50",
+     "amount": 14467.64,
+     "z": 14.24
+    },
+    {
+     "kind": "travel",
+     "ent": "fraud_Ritchie, Oberbrunner and Cremin",
+     "at_time": "2019-07-06 13:42:49",
+     "amount": 14407.25,
+     "z": 14.23
+    },
+    {
+     "kind": "travel",
+     "ent": "fraud_Lynch-Mohr",
+     "at_time": "2019-06-01 13:59:46",
+     "amount": 13536.84,
+     "z": 14.11
+    },
+    {
+     "kind": "travel",
+     "ent": "fraud_Champlin, Rolfson and Connelly",
+     "at_time": "2019-02-04 21:22:30",
+     "amount": 12788.07,
+     "z": 14.0
+    },
+    {
+     "kind": "travel",
+     "ent": "fraud_Schroeder, Wolff and Hermiston",
+     "at_time": "2019-01-11 16:37:15",
+     "amount": 11872.21,
+     "z": 13.87
+    },
+    {
+     "kind": "travel",
+     "ent": "fraud_Champlin, Rolfson and Connelly",
+     "at_time": "2019-03-02 15:36:36",
+     "amount": 11629.34,
+     "z": 13.83
+    },
+    {
+     "kind": "travel",
+     "ent": "fraud_Champlin, Rolfson and Connelly",
+     "at_time": "2019-06-22 17:34:11",
+     "amount": 11371.95,
+     "z": 13.78
+    },
+    {
+     "kind": "travel",
+     "ent": "fraud_Eichmann, Hayes and Treutel",
+     "at_time": "2019-07-17 16:21:33",
+     "amount": 10926.44,
+     "z": 13.71
+    },
+    {
+     "kind": "travel",
+     "ent": "fraud_Ritchie, Bradtke and Stiedemann",
+     "at_time": "2019-01-22 15:24:15",
+     "amount": 10776.59,
+     "z": 13.68
+    },
+    {
+     "kind": "travel",
+     "ent": "fraud_Reichel, Bradtke and Blanda",
+     "at_time": "2019-04-27 13:27:50",
+     "amount": 10525.07,
+     "z": 13.64
+    },
+    {
+     "kind": "travel",
+     "ent": "fraud_Tillman LLC",
+     "at_time": "2019-03-25 17:38:55",
+     "amount": 10469.09,
+     "z": 13.63
+    }
+   ]
+  }
+ ],
+ "ok": true,
+ "wall_seconds": 5.728905289000011,
+ "peak_memory_mb": 471.73828125
+}

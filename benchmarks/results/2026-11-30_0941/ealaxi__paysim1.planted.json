@@ -1,0 +1,129 @@
+{
+ "operands": [
+  "plant_in_1",
+  "plant_in_2",
+  "plant_in_3"
+ ],
+ "moceg": {
+  "seconds": 3.4281225820000145,
+  "plant_sum": {
+   "found": [
+    "plant_sum = plant_in_1 + plant_in_2"
+   ],
+   "expected_patterns": 1,
+   "found_patterns": 1,
+   "formula_found": true,
+   "all_patterns_found": true,
+   "depends_on": null,
+   "expected_depends_on": null,
+   "errors": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "flagged": 9951,
+    "true": 9951
+   }
+  },
+  "plant_rate": {
+   "found": [
+    "plant_rate = 0.1 \u00d7 plant_in_1",
+    "plant_rate = 0.2 \u00d7 plant_in_1",
+    "plant_rate = 0.05 \u00d7 plant_in_1",
+    "plant_rate = 0.25 \u00d7 plant_in_1"
+   ],
+   "expected_patterns": 5,
+   "found_patterns": 4,
+   "formula_found": true,
+   "all_patterns_found": false,
+   "depends_on": "type",
+   "expected_depends_on": "type",
+   "errors": {
+    "precision": 0.6080460473945257,
+    "recall": 1.0,
+    "flagged": 16331,
+    "true": 9930
+   }
+  },
+  "plant_two": {
+   "found": [
+    "plant_two = plant_in_1 + plant_in_2",
+    "plant_two = plant_in_1 + plant_in_2 \u2212 plant_in_3"
+   ],
+   "expected_patterns": 2,
+   "found_patterns": 2,
+   "formula_found": true,
+   "all_patterns_found": true,
+   "depends_on": null,
+   "expected_depends_on": null,
+   "errors": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "flagged": 10114,
+    "true": 10114
+   }
+  }
+ },
+ "baselines": {
+  "plant_sum": {
+   "zscore_3": {
+    "precision": 0.010904366386710593,
+    "recall": 0.02361571701336549,
+    "flagged": 21551,
+    "true": 9951
+   },
+   "isolation_forest": {
+    "precision": 0.010901090109010901,
+    "recall": 0.010953672997688674,
+    "flagged": 9999,
+    "true": 9951,
+    "seconds": 6.676309209999999
+   },
+   "gplearn": {
+    "program": "add(X1, X0)",
+    "rows_exact_pct": 98.94,
+    "formula_found": true,
+    "patterns_found": 1,
+    "seconds": 9.87492427799998
+   }
+  },
+  "plant_rate": {
+   "zscore_3": {
+    "precision": 0.01070875889817394,
+    "recall": 0.01742195367573011,
+    "flagged": 16155,
+    "true": 9930
+   },
+   "isolation_forest": {
+    "precision": 0.0098,
+    "recall": 0.00986908358509567,
+    "flagged": 10000,
+    "true": 9930,
+    "seconds": 6.816426509999985
+   }
+  },
+  "plant_two": {
+   "zscore_3": {
+    "precision": 0.010343108748026917,
+    "recall": 0.024619339529365236,
+    "flagged": 24074,
+    "true": 10114
+   },
+   "isolation_forest": {
+    "precision": 0.0112,
+    "recall": 0.01107375914573858,
+    "flagged": 10000,
+    "true": 10114,
+    "seconds": 6.218032962999985
+   },
+   "gplearn": {
+    "program": "sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(add(X1, X0), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X2)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(sub(add(X0, X1), div(X2, X1)), div(X2, X1)), div(X2, X2)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)))), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X2)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1)), div(X2, X1))",
+    "rows_exact_pct": 0.0,
+    "formula_found": false,
+    "patterns_found": 1,
+    "seconds": 35.790475972000024
+   }
+  }
+ },
+ "ok": true,
+ "wall_seconds": 72.60051216699998,
+ "peak_memory_mb": 1176.421875
+}

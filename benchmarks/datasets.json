@@ -1,0 +1,18 @@
+{
+  "_comment": "Kaggle datasets for the benchmark. Add any dataset: slug, optional file name, domain, row cap. Missing or failed downloads are skipped and reported.",
+  "datasets": [
+    {"slug": "kaggle/sf-salaries", "file": "Salaries.csv", "domain": "payroll", "max_rows": 200000},
+    {"slug": "ealaxi/paysim1", "domain": "payments / escrow flows", "max_rows": 1000000},
+    {"slug": "kyanyoga/sample-sales-data", "file": "sales_data_sample.csv", "domain": "sales", "max_rows": 200000},
+    {"slug": "vivek468/superstore-dataset-final", "domain": "retail finance", "max_rows": 200000},
+    {"slug": "carrie1/ecommerce-data", "file": "data.csv", "domain": "e-commerce transactions", "max_rows": 600000},
+    {"slug": "mlg-ulb/creditcardfraud", "file": "creditcard.csv", "domain": "card fraud (PCA features)", "max_rows": 300000},
+    {"slug": "kartik2112/fraud-detection", "file": "fraudTrain.csv", "domain": "card transactions", "max_rows": 500000},
+    {"slug": "crawford/computer-network-traffic", "domain": "network traffic", "max_rows": 1000000},
+    {"slug": "jsrojas/ip-network-traffic-flows-labeled-with-87-apps", "domain": "network flows (IPs, ports)", "max_rows": 500000},
+    {"slug": "sampadab17/network-intrusion-detection", "file": "Train_data.csv", "domain": "network intrusion features", "max_rows": 200000},
+    {"slug": "olistbr/brazilian-ecommerce", "file": "olist_order_payments_dataset.csv", "domain": "payments", "max_rows": 200000},
+    {"slug": "apoorvwatsky/bank-transaction-data", "domain": "bank statements (free-text details, withdrawal/deposit, balance)", "max_rows": 200000},
+    {"slug": "shivamb/netflix-shows", "domain": "catalog text (no formulas expected)", "max_rows": 100000}
+  ]
+}

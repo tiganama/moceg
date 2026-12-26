@@ -1,0 +1,191 @@
+name: Release
+
+# Publishes a Moceg Analytics release from the Actions tab ("Run workflow", give a version such
+# as 0.1.0), or when a version tag is pushed (git tag v0.1.0 && git push origin v0.1.0).
+#
+# Produces, on a GitHub Release:
+#   moceg_analytics-<v>-py3-none-any.whl     Python package (pip install <file>)
+#   moceg_analytics-<v>.tar.gz               source distribution
+#   moceg-<v>-windows-x64.exe                standalone CLI for Windows, no Python needed
+#   moceg-<v>-linux-x86_64, -linux-arm64     standalone CLI for Linux, no Python needed
+#   moceg-<v>-macos-arm64                    standalone CLI for Macs with Apple silicon
+#   moceg-analytics-docker-<v>-<arch>.tar.gz Docker image for machines without registry access
+#   SHA256SUMS                               checksums of all of the above
+# and pushes the Docker image to ghcr.io/<owner>/moceg-analytics:<v> and :latest.
+# It never uploads to PyPI: that is the separate, manual pypi.yml.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version without the v, for example 0.1.0"
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  VERSION: ${{ github.event.inputs.version || github.ref_name }}
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[excel,dev]"
+      - run: python -m pytest -q
+
+  package:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Stamp the version
+        run: |
+          V="${VERSION#v}"; echo "V=$V" >> "$GITHUB_ENV"
+          sed -i "s/^version = .*/version = \"$V\"/" pyproject.toml
+          sed -i "s/^__version__ = .*/__version__ = \"$V\"/" src/moceg/__init__.py
+      - run: pip install build twine && python -m build && twine check --strict dist/*
+      - name: Check the wheel installs and reports its version
+        run: |
+          python -m venv /tmp/v && /tmp/v/bin/pip install dist/*.whl
+          /tmp/v/bin/moceg --version | grep -q "$V"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-python
+          path: dist/*
+          retention-days: 3
+
+  binaries:
+    needs: tests
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            out: windows-x64.exe
+          - os: ubuntu-22.04   # oldest supported Ubuntu, so the binary runs on 22.04+, Debian 12+ and similar
+            out: linux-x86_64
+          - os: ubuntu-22.04-arm
+            out: linux-arm64
+          - os: macos-latest
+            out: macos-arm64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Stamp the version
+        shell: bash
+        run: |
+          V="${VERSION#v}"; echo "V=$V" >> "$GITHUB_ENV"
+          sed -i "s/^version = .*/version = \"$V\"/" pyproject.toml
+          sed -i "s/^__version__ = .*/__version__ = \"$V\"/" src/moceg/__init__.py
+      - run: pip install ".[excel,binary]"
+      - run: pyinstaller packaging/moceg.spec --noconfirm
+      - name: Name and check the binary
+        shell: bash
+        run: |
+          SRC=dist/moceg; [ "$RUNNER_OS" = "Windows" ] && SRC=dist/moceg.exe
+          mkdir out && mv "$SRC" "out/moceg-$V-${{ matrix.out }}"
+          python .github/scripts/sample_invoices.py invoices.csv
+          "out/moceg-$V-${{ matrix.out }}" --version | grep -q "$V"
+          "out/moceg-$V-${{ matrix.out }}" analyze invoices.csv | grep -q "total = subtotal + tax"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.out }}
+          path: out/*
+          retention-days: 3
+
+  docker:
+    needs: tests
+    strategy:
+      matrix:
+        include:
+          - {os: ubuntu-latest, arch: amd64}
+          - {os: ubuntu-24.04-arm, arch: arm64}
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stamp the version
+        run: |
+          V="${VERSION#v}"; echo "V=$V" >> "$GITHUB_ENV"
+          echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/moceg-analytics" >> "$GITHUB_ENV"
+          sed -i "s/^version = .*/version = \"$V\"/" pyproject.toml
+          sed -i "s/^__version__ = .*/__version__ = \"$V\"/" src/moceg/__init__.py
+      - name: Build the image
+        run: |
+          docker build --provenance=false \
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
+            --label "org.opencontainers.image.version=$V" \
+            --label "org.opencontainers.image.title=Moceg Analytics" \
+            -t "$IMAGE:$V-${{ matrix.arch }}" .
+      - name: Check the image runs offline
+        run: |
+          mkdir -p work && python3 .github/scripts/sample_invoices.py work/invoices.csv
+          docker run --rm "$IMAGE:$V-${{ matrix.arch }}" --version | grep -q "$V"
+          docker run --rm --network=none -v "$PWD/work:/data:ro" "$IMAGE:$V-${{ matrix.arch }}" analyze /data/invoices.csv > out.txt
+          grep -q "total = subtotal + tax" out.txt
+      - name: Push this architecture to GitHub Container Registry
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:$V-${{ matrix.arch }}"
+      - name: Save the image for offline machines
+        run: |
+          docker tag "$IMAGE:$V-${{ matrix.arch }}" "$IMAGE:$V"
+          docker save "$IMAGE:$V" | gzip > "moceg-analytics-docker-$V-${{ matrix.arch }}.tar.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-docker-${{ matrix.arch }}
+          path: moceg-analytics-docker-*.tar.gz
+          retention-days: 3
+
+  publish:
+    needs: [package, binaries, docker]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+      id-token: write       # signed build provenance (public repositories only)
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          path: out
+          merge-multiple: true
+      - name: Join both architectures under one image tag
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          V="${VERSION#v}"; echo "V=$V" >> "$GITHUB_ENV"
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/moceg-analytics"
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker buildx imagetools create -t "$IMAGE:$V" -t "$IMAGE:latest" "$IMAGE:$V-amd64" "$IMAGE:$V-arm64"
+      - name: Write the release notes and checksums
+        run: |
+          sed -e "s/{{VERSION}}/$V/g" -e "s#{{IMAGE}}#ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/moceg-analytics#g" \
+            -e "s#{{REPO}}#${GITHUB_REPOSITORY}#g" packaging/RELEASE_NOTES.md > notes.md
+          (cd out && sha256sum * > SHA256SUMS && cat SHA256SUMS)
+      - uses: actions/attest-build-provenance@v3
+        if: ${{ !github.event.repository.private }}
+        with:
+          subject-path: out/*
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$V" out/* --title "Moceg Analytics $V" --notes-file notes.md --target "$GITHUB_SHA"

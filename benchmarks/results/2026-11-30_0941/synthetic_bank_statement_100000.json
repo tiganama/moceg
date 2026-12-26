@@ -1,0 +1,18 @@
+{
+ "seconds": 2.9248231960000055,
+ "generate_seconds": 3.63963479100002,
+ "rows": 100000,
+ "summary": "bank_statement_100000: 100,000 rows, 5 columns\nColumn roles: datetime: Tanggal; text: Keterangan; measure: Debit, Kredit, Saldo\nText Keterangan: 8 templates cover 100.0% of rows, 116 parties found in the text\n    32.73%  TRSF E-BANKING CR | {n:10} {text} | REF{code}\n    20.36%  BUNGA REKENING {n:6}\n    18.48%  TRSF E-BANKING DB | {n:10} {text} | REF{code}\n     7.68%  VA PAYMENT 8808{n:8} | {text}\n     7.60%  TRSF E-BANKING DB | {n:10} PT MAJU JAYA {n} | REF{code}\n     7.12%  BIAYA ADM PLATFORM | PT FINTEK NUSANTARA\n     3.16%  VA PAYMENT 8808{n:8} | PT MAJU JAYA {n}\n     2.86%  KOREKSI TRANSAKSI | REVERSAL\nLedger (Kredit in, Debit out): 65,367 in = 177,678,307,860.18, 34,633 out = 130,814,435,000.00, net 46,863,872,860.18\n   Running balance Saldo = previous Saldo + movement: 99.996% consistent, 4 breaks (2 mistyped balance rows, 0 jumps)\n   Parties: 116 (48 only pay in, 20 only receive, 48 both)\n   Pairing: 28,183 of 65,367 inflows left again as the same amount, median hold 1.208 days, 1,426 went back to the same source\nClasses of parties in Keterangan: 3 learned from 116 entities (1 refinement passes using who they deal with, classes per pass 3 \u2192 3); 0 fit no class\n   class 1: 48 entities, 32,735 rows: money in only, mostly TRSF E-BANKING CR | {n:10} {text} | REF{code}\n   class 2: 48 entities, 26,163 rows: many template values, mostly TRSF E-BANKING DB | {n:10} {text} | REF{code}\n   class 3: 20 entities, 7,602 rows: money out only, mostly TRSF E-BANKING DB | {n:10} PT MAJU JAYA {n} | REF{code}\nUnusual amounts for their template: 296 rows\nTime (Tanggal): 2026-01-01 00:00:00 to 2031-06-20 00:00:00, 33 missing days, 0 unusual days\nDone in 2.91s",
+ "timings": {
+  "load_s": 0.065,
+  "profile_s": 0.052,
+  "discovery_s": 0.016,
+  "audit_s": 0.0,
+  "classes_s": 0.237,
+  "modules_s": 0.247,
+  "total_s": 2.913
+ },
+ "ok": true,
+ "wall_seconds": 6.679426755000009,
+ "peak_memory_mb": 262.5546875
+}

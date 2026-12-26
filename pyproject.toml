@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# Distribution name on PyPI is moceg-analytics; the import name and the command stay `moceg`.
+name = "moceg-analytics"
+version = "0.3.0"
+description = "Local, deterministic data profiling, formula discovery, audit and anomaly detection. No AI, no internet."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Tiganama" }]
+keywords = ["data profiling", "audit", "forensic accounting", "formula discovery", "anomaly detection", "duckdb"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+  "Topic :: Office/Business :: Financial :: Accounting",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+  "duckdb>=1.4",
+  "numpy>=1.26",
+  "pandas>=2.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/tiganama/moceg"
+Source = "https://github.com/tiganama/moceg"
+Issues = "https://github.com/tiganama/moceg/issues"
+Documentation = "https://github.com/tiganama/moceg/tree/main/docs"
+Changelog = "https://github.com/tiganama/moceg/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+excel = ["openpyxl>=3.1"]
+dev = ["pytest>=8", "build>=1.2"]
+bench = ["scikit-learn>=1.4", "gplearn>=0.4.2", "psutil>=5.9"]
+binary = ["pyinstaller>=6.0", "packaging>=23"]
+
+[project.scripts]
+moceg = "moceg.cli:main"
+moceg-analytics = "moceg.cli:main"   # so that `uvx moceg-analytics` and `pipx run moceg-analytics` work
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+moceg = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

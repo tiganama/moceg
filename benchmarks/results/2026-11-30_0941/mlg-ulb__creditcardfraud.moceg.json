@@ -1,0 +1,67 @@
+{
+ "seconds": 3.5494340010000087,
+ "summary": "creditcard: 284,807 rows, 31 columns\nColumn roles: measure: Time, V1, V2, V3, V4, V5 \u2026; flag: Class\nDone in 3.52s",
+ "report": {
+  "dataset": "creditcard",
+  "rows": 284807,
+  "columns": 31,
+  "roles": {
+   "measure": [
+    "Time",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "Amount"
+   ],
+   "flag": [
+    "Class"
+   ]
+  },
+  "formulas": [],
+  "modules_run": [],
+  "timings": {
+   "load_s": 0.759,
+   "profile_s": 0.491,
+   "discovery_s": 2.274,
+   "audit_s": 0.0,
+   "classes_s": 0.0,
+   "modules_s": 0.0,
+   "total_s": 3.525
+  }
+ },
+ "flows": null,
+ "logs": null,
+ "time": null,
+ "text": [],
+ "ledger": null,
+ "classes": [],
+ "unusual_rows": [],
+ "ok": true,
+ "wall_seconds": 3.664035503999969,
+ "peak_memory_mb": 353.5859375
+}

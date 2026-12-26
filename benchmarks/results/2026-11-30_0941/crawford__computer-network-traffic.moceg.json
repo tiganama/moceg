@@ -1,0 +1,1192 @@
+{
+ "seconds": 4.898701899000002,
+ "summary": "cs448b_ipasn: 20,803 rows, 4 columns\nColumn roles: datetime: date; id: l_ipn, r_asn; measure: f\nClasses of hosts: 12 learned from 2,011 entities (2 refinement passes using who they deal with, classes per pass 11 \u2192 12 \u2192 12); 25 fit no class\n   class 1: 466 entities, 595 rows: low counterparties' distinct direction values, low rows\n   class 2: 250 entities, 295 rows: high counterparties' distinct direction values, low counterparties' weekend share\n   class 3: 224 entities, 1,137 rows: high days between first and last row, low counterparties' distinct direction values\n   class 4: 221 entities, 4,110 rows: high active days, high rows\n   class 5: 190 entities, 1,344 rows: high counterparties' distinct direction values, low counterparties' weekend share\n   class 6: 181 entities, 857 rows: low counterparties' amount spread (log), high counterparties' weekend share\n   class 7: 167 entities, 361 rows: high weekend share, low days between first and last row\n   class 8: 111 entities, 10,709 rows: high active days, high rows\n   class 9: 107 entities, 1,125 rows: high amount spread (log), high typical amount (log)\n   class 10: 42 entities, 49 rows: high weekend share, high counterparties' distinct direction values\n   class 11: 42 entities, 143 rows: high round-amount share, high typical amount (log)\n   class 12: 10 entities, 20,881 rows: mostly sends, rarely receives\nLogs (l_ipn \u2192 r_asn): 20,803 events, 10 sources, 2,005 destinations, 2 bursts, 0 scans\nTime (date): 2006-07-01 00:00:00 to 2006-09-30 00:00:00, 0 missing days, 0 unusual days\nDone in 4.89s",
+ "report": {
+  "dataset": "cs448b_ipasn",
+  "rows": 20803,
+  "columns": 4,
+  "roles": {
+   "datetime": [
+    "date"
+   ],
+   "id": [
+    "l_ipn",
+    "r_asn"
+   ],
+   "measure": [
+    "f"
+   ]
+  },
+  "formulas": [],
+  "modules_run": [
+   "classes",
+   "logs",
+   "time"
+  ],
+  "timings": {
+   "load_s": 0.062,
+   "profile_s": 0.024,
+   "discovery_s": 0.001,
+   "audit_s": 0.0,
+   "classes_s": 4.739,
+   "modules_s": 4.747,
+   "total_s": 4.888
+  }
+ },
+ "flows": null,
+ "logs": {
+  "roles": {
+   "source": "l_ipn",
+   "destination": "r_asn",
+   "time": "date",
+   "port": null,
+   "bytes": "f"
+  },
+  "events": 20803,
+  "sources": 10,
+  "destinations": 2005,
+  "first_seen": "2006-07-01 00:00:00",
+  "last_seen": "2006-09-30 00:00:00",
+  "total_volume": 1953698.0,
+  "distinct_pairs": 5303,
+  "top_sources": [
+   {
+    "src": "0",
+    "events": 3980,
+    "volume": 105177.0,
+    "destinations": 935
+   },
+   {
+    "src": "9",
+    "events": 2737,
+    "volume": 108777.0,
+    "destinations": 514
+   },
+   {
+    "src": "2",
+    "events": 2416,
+    "volume": 195713.0,
+    "destinations": 403
+   },
+   {
+    "src": "7",
+    "events": 2233,
+    "volume": 35362.0,
+    "destinations": 466
+   },
+   {
+    "src": "8",
+    "events": 2230,
+    "volume": 120203.0,
+    "destinations": 582
+   },
+   {
+    "src": "1",
+    "events": 2159,
+    "volume": 195691.0,
+    "destinations": 631
+   },
+   {
+    "src": "4",
+    "events": 1308,
+    "volume": 1175417.0,
+    "destinations": 382
+   },
+   {
+    "src": "6",
+    "events": 1305,
+    "volume": 6674.0,
+    "destinations": 496
+   },
+   {
+    "src": "5",
+    "events": 1249,
+    "volume": 5780.0,
+    "destinations": 418
+   },
+   {
+    "src": "3",
+    "events": 1186,
+    "volume": 4904.0,
+    "destinations": 476
+   }
+  ],
+  "top_destinations": [
+   {
+    "dst": "3561",
+    "events": 483,
+    "volume": 8439.0,
+    "sources": 10
+   },
+   {
+    "dst": "4134",
+    "events": 412,
+    "volume": 9022.0,
+    "sources": 9
+   },
+   {
+    "dst": "7132",
+    "events": 367,
+    "volume": 10275.0,
+    "sources": 10
+   },
+   {
+    "dst": "2152",
+    "events": 344,
+    "volume": 13058.0,
+    "sources": 10
+   },
+   {
+    "dst": "15169",
+    "events": 327,
+    "volume": 53571.0,
+    "sources": 10
+   },
+   {
+    "dst": "8070",
+    "events": 302,
+    "volume": 1151.0,
+    "sources": 6
+   },
+   {
+    "dst": "8075",
+    "events": 283,
+    "volume": 1765.0,
+    "sources": 7
+   },
+   {
+    "dst": "4837",
+    "events": 244,
+    "volume": 7271.0,
+    "sources": 9
+   },
+   {
+    "dst": "209",
+    "events": 235,
+    "volume": 2949.0,
+    "sources": 10
+   },
+   {
+    "dst": "4323",
+    "events": 203,
+    "volume": 1078.0,
+    "sources": 10
+   },
+   {
+    "dst": "21844",
+    "events": 202,
+    "volume": 7618.0,
+    "sources": 10
+   },
+   {
+    "dst": "4766",
+    "events": 180,
+    "volume": 19140.0,
+    "sources": 9
+   },
+   {
+    "dst": "7018",
+    "events": 180,
+    "volume": 24652.0,
+    "sources": 10
+   },
+   {
+    "dst": "36856",
+    "events": 177,
+    "volume": 1618.0,
+    "sources": 6
+   },
+   {
+    "dst": "4812",
+    "events": 159,
+    "volume": 966.0,
+    "sources": 7
+   }
+  ],
+  "top_pairs": [
+   {
+    "src": "0",
+    "dst": "13462",
+    "events": 92,
+    "volume": 2744.0
+   },
+   {
+    "src": "0",
+    "dst": "3561",
+    "events": 92,
+    "volume": 2698.0
+   },
+   {
+    "src": "2",
+    "dst": "1312",
+    "events": 92,
+    "volume": 9530.0
+   },
+   {
+    "src": "2",
+    "dst": "3561",
+    "events": 92,
+    "volume": 792.0
+   },
+   {
+    "src": "2",
+    "dst": "7377",
+    "events": 92,
+    "volume": 8991.0
+   },
+   {
+    "src": "7",
+    "dst": "18924",
+    "events": 92,
+    "volume": 4452.0
+   },
+   {
+    "src": "8",
+    "dst": "15169",
+    "events": 92,
+    "volume": 23443.0
+   },
+   {
+    "src": "9",
+    "dst": "8070",
+    "events": 92,
+    "volume": 355.0
+   },
+   {
+    "src": "7",
+    "dst": "8070",
+    "events": 91,
+    "volume": 251.0
+   },
+   {
+    "src": "2",
+    "dst": "7132",
+    "events": 90,
+    "volume": 1034.0
+   },
+   {
+    "src": "7",
+    "dst": "2152",
+    "events": 88,
+    "volume": 1515.0
+   },
+   {
+    "src": "0",
+    "dst": "3671",
+    "events": 83,
+    "volume": 1009.0
+   },
+   {
+    "src": "4",
+    "dst": "31976",
+    "events": 82,
+    "volume": 7107.0
+   },
+   {
+    "src": "7",
+    "dst": "15169",
+    "events": 81,
+    "volume": 4969.0
+   },
+   {
+    "src": "7",
+    "dst": "21844",
+    "events": 81,
+    "volume": 6652.0
+   }
+  ],
+  "bursts": 2,
+  "bursts_top": [
+   {
+    "src": "4",
+    "hour": "2006-09-26 00:00:00",
+    "events": 68,
+    "usual_median": 13.5,
+    "usual_mad": 5.19
+   },
+   {
+    "src": "5",
+    "hour": "2006-07-23 00:00:00",
+    "events": 60,
+    "usual_median": 18.0,
+    "usual_mad": 4.45
+   }
+  ],
+  "scans": 0,
+  "scans_top": [],
+  "scan_sources": [],
+  "new_destinations_top": [
+   {
+    "src": "0",
+    "new_destinations": 187
+   },
+   {
+    "src": "8",
+    "new_destinations": 133
+   },
+   {
+    "src": "2",
+    "new_destinations": 131
+   },
+   {
+    "src": "3",
+    "new_destinations": 106
+   },
+   {
+    "src": "4",
+    "new_destinations": 105
+   },
+   {
+    "src": "6",
+    "new_destinations": 102
+   },
+   {
+    "src": "7",
+    "new_destinations": 89
+   },
+   {
+    "src": "9",
+    "new_destinations": 49
+   },
+   {
+    "src": "5",
+    "new_destinations": 4
+   }
+  ],
+  "activity_by_hour_of_day": [
+   {
+    "hour_of_day": 0,
+    "events": 20803
+   }
+  ]
+ },
+ "time": {
+  "column": "date",
+  "first_day": "2006-07-01 00:00:00",
+  "last_day": "2006-09-30 00:00:00",
+  "active_days": 92,
+  "span_days": 92,
+  "missing_days": 0,
+  "unusual_days": [],
+  "median_rows_per_day": 220.0,
+  "by_weekday": [
+   {
+    "weekday": 1,
+    "n_rows": 3128.0
+   },
+   {
+    "weekday": 2,
+    "n_rows": 3199.0
+   },
+   {
+    "weekday": 3,
+    "n_rows": 3329.0
+   },
+   {
+    "weekday": 4,
+    "n_rows": 3119.0
+   },
+   {
+    "weekday": 5,
+    "n_rows": 2891.0
+   },
+   {
+    "weekday": 6,
+    "n_rows": 2880.0
+   },
+   {
+    "weekday": 7,
+    "n_rows": 2257.0
+   }
+  ]
+ },
+ "text": [],
+ "ledger": null,
+ "classes": [
+  {
+   "entity": "hosts",
+   "source": "logs",
+   "entities": 2011,
+   "entities_capped": false,
+   "classes_found": 12,
+   "iterations": [
+    {
+     "iteration": 0,
+     "uses": "behaviour only",
+     "classes": 11,
+     "changed": null,
+     "silhouette": 0.265,
+     "classes_found_among_misfits": 9
+    },
+    {
+     "iteration": 1,
+     "uses": "behaviour + who they deal with",
+     "classes": 12,
+     "changed": 586,
+     "classes_found_among_misfits": 1
+    },
+    {
+     "iteration": 2,
+     "uses": "behaviour + who they deal with",
+     "classes": 12,
+     "changed": 0,
+     "classes_found_among_misfits": 0
+    }
+   ],
+   "converged": true,
+   "classes": [
+    {
+     "class": 1,
+     "name": "low counterparties' distinct direction values, low rows",
+     "entities": 466,
+     "rows": 595,
+     "traits": [
+      {
+       "trait": "counterparties' distinct direction values",
+       "class": "median 1",
+       "everyone": "median 1",
+       "strength": 0.92
+      },
+      {
+       "trait": "rows",
+       "class": "median 1",
+       "everyone": "median 3",
+       "strength": 0.8
+      },
+      {
+       "trait": "days between first and last row",
+       "class": "median 0",
+       "everyone": "median 10",
+       "strength": 0.76
+      },
+      {
+       "trait": "weekend share",
+       "class": "0%",
+       "everyone": "23%",
+       "strength": 0.7
+      }
+     ],
+     "examples": [
+      "13367",
+      "25786",
+      "30141",
+      "8047",
+      "8113"
+     ]
+    },
+    {
+     "class": 2,
+     "name": "high counterparties' distinct direction values, low counterparties' weekend share",
+     "entities": 250,
+     "rows": 295,
+     "traits": [
+      {
+       "trait": "counterparties' distinct direction values",
+       "class": "median 2",
+       "everyone": "median 1",
+       "strength": 1.65
+      },
+      {
+       "trait": "counterparties' weekend share",
+       "class": "17%",
+       "everyone": "24%",
+       "strength": 1.12
+      },
+      {
+       "trait": "counterparties' round-amount share",
+       "class": "4%",
+       "everyone": "2%",
+       "strength": 1.12
+      },
+      {
+       "trait": "counterparties' typical amount (log)",
+       "class": "median 8.88",
+       "everyone": "median 4.17",
+       "strength": 1.03
+      }
+     ],
+     "examples": [
+      "11563",
+      "21792",
+      "2857",
+      "7912",
+      "10965"
+     ]
+    },
+    {
+     "class": 3,
+     "name": "high days between first and last row, low counterparties' distinct direction values",
+     "entities": 224,
+     "rows": 1137,
+     "traits": [
+      {
+       "trait": "days between first and last row",
+       "class": "median 46",
+       "everyone": "median 10",
+       "strength": 0.76
+      },
+      {
+       "trait": "counterparties' distinct direction values",
+       "class": "median 1",
+       "everyone": "median 1",
+       "strength": 0.68
+      },
+      {
+       "trait": "weekend share",
+       "class": "44%",
+       "everyone": "23%",
+       "strength": 0.67
+      },
+      {
+       "trait": "typical amount (log)",
+       "class": "median 1.25",
+       "everyone": "median 2.00",
+       "strength": 0.56
+      }
+     ],
+     "examples": [
+      "10738",
+      "34320",
+      "5462",
+      "9768",
+      "20258"
+     ]
+    },
+    {
+     "class": 4,
+     "name": "high active days, high rows",
+     "entities": 221,
+     "rows": 4110,
+     "traits": [
+      {
+       "trait": "active days",
+       "class": "median 12",
+       "everyone": "median 2",
+       "strength": 1.17
+      },
+      {
+       "trait": "rows",
+       "class": "median 16",
+       "everyone": "median 3",
+       "strength": 1.12
+      },
+      {
+       "trait": "days between first and last row",
+       "class": "median 74",
+       "everyone": "median 10",
+       "strength": 1.09
+      },
+      {
+       "trait": "distinct counterparties",
+       "class": "median 5",
+       "everyone": "median 1",
+       "strength": 0.88
+      }
+     ],
+     "examples": [
+      "29550",
+      "9121",
+      "18566",
+      "9808",
+      "3595"
+     ]
+    },
+    {
+     "class": 5,
+     "name": "high counterparties' distinct direction values, low counterparties' weekend share",
+     "entities": 190,
+     "rows": 1344,
+     "traits": [
+      {
+       "trait": "counterparties' distinct direction values",
+       "class": "median 2",
+       "everyone": "median 1",
+       "strength": 1.27
+      },
+      {
+       "trait": "counterparties' weekend share",
+       "class": "17%",
+       "everyone": "24%",
+       "strength": 1.11
+      },
+      {
+       "trait": "counterparties' round-amount share",
+       "class": "4%",
+       "everyone": "2%",
+       "strength": 1.09
+      },
+      {
+       "trait": "counterparties' typical amount (log)",
+       "class": "median 7.30",
+       "everyone": "median 4.17",
+       "strength": 0.98
+      }
+     ],
+     "examples": [
+      "22855",
+      "5779",
+      "36088",
+      "10794",
+      "11922"
+     ]
+    },
+    {
+     "class": 6,
+     "name": "low counterparties' amount spread (log), high counterparties' weekend share",
+     "entities": 181,
+     "rows": 857,
+     "traits": [
+      {
+       "trait": "counterparties' amount spread (log)",
+       "class": "1.09",
+       "everyone": "1.26",
+       "strength": 0.71
+      },
+      {
+       "trait": "counterparties' weekend share",
+       "class": "28%",
+       "everyone": "24%",
+       "strength": 0.67
+      },
+      {
+       "trait": "distinct counterparties",
+       "class": "median 4",
+       "everyone": "median 1",
+       "strength": 0.64
+      },
+      {
+       "trait": "counterparties' rows",
+       "class": "median 1,766",
+       "everyone": "median 2,307",
+       "strength": 0.63
+      }
+     ],
+     "examples": [
+      "5408",
+      "31797",
+      "6356",
+      "9271",
+      "15965"
+     ]
+    },
+    {
+     "class": 7,
+     "name": "high weekend share, low days between first and last row",
+     "entities": 167,
+     "rows": 361,
+     "traits": [
+      {
+       "trait": "weekend share",
+       "class": "99%",
+       "everyone": "23%",
+       "strength": 2.37
+      },
+      {
+       "trait": "days between first and last row",
+       "class": "median 0",
+       "everyone": "median 10",
+       "strength": 0.95
+      },
+      {
+       "trait": "active days",
+       "class": "median 1",
+       "everyone": "median 2",
+       "strength": 0.72
+      },
+      {
+       "trait": "counterparties' round-amount share",
+       "class": "2%",
+       "everyone": "2%",
+       "strength": 0.67
+      }
+     ],
+     "examples": [
+      "17465",
+      "9095",
+      "10013",
+      "10421",
+      "12769"
+     ]
+    },
+    {
+     "class": 8,
+     "name": "high active days, high rows",
+     "entities": 111,
+     "rows": 10709,
+     "traits": [
+      {
+       "trait": "active days",
+       "class": "median 50",
+       "everyone": "median 2",
+       "strength": 2.57
+      },
+      {
+       "trait": "rows",
+       "class": "median 77",
+       "everyone": "median 3",
+       "strength": 2.24
+      },
+      {
+       "trait": "distinct counterparties",
+       "class": "median 7",
+       "everyone": "median 1",
+       "strength": 1.25
+      },
+      {
+       "trait": "amount spread (log)",
+       "class": "1.17",
+       "everyone": "0.42",
+       "strength": 1.23
+      }
+     ],
+     "examples": [
+      "3561",
+      "4134",
+      "7132",
+      "2152",
+      "15169"
+     ]
+    },
+    {
+     "class": 9,
+     "name": "high amount spread (log), high typical amount (log)",
+     "entities": 107,
+     "rows": 1125,
+     "traits": [
+      {
+       "trait": "amount spread (log)",
+       "class": "2.20",
+       "everyone": "0.42",
+       "strength": 2.9
+      },
+      {
+       "trait": "typical amount (log)",
+       "class": "median 10.27",
+       "everyone": "median 2.00",
+       "strength": 1.33
+      },
+      {
+       "trait": "distinct counterparties",
+       "class": "median 5",
+       "everyone": "median 1",
+       "strength": 0.84
+      },
+      {
+       "trait": "rows",
+       "class": "median 8",
+       "everyone": "median 3",
+       "strength": 0.58
+      }
+     ],
+     "examples": [
+      "9316",
+      "6517",
+      "24940",
+      "33070",
+      "17557"
+     ]
+    },
+    {
+     "class": 10,
+     "name": "high weekend share, high counterparties' distinct direction values",
+     "entities": 42,
+     "rows": 49,
+     "traits": [
+      {
+       "trait": "weekend share",
+       "class": "97%",
+       "everyone": "23%",
+       "strength": 2.29
+      },
+      {
+       "trait": "counterparties' distinct direction values",
+       "class": "median 2",
+       "everyone": "median 1",
+       "strength": 1.46
+      },
+      {
+       "trait": "typical amount (log)",
+       "class": "median 7.49",
+       "everyone": "median 2.00",
+       "strength": 1.2
+      },
+      {
+       "trait": "days between first and last row",
+       "class": "median 0",
+       "everyone": "median 10",
+       "strength": 0.91
+      }
+     ],
+     "examples": [
+      "1653",
+      "91",
+      "1757",
+      "26447",
+      "8282"
+     ]
+    },
+    {
+     "class": 11,
+     "name": "high round-amount share, high typical amount (log)",
+     "entities": 42,
+     "rows": 143,
+     "traits": [
+      {
+       "trait": "round-amount share",
+       "class": "50%",
+       "everyone": "2%",
+       "strength": 5.59
+      },
+      {
+       "trait": "typical amount (log)",
+       "class": "median 10.46",
+       "everyone": "median 2.00",
+       "strength": 1.36
+      },
+      {
+       "trait": "counterparties' round-amount share",
+       "class": "4%",
+       "everyone": "2%",
+       "strength": 0.97
+      },
+      {
+       "trait": "counterparties' typical amount (log)",
+       "class": "median 7.87",
+       "everyone": "median 4.17",
+       "strength": 0.96
+      }
+     ],
+     "examples": [
+      "6334",
+      "27715",
+      "8473",
+      "2715",
+      "30475"
+     ]
+    },
+    {
+     "class": 12,
+     "name": "mostly sends, rarely receives",
+     "entities": 10,
+     "rows": 20881,
+     "traits": [
+      {
+       "trait": "share direction = sends",
+       "class": "99%",
+       "everyone": "0%",
+       "strength": 14.14
+      },
+      {
+       "trait": "share direction = receives",
+       "class": "1%",
+       "everyone": "100%",
+       "strength": 14.14
+      },
+      {
+       "trait": "share of counterparties in class 12",
+       "class": "1%",
+       "everyone": "100%",
+       "strength": 14.14
+      },
+      {
+       "trait": "counterparties' share direction = sends",
+       "class": "1%",
+       "everyone": "99%",
+       "strength": 14.12
+      }
+     ],
+     "examples": [
+      "0",
+      "9",
+      "2",
+      "8",
+      "7"
+     ]
+    }
+   ],
+   "entities_fitting_no_class": 25,
+   "outliers": [
+    {
+     "entity": "16710",
+     "rows": 1,
+     "nearest_class": 1,
+     "distance": 5.19,
+     "why": [
+      {
+       "trait": "typical amount (log)",
+       "value": "median 152.00"
+      },
+      {
+       "trait": "counterparties' typical amount (log)",
+       "value": "median 6.05"
+      },
+      {
+       "trait": "days between first and last row",
+       "value": "median 0"
+      }
+     ]
+    },
+    {
+     "entity": "10837",
+     "rows": 1,
+     "nearest_class": 1,
+     "distance": 3.67,
+     "why": [
+      {
+       "trait": "typical amount (log)",
+       "value": "median 36.00"
+      },
+      {
+       "trait": "counterparties' typical amount (log)",
+       "value": "median 11.18"
+      },
+      {
+       "trait": "counterparties' amount spread (log)",
+       "value": "1.76"
+      }
+     ]
+    },
+    {
+     "entity": "16912",
+     "rows": 1,
+     "nearest_class": 1,
+     "distance": 3.64,
+     "why": [
+      {
+       "trait": "typical amount (log)",
+       "value": "median 35.00"
+      },
+      {
+       "trait": "counterparties' typical amount (log)",
+       "value": "median 11.18"
+      },
+      {
+       "trait": "counterparties' amount spread (log)",
+       "value": "1.76"
+      }
+     ]
+    },
+    {
+     "entity": "6408",
+     "rows": 1,
+     "nearest_class": 1,
+     "distance": 3.57,
+     "why": [
+      {
+       "trait": "typical amount (log)",
+       "value": "median 39.00"
+      },
+      {
+       "trait": "counterparties' typical amount (log)",
+       "value": "median 6.05"
+      },
+      {
+       "trait": "days between first and last row",
+       "value": "median 0"
+      }
+     ]
+    },
+    {
+     "entity": "1739",
+     "rows": 2,
+     "nearest_class": 1,
+     "distance": 3.47,
+     "why": [
+      {
+       "trait": "typical amount (log)",
+       "value": "median 29.00"
+      },
+      {
+       "trait": "amount spread (log)",
+       "value": "0.57"
+      },
+      {
+       "trait": "counterparties' amount spread (log)",
+       "value": "1.53"
+      }
+     ]
+    },
+    {
+     "entity": "20934",
+     "rows": 4,
+     "nearest_class": 7,
+     "distance": 3.38,
+     "why": [
+      {
+       "trait": "amount spread (log)",
+       "value": "1.44"
+      },
+      {
+       "trait": "typical amount (log)",
+       "value": "median 5.94"
+      },
+      {
+       "trait": "distinct counterparties",
+       "value": "median 4"
+      }
+     ]
+    },
+    {
+     "entity": "13471",
+     "rows": 1,
+     "nearest_class": 1,
+     "distance": 3.21,
+     "why": [
+      {
+       "trait": "typical amount (log)",
+       "value": "median 29.00"
+      },
+      {
+       "trait": "counterparties' typical amount (log)",
+       "value": "median 6.05"
+      },
+      {
+       "trait": "days between first and last row",
+       "value": "median 0"
+      }
+     ]
+    },
+    {
+     "entity": "8166",
+     "rows": 6,
+     "nearest_class": 7,
+     "distance": 3.19,
+     "why": [
+      {
+       "trait": "amount spread (log)",
+       "value": "1.24"
+      },
+      {
+       "trait": "distinct counterparties",
+       "value": "median 6"
+      },
+      {
+       "trait": "rows",
+       "value": "median 6"
+      }
+     ]
+    },
+    {
+     "entity": "36116",
+     "rows": 1,
+     "nearest_class": 1,
+     "distance": 3.16,
+     "why": [
+      {
+       "trait": "typical amount (log)",
+       "value": "median 28.00"
+      },
+      {
+       "trait": "counterparties' typical amount (log)",
+       "value": "median 6.05"
+      },
+      {
+       "trait": "days between first and last row",
+       "value": "median 0"
+      }
+     ]
+    },
+    {
+     "entity": "11509",
+     "rows": 1,
+     "nearest_class": 7,
+     "distance": 3.15,
+     "why": [
+      {
+       "trait": "typical amount (log)",
+       "value": "median 26.00"
+      },
+      {
+       "trait": "counterparties' typical amount (log)",
+       "value": "median 6.05"
+      },
+      {
+       "trait": "distinct counterparties",
+       "value": "median 1"
+      }
+     ]
+    },
+    {
+     "entity": "21054",
+     "rows": 1,
+     "nearest_class": 1,
+     "distance": 3.07,
+     "why": [
+      {
+       "trait": "typical amount (log)",
+       "value": "median 26.00"
+      },
+      {
+       "trait": "counterparties' typical amount (log)",
+       "value": "median 6.05"
+      },
+      {
+       "trait": "days between first and last row",
+       "value": "median 0"
+      }
+     ]
+    },
+    {
+     "entity": "19057",
+     "rows": 3,
+     "nearest_class": 1,
+     "distance": 3.06,
+     "why": [
+      {
+       "trait": "typical amount (log)",
+       "value": "median 21.20"
+      },
+      {
+       "trait": "active days",
+       "value": "median 3"
+      },
+      {
+       "trait": "days between first and last row",
+       "value": "median 13"
+      }
+     ]
+    }
+   ],
+   "features": [
+    "rows",
+    "active days",
+    "days between first and last row",
+    "weekend share",
+    "typical amount (log)",
+    "amount spread (log)",
+    "round-amount share",
+    "distinct counterparties",
+    "share direction = receives",
+    "share direction = sends",
+    "distinct direction values",
+    "counterparties' rows",
+    "counterparties' active days",
+    "counterparties' days between first and last row",
+    "counterparties' weekend share",
+    "counterparties' typical amount (log)",
+    "counterparties' amount spread (log)",
+    "counterparties' round-amount share",
+    "counterparties' distinct counterparties",
+    "counterparties' share direction = receives",
+    "counterparties' share direction = sends",
+    "counterparties' distinct direction values",
+    "share of counterparties in class 1",
+    "share of counterparties in class 2",
+    "share of counterparties in class 3",
+    "share of counterparties in class 4",
+    "share of counterparties in class 5",
+    "share of counterparties in class 6",
+    "share of counterparties in class 7",
+    "share of counterparties in class 8",
+    "share of counterparties in class 9",
+    "share of counterparties in class 10",
+    "share of counterparties in class 11",
+    "share of counterparties in class 12"
+   ]
+  }
+ ],
+ "unusual_rows": [],
+ "ok": true,
+ "wall_seconds": 5.0094873790000065,
+ "peak_memory_mb": 366.58984375
+}

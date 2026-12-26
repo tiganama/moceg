@@ -1,0 +1,128 @@
+{
+ "operands": [
+  "plant_in_1",
+  "plant_in_2",
+  "plant_in_3"
+ ],
+ "moceg": {
+  "seconds": 18.942475985999977,
+  "plant_sum": {
+   "found": [
+    "plant_sum = plant_in_1 + plant_in_2"
+   ],
+   "expected_patterns": 1,
+   "found_patterns": 1,
+   "formula_found": true,
+   "all_patterns_found": true,
+   "depends_on": null,
+   "expected_depends_on": null,
+   "errors": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "flagged": 255,
+    "true": 255
+   }
+  },
+  "plant_rate": {
+   "found": [
+    "plant_rate = 0.1 \u00d7 plant_in_1",
+    "plant_rate = 0.15 \u00d7 plant_in_1",
+    "plant_rate = 0.05 \u00d7 plant_in_1"
+   ],
+   "expected_patterns": 3,
+   "found_patterns": 3,
+   "formula_found": true,
+   "all_patterns_found": true,
+   "depends_on": "protocol_type",
+   "expected_depends_on": "protocol_type",
+   "errors": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "flagged": 240,
+    "true": 240
+   }
+  },
+  "plant_two": {
+   "found": [
+    "plant_two = plant_in_1 + plant_in_2 \u2212 dst_host_same_srv_rate",
+    "plant_two = \u2212plant_in_3 + plant_in_2 + plant_in_1"
+   ],
+   "expected_patterns": 2,
+   "found_patterns": 2,
+   "formula_found": true,
+   "all_patterns_found": false,
+   "depends_on": null,
+   "expected_depends_on": null,
+   "errors": {
+    "precision": 1.0,
+    "recall": 0.9511278195488722,
+    "flagged": 253,
+    "true": 266
+   }
+  }
+ },
+ "baselines": {
+  "plant_sum": {
+   "zscore_3": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "flagged": 2,
+    "true": 255
+   },
+   "isolation_forest": {
+    "precision": 0.023809523809523808,
+    "recall": 0.023529411764705882,
+    "flagged": 252,
+    "true": 255,
+    "seconds": 0.288095088000091
+   },
+   "gplearn": {
+    "program": "add(X0, X1)",
+    "rows_exact_pct": 98.96000000000001,
+    "formula_found": true,
+    "patterns_found": 1,
+    "seconds": 9.856730706000008
+   }
+  },
+  "plant_rate": {
+   "zscore_3": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "flagged": 23,
+    "true": 240
+   },
+   "isolation_forest": {
+    "precision": 0.003968253968253968,
+    "recall": 0.004166666666666667,
+    "flagged": 252,
+    "true": 240,
+    "seconds": 0.28087021099997855
+   }
+  },
+  "plant_two": {
+   "zscore_3": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "flagged": 2,
+    "true": 266
+   },
+   "isolation_forest": {
+    "precision": 0.015873015873015872,
+    "recall": 0.015037593984962405,
+    "flagged": 252,
+    "true": 266,
+    "seconds": 0.2859579280000162
+   },
+   "gplearn": {
+    "program": "add(X0, X1)",
+    "rows_exact_pct": 97.26,
+    "formula_found": true,
+    "patterns_found": 1,
+    "seconds": 10.419221314999959
+   }
+  }
+ },
+ "ok": true,
+ "wall_seconds": 41.87247753899999,
+ "peak_memory_mb": 337.86328125
+}

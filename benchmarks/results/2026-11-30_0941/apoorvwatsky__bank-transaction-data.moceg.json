@@ -1,0 +1,2679 @@
+{
+ "seconds": 16.62222943100005,
+ "summary": "bank: 116,201 rows, 9 columns\nColumn roles: category: Account No; datetime: DATE, VALUE DATE; text: TRANSACTION DETAILS; id: CHQ.NO.; measure: WITHDRAWAL AMT, DEPOSIT AMT, BALANCE AMT; constant: .\nText TRANSACTION DETAILS: 160 templates cover 98.69% of rows, 5,544 parties found in the text\n     7.77%  FDRL/INTERNAL FUND TRANSFE\n     5.75%  {text}\n     5.51%  FDRL/NATIONAL ELECTRONIC F\n     4.63%  CR{code}/RMCPL{code}/{n}\n     4.16%  RTGS/{code}/INDFOR\n     3.36%  INDIAFORENSIC NFS SETT {n}-{n}-201\n     2.87%  INTERNAL FUND TRANSFER IN\n     2.71%  TRF TO INDIAFORENSIC SERVICES I\nLedger (DEPOSIT AMT in, WITHDRAWAL AMT out): 62,652 in = 238,490,215,323.50, 53,549 out = 240,391,632,284.76, net -1,901,416,961.26\n   Running balance BALANCE AMT = previous BALANCE AMT + movement: 100.0% consistent, 0 breaks (0 mistyped balance rows, 0 jumps)\n   Parties: 5,544 (1,262 only pay in, 4,040 only receive, 242 both)\n   Pairing: 18,871 of 62,652 inflows left again as the same amount, median hold 2.0 days, 3,533 went back to the same source\nClasses of parties in TRANSACTION DETAILS: 5 learned from 5,544 entities (3 refinement passes using who they deal with, classes per pass 6 \u2192 5 \u2192 5 \u2192 5); 422 fit no class\n   class 1: 2,759 entities, 3,358 rows: money out only, low rows\n   class 2: 1,388 entities, 16,774 rows: high amount spread (log), high rows\n   class 3: 740 entities, 1,312 rows: money in only, high typical amount (log)\n   class 4: 355 entities, 562 rows: money out only, high weekend share\n   class 5: 302 entities, 1,166 rows: money in only, mostly NEFT/{code}/{text}\nUnusual amounts for their template: 22 rows\nTime (DATE): 2015-01-01 00:00:00 to 2019-03-05 00:00:00, 231 missing days, 10 unusual days\nDone in 16.61s",
+ "report": {
+  "dataset": "bank",
+  "rows": 116201,
+  "columns": 9,
+  "roles": {
+   "category": [
+    "Account No"
+   ],
+   "datetime": [
+    "DATE",
+    "VALUE DATE"
+   ],
+   "text": [
+    "TRANSACTION DETAILS"
+   ],
+   "id": [
+    "CHQ.NO."
+   ],
+   "measure": [
+    "WITHDRAWAL AMT",
+    "DEPOSIT AMT",
+    "BALANCE AMT"
+   ],
+   "constant": [
+    "."
+   ]
+  },
+  "formulas": [],
+  "modules_run": [
+   "text",
+   "ledger",
+   "classes",
+   "time"
+  ],
+  "timings": {
+   "load_s": 7.835,
+   "profile_s": 0.23,
+   "discovery_s": 0.009,
+   "audit_s": 0.0,
+   "classes_s": 6.515,
+   "modules_s": 6.526,
+   "total_s": 16.605
+  }
+ },
+ "flows": null,
+ "logs": null,
+ "time": {
+  "column": "DATE",
+  "first_day": "2015-01-01 00:00:00",
+  "last_day": "2019-03-05 00:00:00",
+  "active_days": 1294,
+  "span_days": 1525,
+  "missing_days": 231,
+  "unusual_days": [
+   {
+    "day": "2017-07-27 00:00:00",
+    "rows": 567
+   },
+   {
+    "day": "2018-08-13 00:00:00",
+    "rows": 463
+   },
+   {
+    "day": "2017-11-08 00:00:00",
+    "rows": 402
+   },
+   {
+    "day": "2017-10-07 00:00:00",
+    "rows": 382
+   },
+   {
+    "day": "2018-07-10 00:00:00",
+    "rows": 374
+   },
+   {
+    "day": "2017-12-12 00:00:00",
+    "rows": 368
+   },
+   {
+    "day": "2018-09-12 00:00:00",
+    "rows": 365
+   },
+   {
+    "day": "2018-08-09 00:00:00",
+    "rows": 360
+   },
+   {
+    "day": "2017-09-19 00:00:00",
+    "rows": 358
+   },
+   {
+    "day": "2017-03-16 00:00:00",
+    "rows": 353
+   }
+  ],
+  "median_rows_per_day": 91.0,
+  "by_weekday": [
+   {
+    "weekday": 1,
+    "n_rows": 22662.0
+   },
+   {
+    "weekday": 2,
+    "n_rows": 21561.0
+   },
+   {
+    "weekday": 3,
+    "n_rows": 19421.0
+   },
+   {
+    "weekday": 4,
+    "n_rows": 20446.0
+   },
+   {
+    "weekday": 5,
+    "n_rows": 22058.0
+   },
+   {
+    "weekday": 6,
+    "n_rows": 9830.0
+   },
+   {
+    "weekday": 7,
+    "n_rows": 223.0
+   }
+  ]
+ },
+ "text": [
+  {
+   "column": "TRANSACTION DETAILS",
+   "rows": 113702,
+   "distinct_values": 46668,
+   "templates_learned": 469,
+   "templates_applied": 160,
+   "rows_matched": 112210,
+   "rows_unmatched": 1492,
+   "coverage_pct": 98.69,
+   "learned_from_rows": 108756,
+   "parties_found": 5544,
+   "rows_with_party": 23172,
+   "templates": [
+    {
+     "id": 1,
+     "template": "FDRL/INTERNAL FUND TRANSFE",
+     "rows": 8839,
+     "share_pct": 7.774,
+     "examples": [
+      "FDRL/INTERNAL FUND TRANSFE"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 3,
+     "template": "{text}",
+     "rows": 6542,
+     "share_pct": 5.754,
+     "examples": [
+      "SONATA FINANCE PRIVATE LI",
+      "LOCALCUBE COMMERCE PRIVAT"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 474,
+       "recurring_values": [
+        [
+         "SONATA FINANCE PRIVATE LI",
+         288
+        ],
+        [
+         "LOCALCUBE COMMERCE PRIVAT",
+         284
+        ],
+        [
+         "PASFAR TECHNOLOGIES PRIVA",
+         275
+        ],
+        [
+         "JUST DIAL LIMITED",
+         244
+        ],
+        [
+         "DSB CASH PICKP INDIAFORENSIC MET",
+         225
+        ],
+        [
+         "NOMISMA MOBILE SOLUTIONS",
+         222
+        ],
+        [
+         "BSES RAJDHANI POWER LIMIT",
+         221
+        ],
+        [
+         "DSB CASH PICKP INDIAFORENSIC GUR",
+         206
+        ],
+        [
+         "PVR LIMITED",
+         194
+        ],
+        [
+         "COMMDEL CONSULTING SERVIC",
+         171
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "template": "FDRL/NATIONAL ELECTRONIC F",
+     "rows": 6262,
+     "share_pct": 5.507,
+     "examples": [
+      "FDRL/NATIONAL ELECTRONIC F"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 4,
+     "template": "CR{code}/RMCPL{code}/{n}",
+     "rows": 5261,
+     "share_pct": 4.627,
+     "examples": [
+      "CB805703035238/RPT05230/2",
+      "CR822608596182/RMCPL25186/1"
+     ],
+     "variable_slots": [
+      {
+       "slot": "CR{code}",
+       "distinct_in_sample": 5528,
+       "recurring_values": [
+        [
+         "CB805703035238",
+         11
+        ],
+        [
+         "CR822608596182",
+         3
+        ],
+        [
+         "CR822610623049",
+         3
+        ],
+        [
+         "CR822610635451",
+         3
+        ],
+        [
+         "CR822611647423",
+         3
+        ],
+        [
+         "CR822611647486",
+         3
+        ],
+        [
+         "CR822611659234",
+         3
+        ],
+        [
+         "CR822611659240",
+         3
+        ],
+        [
+         "CR822611659248",
+         3
+        ],
+        [
+         "CR822612669129",
+         3
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "RMCPL{code}",
+       "distinct_in_sample": 3116,
+       "recurring_values": [
+        [
+         "RMCPL11793",
+         22
+        ],
+        [
+         "RMCPL14558",
+         19
+        ],
+        [
+         "RMCPL12343",
+         18
+        ],
+        [
+         "RMCPL23228",
+         14
+        ],
+        [
+         "RMCPL20307",
+         14
+        ],
+        [
+         "RMCPL09617",
+         13
+        ],
+        [
+         "RMCPL19298",
+         12
+        ],
+        [
+         "RMCPL19766",
+         12
+        ],
+        [
+         "RPT05230",
+         11
+        ],
+        [
+         "RMCPL22022",
+         11
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 8,
+       "recurring_values": [
+        [
+         "1",
+         2784
+        ],
+        [
+         "0",
+         1663
+        ],
+        [
+         "2",
+         989
+        ],
+        [
+         "3",
+         145
+        ],
+        [
+         "5",
+         5
+        ],
+        [
+         "9",
+         4
+        ],
+        [
+         "4",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "template": "RTGS/{code}/INDFOR",
+     "rows": 4724,
+     "share_pct": 4.155,
+     "examples": [
+      "RTGS/YESBH16064937485/INDFOR",
+      "RTGS/SBINH15225749013/INDFOR"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{code}",
+       "distinct_in_sample": 3123,
+       "recurring_values": [
+        [
+         "YESBH16064937485",
+         11
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "template": "INDIAFORENSIC NFS SETT {n}-{n}-201",
+     "rows": 3825,
+     "share_pct": 3.364,
+     "examples": [
+      "INDIAFORENSIC NFS SETT 07-09-201",
+      "INDIAFORENSIC NFS SETT 06-10-201"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 31,
+       "recurring_values": [
+        [
+         "07",
+         466
+        ],
+        [
+         "08",
+         361
+        ],
+        [
+         "09",
+         214
+        ],
+        [
+         "06",
+         186
+        ],
+        [
+         "14",
+         182
+        ],
+        [
+         "11",
+         178
+        ],
+        [
+         "13",
+         152
+        ],
+        [
+         "10",
+         152
+        ],
+        [
+         "15",
+         151
+        ],
+        [
+         "16",
+         145
+        ]
+       ],
+       "is_party": false
+      },
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 10,
+       "recurring_values": [
+        [
+         "10",
+         592
+        ],
+        [
+         "09",
+         563
+        ],
+        [
+         "08",
+         526
+        ],
+        [
+         "11",
+         493
+        ],
+        [
+         "12",
+         435
+        ],
+        [
+         "01",
+         429
+        ],
+        [
+         "07",
+         292
+        ],
+        [
+         "02",
+         287
+        ],
+        [
+         "06",
+         172
+        ],
+        [
+         "03",
+         36
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "template": "INTERNAL FUND TRANSFER IN",
+     "rows": 3262,
+     "share_pct": 2.869,
+     "examples": [
+      "INTERNAL FUND TRANSFER IN"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 8,
+     "template": "TRF TO INDIAFORENSIC SERVICES I",
+     "rows": 3082,
+     "share_pct": 2.711,
+     "examples": [
+      "TRF TO  INDIAFORENSIC SERVICES I"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 9,
+     "template": "TRF FROM INDIAFORENSIC SERVICES",
+     "rows": 2692,
+     "share_pct": 2.368,
+     "examples": [
+      "TRF FROM  INDIAFORENSIC SERVICES",
+      "TRF FROM INDIAFORENSIC SERVICES"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 10,
+     "template": "NEFT/{code}/INDFOR",
+     "rows": 2562,
+     "share_pct": 2.253,
+     "examples": [
+      "NEFT/AXISF15230070461/INDFOR",
+      "NEFT/20150720NOC01005/INDFOR"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{code}",
+       "distinct_in_sample": 1967,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 18,
+     "template": "NEFT/{code}/{text}",
+     "rows": 1984,
+     "share_pct": 1.745,
+     "examples": [
+      "NEFT/SBIN816265705348/MAYUR JOSHI",
+      "NEFT/0003U17038418766/IFF"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{code}",
+       "distinct_in_sample": 1372,
+       "recurring_values": [],
+       "is_party": false
+      },
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 278,
+       "recurring_values": [
+        [
+         "ARTHAS",
+         110
+        ],
+        [
+         "MAK",
+         100
+        ],
+        [
+         "TEC",
+         84
+        ],
+        [
+         "ART",
+         58
+        ],
+        [
+         "NAR",
+         52
+        ],
+        [
+         "USH",
+         52
+        ],
+        [
+         "SUNI",
+         49
+        ],
+        [
+         "MR",
+         34
+        ],
+        [
+         "PAW",
+         33
+        ],
+        [
+         "BAT",
+         33
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "template": "CASHDEP/GURGAON/",
+     "rows": 1837,
+     "share_pct": 1.616,
+     "examples": [
+      "CASHDEP/GURGAON/"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 12,
+     "template": "FDRL/REAL TIME GROSS SETTL",
+     "rows": 1748,
+     "share_pct": 1.537,
+     "examples": [
+      "FDRL/REAL TIME GROSS SETTL"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 23,
+     "template": "NEFT/FDRL{code}/INDIAFORENSIC",
+     "rows": 1652,
+     "share_pct": 1.453,
+     "examples": [
+      "NEFT/FDRL315907477/INDIAFORENSIC",
+      "NEFT/FDRL315907490/INDIAFORENSIC"
+     ],
+     "variable_slots": [
+      {
+       "slot": "FDRL{code}",
+       "distinct_in_sample": 1072,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 13,
+     "template": "CASHDEP/KAROL BAGH/",
+     "rows": 1649,
+     "share_pct": 1.45,
+     "examples": [
+      "CASHDEP/KAROL BAGH/"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 14,
+     "template": "{n:12}",
+     "rows": 1648,
+     "share_pct": 1.449,
+     "examples": [
+      "623310835157",
+      "613713337971"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n:12}",
+       "distinct_in_sample": 1647,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 15,
+     "template": "INDIAFORENSIC SERVICES INDIA PVT",
+     "rows": 1608,
+     "share_pct": 1.414,
+     "examples": [
+      "INDIAFORENSIC SERVICES INDIA PVT"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 16,
+     "template": "CASHDEP/RAJOURI/",
+     "rows": 1538,
+     "share_pct": 1.353,
+     "examples": [
+      "CASHDEP/RAJOURI/"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 17,
+     "template": "CASHDEP/NOIDA/TP",
+     "rows": 1454,
+     "share_pct": 1.279,
+     "examples": [
+      "CASHDEP/NOIDA/TP"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 19,
+     "template": "IMPS {code}",
+     "rows": 1382,
+     "share_pct": 1.215,
+     "examples": [
+      "IMPS 0309181C",
+      "IMPS 0302181C"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{code}",
+       "distinct_in_sample": 1353,
+       "recurring_values": [
+        [
+         "0309181C",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 20,
+     "template": "CASHDEP/{text}/",
+     "rows": 1289,
+     "share_pct": 1.134,
+     "examples": [
+      "CASHDEP/THANEWEST/",
+      "CASHDEP/HYDERABAD/"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 42,
+       "recurring_values": [
+        [
+         "THANEWEST",
+         149
+        ],
+        [
+         "HYDERABAD",
+         147
+        ],
+        [
+         "BOISAR",
+         113
+        ],
+        [
+         "BORIVALI",
+         109
+        ],
+        [
+         "BADLAPUR",
+         102
+        ],
+        [
+         "CHANDNICHK",
+         93
+        ],
+        [
+         "SADARBAZAR",
+         65
+        ],
+        [
+         "NAVPADA",
+         62
+        ],
+        [
+         "CAPITOL PT",
+         50
+        ],
+        [
+         "VASANTVIHA",
+         41
+        ]
+       ],
+       "is_party": true
+      }
+     ]
+    },
+    {
+     "id": 108,
+     "template": "{text} {n}",
+     "rows": 1219,
+     "share_pct": 1.072,
+     "examples": [
+      "COMMISSION FOR INDIAFORENSIC 201",
+      "DD CANCLN           52734"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{text}",
+       "distinct_in_sample": 52,
+       "recurring_values": [
+        [
+         "BBPS SETTLEMENT FOR DT",
+         46
+        ],
+        [
+         "DD CANCLN",
+         8
+        ],
+        [
+         "IMPS SETTLEMENT DTD.",
+         8
+        ],
+        [
+         "NFS MICRO ATM GST DATED",
+         6
+        ],
+        [
+         "NFS MICRO ATM INC DATED",
+         6
+        ],
+        [
+         "COMMISSION FOR INDIAFORENSIC",
+         5
+        ],
+        [
+         "K K CESS DEC",
+         5
+        ],
+        [
+         "S B CESS DEC",
+         5
+        ],
+        [
+         "SRVC TX DEC",
+         5
+        ],
+        [
+         "AIRTEL RELATIONSHIO NO",
+         5
+        ]
+       ],
+       "is_party": true
+      },
+      {
+       "slot": "{n}",
+       "distinct_in_sample": 72,
+       "recurring_values": [
+        [
+         "16",
+         17
+        ],
+        [
+         "2017",
+         8
+        ],
+        [
+         "201",
+         6
+        ],
+        [
+         "2",
+         6
+        ],
+        [
+         "1",
+         6
+        ],
+        [
+         "52734",
+         5
+        ],
+        [
+         "2018",
+         5
+        ],
+        [
+         "03",
+         4
+        ],
+        [
+         "11",
+         4
+        ],
+        [
+         "23",
+         4
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 123,
+     "template": "{text} {code}",
+     "rows": 1186,
+     "share_pct": 1.043,
+     "examples": [
+      "MASTER POSDOM ACQ SETTL15",
+      "MASTER POSDOM ACQ SETTL19"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 21,
+     "template": "IMPS {n:12} FROM OX",
+     "rows": 1167,
+     "share_pct": 1.026,
+     "examples": [
+      "IMPS 734219877351 FROM OX",
+      "IMPS 734219877399 FROM OX"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n:12}",
+       "distinct_in_sample": 1167,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 26,
+     "template": "NEFT/{code}/PAY",
+     "rows": 1134,
+     "share_pct": 0.997,
+     "examples": [
+      "NEFT/CITIN15565307323/PAY",
+      "NEFT/CITIN15574132360/PAY"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{code}",
+       "distinct_in_sample": 752,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "template": "IRCTC CORPORATE OFFICE AC",
+     "rows": 1076,
+     "share_pct": 0.946,
+     "examples": [
+      "IRCTC CORPORATE OFFICE AC"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 24,
+     "template": "INDIAFORENSIC AEPS NPCI WDL SET",
+     "rows": 974,
+     "share_pct": 0.857,
+     "examples": [
+      "INDIAFORENSIC AEPS NPCI WDL SET"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 38,
+     "template": "RTGS/{code}/PAY",
+     "rows": 912,
+     "share_pct": 0.802,
+     "examples": [
+      "RTGS/CITIH15257704250/PAY",
+      "RTGS/CITIH15258703672/PAY"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{code}",
+       "distinct_in_sample": 621,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 25,
+     "template": "SWEEP TRF TO: 40900036427",
+     "rows": 885,
+     "share_pct": 0.778,
+     "examples": [
+      "SWEEP TRF TO: 40900036427"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 40,
+     "template": "NEFT/{code}/ACC",
+     "rows": 884,
+     "share_pct": 0.777,
+     "examples": [
+      "NEFT/20170222NOC00136/ACC",
+      "NEFT/AXISP00000179537/ACC"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{code}",
+       "distinct_in_sample": 594,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 122,
+     "template": "{text}/{text} {n:6} {code}",
+     "rows": 807,
+     "share_pct": 0.71,
+     "examples": [
+      "IMPS O/W  290116 1C",
+      "IMPS O/W 220915 1C"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 27,
+     "template": "TRF FRM INDIAFORENSIC SERVICES",
+     "rows": 742,
+     "share_pct": 0.653,
+     "examples": [
+      "TRF FRM  INDIAFORENSIC SERVICES"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 28,
+     "template": "CASHDEP/NEW-DELHI/",
+     "rows": 723,
+     "share_pct": 0.636,
+     "examples": [
+      "CASHDEP/NEW-DELHI/"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 29,
+     "template": "CHQ DEP/{n:6}/OWDEL1/SBI",
+     "rows": 717,
+     "share_pct": 0.631,
+     "examples": [
+      "CHQ DEP/105112/OWDEL1/SBI",
+      "CHQ DEP/105125/OWDEL1/SBI"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n:6}",
+       "distinct_in_sample": 717,
+       "recurring_values": [],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "template": "PAYU PAYMENTS PRIVATE LIM",
+     "rows": 710,
+     "share_pct": 0.624,
+     "examples": [
+      "PAYU PAYMENTS PRIVATE LIM"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 31,
+     "template": "CASHDEP/FARIDABAD/TP",
+     "rows": 702,
+     "share_pct": 0.617,
+     "examples": [
+      "CASHDEP/FARIDABAD/TP"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 32,
+     "template": "INDIAIDEAS.COM LTD",
+     "rows": 699,
+     "share_pct": 0.615,
+     "examples": [
+      "INDIAIDEAS.COM LTD"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 33,
+     "template": "AEPS INDIAFORENSIC INCOME {n:6}",
+     "rows": 662,
+     "share_pct": 0.582,
+     "examples": [
+      "AEPS INDIAFORENSIC INCOME 070217",
+      "AEPS INDIAFORENSIC INCOME 010717"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{n:6}",
+       "distinct_in_sample": 650,
+       "recurring_values": [
+        [
+         "070217",
+         3
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    },
+    {
+     "id": 34,
+     "template": "INDIAFORENSIC AEPS NPCI DEP SET",
+     "rows": 638,
+     "share_pct": 0.561,
+     "examples": [
+      "INDIAFORENSIC AEPS NPCI DEP SET"
+     ],
+     "variable_slots": []
+    },
+    {
+     "id": 37,
+     "template": "{code}",
+     "rows": 636,
+     "share_pct": 0.559,
+     "examples": [
+      "HAPPYDEAL18",
+      "MLCU00701802742"
+     ],
+     "variable_slots": [
+      {
+       "slot": "{code}",
+       "distinct_in_sample": 614,
+       "recurring_values": [
+        [
+         "HAPPYDEAL18",
+         8
+        ]
+       ],
+       "is_party": false
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ledger": {
+  "roles": {
+   "mode": "debit_credit",
+   "in_column": "DEPOSIT AMT",
+   "out_column": "WITHDRAWAL AMT",
+   "orientation_from": "column names",
+   "time": "DATE",
+   "decimals": 2
+  },
+  "balance": {
+   "column": "BALANCE AMT",
+   "row_order": "file order",
+   "per": null,
+   "rule": "BALANCE AMT = previous BALANCE AMT + movement",
+   "rows_checked": 116200,
+   "consistent_pct": 100.0,
+   "breaks": 0,
+   "wrong_balance_rows": 0,
+   "balance_jumps": 0,
+   "opening_balance": 0.0,
+   "closing_balance": -1901416961.2600114,
+   "break_sample": []
+  },
+  "in_rows": 62652,
+  "in_amount": 238490215323.4998,
+  "out_rows": 53549,
+  "out_amount": 240391632284.76056,
+  "zero_rows": 0,
+  "net": -1901416961.2607727,
+  "first": "2015-01-01 00:00:00",
+  "last": "2019-03-05 00:00:00",
+  "by_template": [
+   {
+    "template": "FDRL/INTERNAL FUND TRANSFE",
+    "in_n": 3913,
+    "in_amt": 19683520142.9,
+    "out_n": 4926,
+    "out_amt": 21100251138.05,
+    "parties": 0
+   },
+   {
+    "template": "{text}",
+    "in_n": 1183,
+    "in_amt": 5640332192.13,
+    "out_n": 5359,
+    "out_amt": 7517014048.189997,
+    "parties": 579
+   },
+   {
+    "template": "FDRL/NATIONAL ELECTRONIC F",
+    "in_n": 0,
+    "in_amt": 0.0,
+    "out_n": 6262,
+    "out_amt": 3678339224.7000003,
+    "parties": 0
+   },
+   {
+    "template": "CR{code}/RMCPL{code}/{n}",
+    "in_n": 23,
+    "in_amt": 68900.0,
+    "out_n": 5238,
+    "out_amt": 13699739.0,
+    "parties": 3004
+   },
+   {
+    "template": "RTGS/{code}/INDFOR",
+    "in_n": 4012,
+    "in_amt": 39298500086.25,
+    "out_n": 712,
+    "out_amt": 9073756000.0,
+    "parties": 0
+   },
+   {
+    "template": "INDIAFORENSIC NFS SETT {n}-{n}-201",
+    "in_n": 0,
+    "in_amt": 0.0,
+    "out_n": 3825,
+    "out_amt": 16196890.0,
+    "parties": 0
+   },
+   {
+    "template": "INTERNAL FUND TRANSFER IN",
+    "in_n": 0,
+    "in_amt": 0.0,
+    "out_n": 3262,
+    "out_amt": 37743400000.0,
+    "parties": 0
+   },
+   {
+    "template": "TRF TO INDIAFORENSIC SERVICES I",
+    "in_n": 6,
+    "in_amt": 31500000.0,
+    "out_n": 3076,
+    "out_amt": 26816017707.0,
+    "parties": 0
+   },
+   {
+    "template": "TRF FROM INDIAFORENSIC SERVICES",
+    "in_n": 2686,
+    "in_amt": 28348672263.0,
+    "out_n": 6,
+    "out_amt": 134600000.0,
+    "parties": 0
+   },
+   {
+    "template": "NEFT/{code}/INDFOR",
+    "in_n": 2529,
+    "in_amt": 26107475441.209995,
+    "out_n": 33,
+    "out_amt": 376990000.0,
+    "parties": 0
+   },
+   {
+    "template": "(unmatched text)",
+    "in_n": 2499,
+    "in_amt": 30497000000.0,
+    "out_n": 0,
+    "out_amt": 0.0,
+    "parties": 0
+   },
+   {
+    "template": "NEFT/{code}/{text}",
+    "in_n": 1982,
+    "in_amt": 873707471.4300002,
+    "out_n": 2,
+    "out_amt": 9780.0,
+    "parties": 353
+   },
+   {
+    "template": "CASHDEP/GURGAON/",
+    "in_n": 1837,
+    "in_amt": 1392182430.0,
+    "out_n": 0,
+    "out_amt": 0.0,
+    "parties": 0
+   },
+   {
+    "template": "FDRL/REAL TIME GROSS SETTL",
+    "in_n": 0,
+    "in_amt": 0.0,
+    "out_n": 1748,
+    "out_amt": 10535381684.099998,
+    "parties": 0
+   },
+   {
+    "template": "NEFT/FDRL{code}/INDIAFORENSIC",
+    "in_n": 1652,
+    "in_amt": 8801500000.0,
+    "out_n": 0,
+    "out_amt": 0.0,
+    "parties": 0
+   },
+   {
+    "template": "CASHDEP/KAROL BAGH/",
+    "in_n": 1649,
+    "in_amt": 587077480.0,
+    "out_n": 0,
+    "out_amt": 0.0,
+    "parties": 0
+   },
+   {
+    "template": "{n:12}",
+    "in_n": 1648,
+    "in_amt": 168319606.31,
+    "out_n": 0,
+    "out_amt": 0.0,
+    "parties": 0
+   },
+   {
+    "template": "INDIAFORENSIC SERVICES INDIA PVT",
+    "in_n": 797,
+    "in_amt": 2310471667.8400016,
+    "out_n": 811,
+    "out_amt": 2331631112.5000014,
+    "parties": 0
+   },
+   {
+    "template": "CASHDEP/RAJOURI/",
+    "in_n": 1538,
+    "in_amt": 546937630.0,
+    "out_n": 0,
+    "out_amt": 0.0,
+    "parties": 0
+   },
+   {
+    "template": "(unmatched text)",
+    "in_n": 667,
+    "in_amt": 1198357024.31,
+    "out_n": 825,
+    "out_amt": 4603967330.459998,
+    "parties": 0
+   },
+   {
+    "template": "CASHDEP/NOIDA/TP",
+    "in_n": 1454,
+    "in_amt": 944057910.0,
+    "out_n": 0,
+    "out_amt": 0.0,
+    "parties": 0
+   },
+   {
+    "template": "IMPS {code}",
+    "in_n": 8,
+    "in_amt": 1612301.5000000002,
+    "out_n": 1374,
+    "out_amt": 4331542930.820005,
+    "parties": 0
+   },
+   {
+    "template": "CASHDEP/{text}/",
+    "in_n": 1289,
+    "in_amt": 251663499.0,
+    "out_n": 0,
+    "out_amt": 0.0,
+    "parties": 42
+   },
+   {
+    "template": "{text} {n}",
+    "in_n": 731,
+    "in_amt": 414407246.44999963,
+    "out_n": 488,
+    "out_amt": 78629062.74000001,
+    "parties": 96
+   },
+   {
+    "template": "{text} {code}",
+    "in_n": 809,
+    "in_amt": 617773115.02,
+    "out_n": 377,
+    "out_amt": 905874045.1799995,
+    "parties": 0
+   },
+   {
+    "template": "IMPS {n:12} FROM OX",
+    "in_n": 1167,
+    "in_amt": 231192000.0,
+    "out_n": 0,
+    "out_amt": 0.0,
+    "parties": 0
+   },
+   {
+    "template": "NEFT/{code}/PAY",
+    "in_n": 1134,
+    "in_amt": 7056597789.759991,
+    "out_n": 0,
+    "out_amt": 0.0,
+    "parties": 0
+   },
+   {
+    "template": "IRCTC CORPORATE OFFICE AC",
+    "in_n": 0,
+    "in_amt": 0.0,
+    "out_n": 1076,
+    "out_amt": 121640094.71,
+    "parties": 0
+   },
+   {
+    "template": "INDIAFORENSIC AEPS NPCI WDL SET",
+    "in_n": 973,
+    "in_amt": 15683367338.0,
+    "out_n": 1,
+    "out_amt": 20714779.0,
+    "parties": 0
+   },
+   {
+    "template": "RTGS/{code}/PAY",
+    "in_n": 912,
+    "in_amt": 20404308750.360016,
+    "out_n": 0,
+    "out_amt": 0.0,
+    "parties": 0
+   }
+  ],
+  "parties": {
+   "total": 5544,
+   "only_send_in": 1262,
+   "only_receive_out": 4040,
+   "both_directions": 242
+  },
+  "top_parties": [
+   {
+    "party": "ART",
+    "in_n": 274,
+    "in_amt": 1375297958.78,
+    "out_n": 0,
+    "out_amt": 0.0,
+    "first_seen": "2016-11-03 00:00:00",
+    "last_seen": "2018-07-13 00:00:00",
+    "net": 1375297958.78
+   },
+   {
+    "party": "TRF TOESC",
+    "in_n": 114,
+    "in_amt": 1026000000.0,
+    "out_n": 0,
+    "out_amt": 0.0,
+    "first_seen": "2015-08-14 00:00:00",
+    "last_seen": "2015-10-29 00:00:00",
+    "net": 1026000000.0
+   },
+   {
+    "party": "FUND TRF TO  INDIAFORENSIC SERVI",
+    "in_n": 0,
+    "in_amt": 0.0,
+    "out_n": 85,
+    "out_amt": 875320000.0,
+    "first_seen": "2015-01-03 00:00:00",
+    "last_seen": "2018-11-21 00:00:00",
+    "net": -875320000.0
+   },
+   {
+    "party": "TRF TO",
+    "in_n": 0,
+    "in_amt": 0.0,
+    "out_n": 58,
+    "out_amt": 856000000.0,
+    "first_seen": "2015-12-11 00:00:00",
+    "last_seen": "2017-02-07 00:00:00",
+    "net": -856000000.0
+   },
+   {
+    "party": "FUND TRF FROM  INDIAFORENSIC SER",
+    "in_n": 59,
+    "in_amt": 835900000.0,
+    "out_n": 1,
+    "out_amt": 15000000.0,
+    "first_seen": "2015-06-29 00:00:00",
+    "last_seen": "2018-11-21 00:00:00",
+    "net": 820900000.0
+   },
+   {
+    "party": "TRF FROM",
+    "in_n": 54,
+    "in_amt": 807000000.0,
+    "out_n": 0,
+    "out_amt": 0.0,
+    "first_seen": "2015-12-15 00:00:00",
+    "last_seen": "2016-01-04 00:00:00",
+    "net": 807000000.0
+   },
+   {
+    "party": "INDIAFORENSIC",
+    "in_n": 235,
+    "in_amt": 359005770.4,
+    "out_n": 40,
+    "out_amt": 439870634.0,
+    "first_seen": "2015-07-23 00:00:00",
+    "last_seen": "2019-02-20 00:00:00",
+    "net": -80864863.60000002
+   },
+   {
+    "party": "LOAN PAYMENT REVERSAL FOR",
+    "in_n": 30,
+    "in_amt": 609432802.4,
+    "out_n": 0,
+    "out_amt": 0.0,
+    "first_seen": "2017-05-29 00:00:00",
+    "last_seen": "2018-06-28 00:00:00",
+    "net": 609432802.4
+   },
+   {
+    "party": "YOURSELF FOR M JOSHI",
+    "in_n": 0,
+    "in_amt": 0.0,
+    "out_n": 1,
+    "out_amt": 400000000.0,
+    "first_seen": "2016-03-08 00:00:00",
+    "last_seen": "2016-03-08 00:00:00",
+    "net": -400000000.0
+   },
+   {
+    "party": "FTR TO",
+    "in_n": 0,
+    "in_amt": 0.0,
+    "out_n": 25,
+    "out_amt": 375000000.0,
+    "first_seen": "2015-12-28 00:00:00",
+    "last_seen": "2015-12-29 00:00:00",
+    "net": -375000000.0
+   },
+   {
+    "party": "YOURSELF FOR BULK NEFT  B",
+    "in_n": 0,
+    "in_amt": 0.0,
+    "out_n": 37,
+    "out_amt": 361719894.0,
+    "first_seen": "2017-08-24 00:00:00",
+    "last_seen": "2018-03-27 00:00:00",
+    "net": -361719894.0
+   },
+   {
+    "party": "FTR FROM",
+    "in_n": 24,
+    "in_amt": 360000000.0,
+    "out_n": 0,
+    "out_amt": 0.0,
+    "first_seen": "2015-12-28 00:00:00",
+    "last_seen": "2015-12-29 00:00:00",
+    "net": 360000000.0
+   },
+   {
+    "party": "TRF TO  MYUR JOSHI",
+    "in_n": 0,
+    "in_amt": 0.0,
+    "out_n": 1,
+    "out_amt": 354000000.0,
+    "first_seen": "2018-10-31 00:00:00",
+    "last_seen": "2018-10-31 00:00:00",
+    "net": -354000000.0
+   },
+   {
+    "party": "TFR FROM INDIAFORENSIC  INDIAFORENSIC S",
+    "in_n": 23,
+    "in_amt": 330000000.0,
+    "out_n": 0,
+    "out_amt": 0.0,
+    "first_seen": "2016-11-11 00:00:00",
+    "last_seen": "2016-12-03 00:00:00",
+    "net": 330000000.0
+   },
+   {
+    "party": "DSB CASH PICKP INDIAFORENSIC MET",
+    "in_n": 225,
+    "in_amt": 324301310.0,
+    "out_n": 0,
+    "out_amt": 0.0,
+    "first_seen": "2015-06-22 00:00:00",
+    "last_seen": "2016-04-28 00:00:00",
+    "net": 324301310.0
+   }
+  ],
+  "two_way_parties": [
+   {
+    "party": "INDIAFORENSIC",
+    "in_n": 235,
+    "in_amt": 359005770.4,
+    "out_n": 40,
+    "out_amt": 439870634.0,
+    "first_seen": "2015-07-23 00:00:00",
+    "last_seen": "2019-02-20 00:00:00",
+    "net": -80864863.60000002
+   },
+   {
+    "party": "FUND TRF FROM  INDIAFORENSIC SER",
+    "in_n": 59,
+    "in_amt": 835900000.0,
+    "out_n": 1,
+    "out_amt": 15000000.0,
+    "first_seen": "2015-06-29 00:00:00",
+    "last_seen": "2018-11-21 00:00:00",
+    "net": 820900000.0
+   },
+   {
+    "party": "FUNDS FRM INDIAFORENSIC  INDIAFORENSIC",
+    "in_n": 9,
+    "in_amt": 135000000.0,
+    "out_n": 1,
+    "out_amt": 15000000.0,
+    "first_seen": "2016-11-12 00:00:00",
+    "last_seen": "2016-11-25 00:00:00",
+    "net": 120000000.0
+   },
+   {
+    "party": "FUNDS TRF INDIAFORENSIC  INDIAFORENSIC",
+    "in_n": 1,
+    "in_amt": 15000000.0,
+    "out_n": 8,
+    "out_amt": 120000000.0,
+    "first_seen": "2016-11-12 00:00:00",
+    "last_seen": "2016-11-25 00:00:00",
+    "net": -105000000.0
+   },
+   {
+    "party": "IND",
+    "in_n": 15,
+    "in_amt": 13965979.600000001,
+    "out_n": 14,
+    "out_amt": 52310949.0,
+    "first_seen": "2016-03-28 00:00:00",
+    "last_seen": "2019-03-01 00:00:00",
+    "net": -38344969.4
+   },
+   {
+    "party": "GALENA",
+    "in_n": 4,
+    "in_amt": 10400000.0,
+    "out_n": 8,
+    "out_amt": 66000000.0,
+    "first_seen": "2017-07-17 00:00:00",
+    "last_seen": "2018-12-21 00:00:00",
+    "net": -55600000.0
+   },
+   {
+    "party": "FUNDS TRF  INDIAFORENSIC SERVICE",
+    "in_n": 1,
+    "in_amt": 8300000.0,
+    "out_n": 12,
+    "out_amt": 115400000.0,
+    "first_seen": "2016-11-12 00:00:00",
+    "last_seen": "2018-09-24 00:00:00",
+    "net": -107100000.0
+   },
+   {
+    "party": "IMPS RET",
+    "in_n": 112,
+    "in_amt": 5262152.039999998,
+    "out_n": 17,
+    "out_amt": 9385271.050000003,
+    "first_seen": "2016-02-29 00:00:00",
+    "last_seen": "2017-03-01 00:00:00",
+    "net": -4123119.0100000044
+   },
+   {
+    "party": "TRANSFER FROM  INDIAFORENSIC SER",
+    "in_n": 28,
+    "in_amt": 223400000.0,
+    "out_n": 1,
+    "out_amt": 3000000.0,
+    "first_seen": "2017-07-10 00:00:00",
+    "last_seen": "2017-11-01 00:00:00",
+    "net": 220400000.0
+   },
+   {
+    "party": "FUNDS FRM  INDIAFORENSIC SERVICE",
+    "in_n": 6,
+    "in_amt": 80000000.0,
+    "out_n": 1,
+    "out_amt": 2900000.0,
+    "first_seen": "2016-11-25 00:00:00",
+    "last_seen": "2018-09-24 00:00:00",
+    "net": 77100000.0
+   },
+   {
+    "party": "ACQ27111",
+    "in_n": 2,
+    "in_amt": 4038417.0999999996,
+    "out_n": 1,
+    "out_amt": 2553252.82,
+    "first_seen": "2017-11-27 00:00:00",
+    "last_seen": "2018-11-27 00:00:00",
+    "net": 1485164.2799999998
+   },
+   {
+    "party": "ACQ05121",
+    "in_n": 3,
+    "in_amt": 7085458.800000001,
+    "out_n": 1,
+    "out_amt": 2305327.72,
+    "first_seen": "2017-12-05 00:00:00",
+    "last_seen": "2018-12-05 00:00:00",
+    "net": 4780131.08
+   },
+   {
+    "party": "INDIAN OIL CORPORATION LT",
+    "in_n": 3,
+    "in_amt": 2082278.91,
+    "out_n": 31,
+    "out_amt": 30962478.66,
+    "first_seen": "2019-01-15 00:00:00",
+    "last_seen": "2019-03-01 00:00:00",
+    "net": -28880199.75
+   },
+   {
+    "party": "INDIAFORENSIC RUPAY POS ACQ",
+    "in_n": 45,
+    "in_amt": 93227814.83999999,
+    "out_n": 1,
+    "out_amt": 1010053.52,
+    "first_seen": "2018-03-21 00:00:00",
+    "last_seen": "2018-05-03 00:00:00",
+    "net": 92217761.32
+   },
+   {
+    "party": "INDIAFORENSIC POS ACQ SETTL",
+    "in_n": 1,
+    "in_amt": 930249.22,
+    "out_n": 3,
+    "out_amt": 2496677.6799999997,
+    "first_seen": "2017-10-06 00:00:00",
+    "last_seen": "2018-02-09 00:00:00",
+    "net": -1566428.4599999997
+   }
+  ],
+  "pairing": {
+   "inflows": 62652,
+   "matched": 18871,
+   "unmatched": 43781,
+   "matched_pct": 30.12,
+   "matched_amount": 120187558788.5,
+   "holding_time": [
+    {
+     "held": "under 1 day",
+     "pairs": 8532
+    },
+    {
+     "held": "1 to 2 days",
+     "pairs": 1522
+    },
+    {
+     "held": "2 to 3 days",
+     "pairs": 1238
+    },
+    {
+     "held": "3 to 7 days",
+     "pairs": 1720
+    },
+    {
+     "held": "7 to 30 days",
+     "pairs": 1643
+    },
+    {
+     "held": "over 30 days",
+     "pairs": 4216
+    }
+   ],
+   "median_hold_days": 2.0,
+   "returned_to_same_source_within_1_day": 2465,
+   "returned_to_same_source": 3533,
+   "routes": [
+    {
+     "in_via": "FDRL/INTERNAL FUND TRANSFE",
+     "out_via": "FDRL/INTERNAL FUND TRANSFE",
+     "pairs": 2566,
+     "amount": 12575375718.4
+    },
+    {
+     "in_via": "(no template)",
+     "out_via": "INTERNAL FUND TRANSFER IN",
+     "pairs": 1646,
+     "amount": 20281000000.0
+    },
+    {
+     "in_via": "TRF FROM INDIAFORENSIC SERVICES",
+     "out_via": "TRF TO INDIAFORENSIC SERVICES I",
+     "pairs": 886,
+     "amount": 8118496263.0
+    },
+    {
+     "in_via": "INDIAFORENSIC SERVICES INDIA PVT",
+     "out_via": "INDIAFORENSIC SERVICES INDIA PVT",
+     "pairs": 787,
+     "amount": 2234053310.110001
+    },
+    {
+     "in_via": "RTGS/{code}/INDFOR",
+     "out_via": "INTERNAL FUND TRANSFER IN",
+     "pairs": 611,
+     "amount": 6674000000.0
+    },
+    {
+     "in_via": "(unmatched text)",
+     "out_via": "(unmatched text)",
+     "pairs": 588,
+     "amount": 86243933.63999999
+    },
+    {
+     "in_via": "FDRL/INTERNAL FUND TRANSFE",
+     "out_via": "FDRL/REAL TIME GROSS SETTL",
+     "pairs": 554,
+     "amount": 3428200000.0
+    },
+    {
+     "in_via": "NEFT/FDRL{code}/INDIAFORENSIC",
+     "out_via": "FDRL/INTERNAL FUND TRANSFE",
+     "pairs": 474,
+     "amount": 1212500000.0
+    },
+    {
+     "in_via": "{n:12}",
+     "out_via": "CR{code}/RMCPL{code}/{n}",
+     "pairs": 450,
+     "amount": 1851006.0
+    },
+    {
+     "in_via": "RTGS/{code}/INDFOR",
+     "out_via": "TRF TO INDIAFORENSIC SERVICES I",
+     "pairs": 423,
+     "amount": 3576300000.0
+    },
+    {
+     "in_via": "TRF FROM INDIAFORENSIC SERVICES",
+     "out_via": "FDRL/INTERNAL FUND TRANSFE",
+     "pairs": 373,
+     "amount": 1701100000.0
+    },
+    {
+     "in_via": "TRF FRM INDIAFORENSIC SERVICES",
+     "out_via": "TRF TO INDIAFORENSIC SERVICES I",
+     "pairs": 368,
+     "amount": 3676996210.0
+    },
+    {
+     "in_via": "TRF FROM INDIAFORENSIC SERVICES",
+     "out_via": "(unmatched text)",
+     "pairs": 339,
+     "amount": 4940900000.0
+    },
+    {
+     "in_via": "FDRL/INTERNAL FUND TRANSFE",
+     "out_via": "TRF TO INDIAFORENSIC SERVICES I",
+     "pairs": 338,
+     "amount": 1676700000.0
+    },
+    {
+     "in_via": "NEFT/FDRL{code}/INDIAFORENSIC",
+     "out_via": "INTERNAL FUND TRANSFER IN",
+     "pairs": 337,
+     "amount": 3420000000.0
+    }
+   ],
+   "party_to_party_top": [
+    {
+     "from": "TRF FROM",
+     "to": "TRF TO",
+     "pairs": 35
+    },
+    {
+     "from": "FUND TRF FROM  INDIAFORENSIC SER",
+     "to": "FTR TO",
+     "pairs": 14
+    },
+    {
+     "from": "FTR FROM",
+     "to": "TRF TO",
+     "pairs": 10
+    },
+    {
+     "from": "FTR FROM",
+     "to": "FTR TO",
+     "pairs": 5
+    },
+    {
+     "from": "AEPS ACQREP ADJ FEES",
+     "to": "AEPS ACQUIRING ADJ FEES",
+     "pairs": 4
+    },
+    {
+     "from": "AEPS ACQUIRING REP ADJ FE",
+     "to": "AEPS ACQUIRING ADJ FEES",
+     "pairs": 3
+    },
+    {
+     "from": "INDFOR RIF AEPS NPCI WDL SET",
+     "to": "INDFOR RIF AEPS NPCI DEP SET",
+     "pairs": 3
+    },
+    {
+     "from": "PUN",
+     "to": "DSB SHORT CSH",
+     "pairs": 3
+    },
+    {
+     "from": "INDFOR",
+     "to": "SONATA FINANCE PRIVATE LI",
+     "pairs": 3
+    },
+    {
+     "from": "FUND TRF FROM  INDIAFORENSIC SER",
+     "to": "FUND TRF TO  INDIAFORENSIC SERVI",
+     "pairs": 3
+    },
+    {
+     "from": "INDIAFORENSICMET1",
+     "to": "FUND TRF TO  INDIAFORENSIC SERVI",
+     "pairs": 3
+    },
+    {
+     "from": "ART",
+     "to": "GALENA",
+     "pairs": 3
+    },
+    {
+     "from": "TFR FROM INDIAFORENSIC  INDIAFORENSIC S",
+     "to": "FUNDS TRF INDIAFORENSIC  INDIAFORENSIC",
+     "pairs": 3
+    },
+    {
+     "from": "TFR FROM INDIAFORENSIC  INDIAFORENSIC S",
+     "to": "INDIAFORENSIC",
+     "pairs": 3
+    },
+    {
+     "from": "IMPS RTN",
+     "to": "AEPS ACQUIRING ADJ FEES",
+     "pairs": 2
+    }
+   ],
+   "largest_unmatched_inflows": [
+    {
+     "row": 13592,
+     "at_time": "2016-02-25 00:00:00",
+     "amount": 544800000.0,
+     "template": "(unmatched text)",
+     "party": null
+    },
+    {
+     "row": 36498,
+     "at_time": "2017-04-28 00:00:00",
+     "amount": 500000000.0,
+     "template": "(no template)",
+     "party": null
+    },
+    {
+     "row": 36590,
+     "at_time": "2017-05-29 00:00:00",
+     "amount": 448207223.14,
+     "template": "{text}",
+     "party": "LOAN PAYMENT REVERSAL FOR"
+    },
+    {
+     "row": 37527,
+     "at_time": "2018-10-31 00:00:00",
+     "amount": 354000000.0,
+     "template": "TRF FROM INDIAFORENSIC SERVICES",
+     "party": null
+    },
+    {
+     "row": 55885,
+     "at_time": "2016-10-13 00:00:00",
+     "amount": 211959442.2,
+     "template": "NEFT/{code}/PAY",
+     "party": null
+    },
+    {
+     "row": 31478,
+     "at_time": "2015-12-14 00:00:00",
+     "amount": 205000000.0,
+     "template": "RTGS/{code}/INDFOR",
+     "party": null
+    },
+    {
+     "row": 32766,
+     "at_time": "2016-03-18 00:00:00",
+     "amount": 200000000.0,
+     "template": "TRF FROM INDIAFORENSIC SERVICES",
+     "party": null
+    },
+    {
+     "row": 2990,
+     "at_time": "2016-02-25 00:00:00",
+     "amount": 170250000.0,
+     "template": "(unmatched text)",
+     "party": null
+    },
+    {
+     "row": 32322,
+     "at_time": "2016-01-30 00:00:00",
+     "amount": 170000000.0,
+     "template": "TRF FROM INDIAFORENSIC SERVICES",
+     "party": null
+    },
+    {
+     "row": 54500,
+     "at_time": "2016-08-16 00:00:00",
+     "amount": 169961081.6,
+     "template": "NEFT/{code}/PAY",
+     "party": null
+    },
+    {
+     "row": 56454,
+     "at_time": "2016-11-01 00:00:00",
+     "amount": 163697950.9,
+     "template": "RTGS/{code}/PAY",
+     "party": null
+    },
+    {
+     "row": 88162,
+     "at_time": "2015-09-24 00:00:00",
+     "amount": 154000000.0,
+     "template": "TRF FROM INDIAFORENSIC SERVICES",
+     "party": null
+    },
+    {
+     "row": 55198,
+     "at_time": "2016-09-12 00:00:00",
+     "amount": 151829055.2,
+     "template": "NEFT/{code}/PAY",
+     "party": null
+    },
+    {
+     "row": 93334,
+     "at_time": "2016-04-13 00:00:00",
+     "amount": 150000000.0,
+     "template": "TRF FROM INDIAFORENSIC SERVICES",
+     "party": null
+    },
+    {
+     "row": 55236,
+     "at_time": "2016-09-14 00:00:00",
+     "amount": 131940336.1,
+     "template": "RTGS/{code}/PAY",
+     "party": null
+    }
+   ],
+   "peak_outstanding": {
+    "amount": 7199081042.2,
+    "at": "2016-04-07 00:00:00"
+   }
+  }
+ },
+ "classes": [
+  {
+   "entity": "parties in TRANSACTION DETAILS",
+   "source": "ledger",
+   "entities": 5544,
+   "entities_capped": false,
+   "classes_found": 5,
+   "iterations": [
+    {
+     "iteration": 0,
+     "uses": "behaviour only",
+     "classes": 6,
+     "changed": null,
+     "silhouette": 0.362,
+     "classes_found_among_misfits": 1
+    },
+    {
+     "iteration": 1,
+     "uses": "behaviour + who they deal with",
+     "classes": 5,
+     "changed": 678,
+     "classes_found_among_misfits": 0
+    },
+    {
+     "iteration": 2,
+     "uses": "behaviour + who they deal with",
+     "classes": 5,
+     "changed": 256,
+     "classes_found_among_misfits": 0
+    },
+    {
+     "iteration": 3,
+     "uses": "behaviour + who they deal with",
+     "classes": 5,
+     "changed": 0,
+     "classes_found_among_misfits": 0
+    }
+   ],
+   "converged": true,
+   "classes": [
+    {
+     "class": 1,
+     "name": "money out only, low rows",
+     "entities": 2759,
+     "rows": 3358,
+     "traits": [
+      {
+       "trait": "share of rows that are money in",
+       "class": "0%",
+       "everyone": "25%",
+       "strength": 0.58
+      },
+      {
+       "trait": "rows",
+       "class": "median 1",
+       "everyone": "median 1",
+       "strength": 0.5
+      }
+     ],
+     "examples": [
+      "RMCPL00077",
+      "SCHRG RCRVRY",
+      "STAX RCRVRY",
+      "K K CESS DEC",
+      "S B CESS DEC"
+     ]
+    },
+    {
+     "class": 2,
+     "name": "high amount spread (log), high rows",
+     "entities": 1388,
+     "rows": 16774,
+     "traits": [
+      {
+       "trait": "amount spread (log)",
+       "class": "1.28",
+       "everyone": "0.42",
+       "strength": 1.21
+      },
+      {
+       "trait": "rows",
+       "class": "median 4",
+       "everyone": "median 1",
+       "strength": 1.17
+      },
+      {
+       "trait": "days between first and last row",
+       "class": "median 166",
+       "everyone": "median 0",
+       "strength": 1.05
+      },
+      {
+       "trait": "active days",
+       "class": "median 3",
+       "everyone": "median 1",
+       "strength": 1.0
+      }
+     ],
+     "examples": [
+      "SONATA FINANCE PRIVATE LI",
+      "LOCALCUBE COMMERCE PRIVAT",
+      "INDIAFORENSIC",
+      "PASFAR TECHNOLOGIES PRIVA",
+      "ART"
+     ]
+    },
+    {
+     "class": 3,
+     "name": "money in only, high typical amount (log)",
+     "entities": 740,
+     "rows": 1312,
+     "traits": [
+      {
+       "trait": "share of rows that are money in",
+       "class": "100%",
+       "everyone": "25%",
+       "strength": 1.79
+      },
+      {
+       "trait": "typical amount (log)",
+       "class": "median 870,737.84",
+       "everyone": "median 2,902.28",
+       "strength": 1.4
+      },
+      {
+       "trait": "share template = CR{code}/RMCPL{code}/{n}",
+       "class": "0%",
+       "everyone": "53%",
+       "strength": 1.08
+      },
+      {
+       "trait": "round-amount share",
+       "class": "19%",
+       "everyone": "56%",
+       "strength": 0.81
+      }
+     ],
+     "examples": [
+      "FTR FROM",
+      "FND TRF FRM  INDIAFORENSIC SERVI",
+      "FUNDS FRM INDIAFORENSIC  INDIAFORENSIC",
+      "INDIAFORENSIC RUP ACQ SETL",
+      "CLA"
+     ]
+    },
+    {
+     "class": 4,
+     "name": "money out only, high weekend share",
+     "entities": 355,
+     "rows": 562,
+     "traits": [
+      {
+       "trait": "weekend share",
+       "class": "83%",
+       "everyone": "9%",
+       "strength": 3.13
+      },
+      {
+       "trait": "share of rows that are money in",
+       "class": "3%",
+       "everyone": "25%",
+       "strength": 0.52
+      }
+     ],
+     "examples": [
+      "AIRTEL RELATIONSHIO NO",
+      "INTC0408",
+      "TFR TO INDIAFORENSIC  INDIAFORENSIC SER",
+      "INTC020219",
+      "INTC020319"
+     ]
+    },
+    {
+     "class": 5,
+     "name": "money in only, mostly NEFT/{code}/{text}",
+     "entities": 302,
+     "rows": 1166,
+     "traits": [
+      {
+       "trait": "share template = NEFT/{code}/{text}",
+       "class": "100%",
+       "everyone": "6%",
+       "strength": 4.02
+      },
+      {
+       "trait": "share of rows that are money in",
+       "class": "100%",
+       "everyone": "25%",
+       "strength": 1.78
+      },
+      {
+       "trait": "counterparties' share template = CR{code}/RMCPL{code}/{n}",
+       "class": "26%",
+       "everyone": "3%",
+       "strength": 1.53
+      },
+      {
+       "trait": "share of counterparties in class 1",
+       "class": "14%",
+       "everyone": "2%",
+       "strength": 1.09
+      }
+     ],
+     "examples": [
+      "MAK",
+      "TEC",
+      "USH",
+      "SUNI",
+      "PAW"
+     ]
+    }
+   ],
+   "entities_fitting_no_class": 422,
+   "outliers": [
+    {
+     "entity": "AEPS ACQ GF REP ADJ FEE",
+     "rows": 1,
+     "nearest_class": 3,
+     "distance": 9.11,
+     "why": [
+      {
+       "trait": "share template = {text} {n}",
+       "value": "100%"
+      },
+      {
+       "trait": "counterparties' share template = {text} {n}",
+       "value": "100%"
+      },
+      {
+       "trait": "counterparties' active days",
+       "value": "median 242"
+      }
+     ]
+    },
+    {
+     "entity": "TRF TO  VARAAD CHINEY",
+     "rows": 1,
+     "nearest_class": 1,
+     "distance": 8.79,
+     "why": [
+      {
+       "trait": "typical amount (log)",
+       "value": "median 200,000,000.00"
+      },
+      {
+       "trait": "counterparties' active days",
+       "value": "median 14"
+      },
+      {
+       "trait": "counterparties' rows",
+       "value": "median 60"
+      }
+     ]
+    },
+    {
+     "entity": "EKO IN",
+     "rows": 30,
+     "nearest_class": 5,
+     "distance": 8.5,
+     "why": [
+      {
+       "trait": "active days",
+       "value": "median 30"
+      },
+      {
+       "trait": "rows",
+       "value": "median 30"
+      },
+      {
+       "trait": "counterparties' active days",
+       "value": "median 39"
+      }
+     ]
+    },
+    {
+     "entity": "NEFT RTN ACCOUNT DOES NOT",
+     "rows": 1,
+     "nearest_class": 1,
+     "distance": 8.49,
+     "why": [
+      {
+       "trait": "share of rows that are money in",
+       "value": "100%"
+      },
+      {
+       "trait": "counterparties' active days",
+       "value": "median 50"
+      },
+      {
+       "trait": "counterparties' rows",
+       "value": "median 50"
+      }
+     ]
+    },
+    {
+     "entity": "TATA TELE SERVICES LTD AC",
+     "rows": 1,
+     "nearest_class": 1,
+     "distance": 8.46,
+     "why": [
+      {
+       "trait": "counterparties' share template = CASHDEP/{text}/",
+       "value": "44%"
+      },
+      {
+       "trait": "counterparties' distinct template values",
+       "value": "median 2"
+      },
+      {
+       "trait": "counterparties' active days",
+       "value": "median 68"
+      }
+     ]
+    },
+    {
+     "entity": "MANDEEP KAUR",
+     "rows": 1,
+     "nearest_class": 1,
+     "distance": 8.46,
+     "why": [
+      {
+       "trait": "counterparties' share template = CASHDEP/{text}/",
+       "value": "44%"
+      },
+      {
+       "trait": "counterparties' distinct template values",
+       "value": "median 2"
+      },
+      {
+       "trait": "counterparties' active days",
+       "value": "median 68"
+      }
+     ]
+    },
+    {
+     "entity": "RMCPL15384",
+     "rows": 1,
+     "nearest_class": 1,
+     "distance": 8.46,
+     "why": [
+      {
+       "trait": "counterparties' share template = RTGS/{code}/{text}",
+       "value": "64%"
+      },
+      {
+       "trait": "counterparties' distinct template values",
+       "value": "median 2"
+      },
+      {
+       "trait": "counterparties' amount spread (log)",
+       "value": "2.26"
+      }
+     ]
+    },
+    {
+     "entity": "RMCPL00413",
+     "rows": 1,
+     "nearest_class": 4,
+     "distance": 8.44,
+     "why": [
+      {
+       "trait": "counterparties' share template = RTGS/{code}/{text}",
+       "value": "70%"
+      },
+      {
+       "trait": "counterparties' distinct template values",
+       "value": "median 2"
+      },
+      {
+       "trait": "counterparties' rows",
+       "value": "median 44"
+      }
+     ]
+    },
+    {
+     "entity": "KORLA T RAO",
+     "rows": 1,
+     "nearest_class": 1,
+     "distance": 8.41,
+     "why": [
+      {
+       "trait": "counterparties' distinct template values",
+       "value": "median 3"
+      },
+      {
+       "trait": "counterparties' active days",
+       "value": "median 113"
+      },
+      {
+       "trait": "counterparties' rows",
+       "value": "median 198"
+      }
+     ]
+    },
+    {
+     "entity": "BHARAT RAM",
+     "rows": 1,
+     "nearest_class": 1,
+     "distance": 8.39,
+     "why": [
+      {
+       "trait": "counterparties' distinct template values",
+       "value": "median 3"
+      },
+      {
+       "trait": "counterparties' active days",
+       "value": "median 113"
+      },
+      {
+       "trait": "counterparties' rows",
+       "value": "median 198"
+      }
+     ]
+    },
+    {
+     "entity": "RATHEESH NAIR",
+     "rows": 1,
+     "nearest_class": 1,
+     "distance": 8.39,
+     "why": [
+      {
+       "trait": "counterparties' distinct template values",
+       "value": "median 3"
+      },
+      {
+       "trait": "counterparties' active days",
+       "value": "median 113"
+      },
+      {
+       "trait": "counterparties' rows",
+       "value": "median 198"
+      }
+     ]
+    },
+    {
+     "entity": "RMCPL04988",
+     "rows": 1,
+     "nearest_class": 1,
+     "distance": 8.28,
+     "why": [
+      {
+       "trait": "counterparties' share template = RTGS/{code}/{text}",
+       "value": "70%"
+      },
+      {
+       "trait": "counterparties' distinct template values",
+       "value": "median 2"
+      },
+      {
+       "trait": "counterparties' active days",
+       "value": "median 43"
+      }
+     ]
+    }
+   ],
+   "features": [
+    "rows",
+    "active days",
+    "days between first and last row",
+    "weekend share",
+    "typical amount (log)",
+    "amount spread (log)",
+    "round-amount share",
+    "share of rows that are money in",
+    "share template = {text}",
+    "share template = CR{code}/RMCPL{code}/{n}",
+    "share template = NEFT/{code}/{text}",
+    "share template = CASHDEP/{text}/",
+    "share template = {text} {n}",
+    "share template = RTGS/{code}/{text}",
+    "distinct template values",
+    "counterparties' rows",
+    "counterparties' active days",
+    "counterparties' days between first and last row",
+    "counterparties' weekend share",
+    "counterparties' typical amount (log)",
+    "counterparties' amount spread (log)",
+    "counterparties' round-amount share",
+    "counterparties' share of rows that are money in",
+    "counterparties' share template = {text}",
+    "counterparties' share template = CR{code}/RMCPL{code}/{n}",
+    "counterparties' share template = NEFT/{code}/{text}",
+    "counterparties' share template = CASHDEP/{text}/",
+    "counterparties' share template = {text} {n}",
+    "counterparties' share template = RTGS/{code}/{text}",
+    "counterparties' distinct template values",
+    "share of counterparties in class 1",
+    "share of counterparties in class 2",
+    "share of counterparties in class 3",
+    "share of counterparties in class 4",
+    "share of counterparties in class 5"
+   ]
+  }
+ ],
+ "unusual_rows": [
+  {
+   "kind_column": "template",
+   "rows": 22,
+   "by_kind": [
+    {
+     "kind": "CR{code}/RMCPL{code}/{n}",
+     "rows": 9
+    },
+    {
+     "kind": "CR/70{n:10}/RMCPL0{code}/",
+     "rows": 8
+    },
+    {
+     "kind": "CASHDEP/{text}/",
+     "rows": 2
+    },
+    {
+     "kind": "INDIAFORENSIC RUPAY POS ACQ{code}",
+     "rows": 1
+    },
+    {
+     "kind": "MICRO ATM WDL FEE DT{code}",
+     "rows": 1
+    },
+    {
+     "kind": "RTGS/{code}/{text}",
+     "rows": 1
+    }
+   ],
+   "top": [
+    {
+     "kind": "INDIAFORENSIC RUPAY POS ACQ{code}",
+     "ent": "ACQ28111",
+     "at_time": "2017-11-28 00:00:00",
+     "amount": 6025.11,
+     "z": -14.19
+    },
+    {
+     "kind": "CASHDEP/{text}/",
+     "ent": "MAROL",
+     "at_time": "2016-05-31 00:00:00",
+     "amount": 100.0,
+     "z": -8.61
+    },
+    {
+     "kind": "RTGS/{code}/{text}",
+     "ent": "RIKSPRO",
+     "at_time": "2016-03-31 00:00:00",
+     "amount": -240000000.0,
+     "z": 6.98
+    },
+    {
+     "kind": "CR/70{n:10}/RMCPL0{code}/",
+     "ent": "RMCPL00250",
+     "at_time": "2017-03-16 00:00:00",
+     "amount": -1.0,
+     "z": -6.73
+    },
+    {
+     "kind": "CR/70{n:10}/RMCPL0{code}/",
+     "ent": "RMCPL07788",
+     "at_time": "2017-03-16 00:00:00",
+     "amount": -1.0,
+     "z": -6.73
+    },
+    {
+     "kind": "CR/70{n:10}/RMCPL0{code}/",
+     "ent": "RMCPL09505",
+     "at_time": "2017-03-16 00:00:00",
+     "amount": -1.0,
+     "z": -6.73
+    },
+    {
+     "kind": "CR/70{n:10}/RMCPL0{code}/",
+     "ent": "RMCPL09529",
+     "at_time": "2017-03-15 00:00:00",
+     "amount": -1.0,
+     "z": -6.73
+    },
+    {
+     "kind": "CR/70{n:10}/RMCPL0{code}/",
+     "ent": "RMCPL09531",
+     "at_time": "2017-03-16 00:00:00",
+     "amount": -1.0,
+     "z": -6.73
+    },
+    {
+     "kind": "CR/70{n:10}/RMCPL0{code}/",
+     "ent": "RMCPL09545",
+     "at_time": "2017-03-15 00:00:00",
+     "amount": -1.0,
+     "z": -6.73
+    },
+    {
+     "kind": "CR/70{n:10}/RMCPL0{code}/",
+     "ent": "RMCPL09744",
+     "at_time": "2017-03-16 00:00:00",
+     "amount": -1.0,
+     "z": -6.73
+    },
+    {
+     "kind": "MICRO ATM WDL FEE DT{code}",
+     "ent": "DT14021",
+     "at_time": "2019-02-14 00:00:00",
+     "amount": 500.0,
+     "z": -6.44
+    },
+    {
+     "kind": "CASHDEP/{text}/",
+     "ent": "DADAR",
+     "at_time": "2016-12-08 00:00:00",
+     "amount": 700.0,
+     "z": -6.28
+    },
+    {
+     "kind": "CR{code}/RMCPL{code}/{n}",
+     "ent": "RMCPL01504",
+     "at_time": "2017-05-08 00:00:00",
+     "amount": -1.0,
+     "z": -6.15
+    },
+    {
+     "kind": "CR{code}/RMCPL{code}/{n}",
+     "ent": "RMCPL01504",
+     "at_time": "2017-05-08 00:00:00",
+     "amount": -1.0,
+     "z": -6.15
+    },
+    {
+     "kind": "CR{code}/RMCPL{code}/{n}",
+     "ent": "RMCPL09525",
+     "at_time": "2017-03-14 00:00:00",
+     "amount": -1.0,
+     "z": -6.15
+    }
+   ]
+  }
+ ],
+ "ok": true,
+ "wall_seconds": 16.736066887999982,
+ "peak_memory_mb": 547.9375
+}
