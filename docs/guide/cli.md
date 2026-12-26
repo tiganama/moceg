@@ -7,7 +7,7 @@ given on every row. Both can write JSON.
 
 | You have | Install | Command |
 | --- | --- | --- |
-| Python 3.10+ | `pip install moceg_analytics-<v>-py3-none-any.whl` from a release, or `pip install "git+https://github.com/tiganama/moceg.git"` | `moceg` |
+| Python 3.10+ | `pip install moceg-analytics` | `moceg` |
 | Windows, no Python | download `moceg-<v>-windows-x64.exe` from a release | `moceg-<v>-windows-x64.exe` |
 | Mac with Apple silicon, no Python | download `moceg-<v>-macos-arm64`, then `chmod +x` it | `./moceg-<v>-macos-arm64` |
 | Linux, no Python | download `moceg-<v>-linux-x86_64` (or `-linux-arm64`), then `chmod +x` it | `./moceg-<v>-linux-x86_64` |

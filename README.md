@@ -51,20 +51,17 @@ Pick whichever fits. They all give you the same `moceg` command.
 
 | You have | Install | Run |
 | --- | --- | --- |
-| Python 3.10+ | `pip install moceg_analytics-<v>-py3-none-any.whl` (from the [latest release](https://github.com/tiganama/moceg/releases/latest)) | `moceg analyze file.csv` |
-| Windows, no Python | download `moceg-<v>-windows-x64.exe` from the release | `moceg-<v>-windows-x64.exe analyze file.csv` |
+| Python 3.10+ | `pip install moceg-analytics` | `moceg analyze file.csv` |
+| Windows, no Python | download `moceg-<v>-windows-x64.exe` from the [latest release](https://github.com/tiganama/moceg/releases/latest) | `moceg-<v>-windows-x64.exe analyze file.csv` |
 | Mac with Apple silicon, no Python | download `moceg-<v>-macos-arm64`, then `chmod +x` it | `./moceg-<v>-macos-arm64 analyze file.csv` |
 | Linux, no Python | download `moceg-<v>-linux-x86_64` or `-linux-arm64`, then `chmod +x` it | `./moceg-<v>-linux-x86_64 analyze file.csv` |
 | Docker | `docker pull ghcr.io/tiganama/moceg-analytics:latest` | `docker run --rm --network=none -v "$PWD":/data ghcr.io/tiganama/moceg-analytics analyze /data/file.csv` |
 
-From source, without a release:
+`uvx moceg-analytics analyze file.csv` runs it without installing. From source:
 
 ```bash
 pip install "git+https://github.com/tiganama/moceg.git"      # or a tag: ...git@v0.3.0
 ```
-
-Once the package is on PyPI (not published yet) this becomes `pip install moceg-analytics`, or
-`uvx moceg-analytics analyze file.csv` to run it without installing.
 
 Optional extras: `moceg-analytics[excel]` reads `.xlsx` files.
 

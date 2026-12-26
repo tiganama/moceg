@@ -5,7 +5,7 @@ Versions follow [semantic versioning](https://semver.org). The public interface 
 [report reference](docs/guide/report-reference.md). Before 1.0, a minor version may change it, and this file
 says so.
 
-## 0.3.0 (not released yet)
+## 0.3.0 (2026-12-26)
 
 ### Added
 * `moceg check FILE "[total] = [subtotal] + [tax]"` and `moceg.check_formula`: test a formula you were given on
