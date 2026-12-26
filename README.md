@@ -55,7 +55,7 @@ Pick whichever fits. They all give you the same `moceg` command.
 | Windows, no Python | download `moceg-<v>-windows-x64.exe` from the [latest release](https://github.com/tiganama/moceg/releases/latest) | `moceg-<v>-windows-x64.exe analyze file.csv` |
 | Mac with Apple silicon, no Python | download `moceg-<v>-macos-arm64`, then `chmod +x` it | `./moceg-<v>-macos-arm64 analyze file.csv` |
 | Linux, no Python | download `moceg-<v>-linux-x86_64` or `-linux-arm64`, then `chmod +x` it | `./moceg-<v>-linux-x86_64 analyze file.csv` |
-| Docker | `docker pull ghcr.io/tiganama/moceg-analytics:latest` | `docker run --rm --network=none -v "$PWD":/data ghcr.io/tiganama/moceg-analytics analyze /data/file.csv` |
+| Docker | `docker pull ghcr.io/tiganama/moceg:latest` | `docker run --rm --network=none -v "$PWD":/data ghcr.io/tiganama/moceg analyze /data/file.csv` |
 
 `uvx moceg-analytics analyze file.csv` runs it without installing. From source:
 
@@ -102,7 +102,7 @@ docker build -t moceg-analytics .
 | --- | --- | --- |
 | `tests.yml` | every push and pull request | tests on Linux (Python 3.10, 3.13) and Windows |
 | `build.yml` | changes to the package | builds the wheel, the Docker images and the CLI binaries, and runs each (run it by hand to include macOS) |
-| `release.yml` | Actions → Release → Run workflow (give a version) | runs the tests, then makes a GitHub Release with wheel, sdist, binaries, Docker image files and checksums; pushes `ghcr.io/tiganama/moceg-analytics` |
+| `release.yml` | Actions → Release → Run workflow (give a version) | runs the tests, then makes a GitHub Release with wheel, sdist, binaries, Docker image files and checksums; pushes `ghcr.io/tiganama/moceg` |
 | `pypi.yml` | manual only, never automatic | uploads an existing release's wheel and sdist to TestPyPI or PyPI (trusted publishing) |
 | `benchmark.yml` | by hand | Kaggle benchmark on a 2-CPU, 4 GB, offline container |
 

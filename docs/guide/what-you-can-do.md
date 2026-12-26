@@ -11,7 +11,7 @@ use it for and how, with links to the recipes.
 | --- | --- | --- |
 | `moceg analyze file.csv` | a quick look at a file; scripted batch runs; JSON for another tool | [Command line](cli.md) |
 | `import moceg` | notebooks, custom checks, pipelines, building your own app | [Python SDK](python-sdk.md) |
-| `docker run ghcr.io/tiganama/moceg-analytics` | servers, CI runners and locked-down machines with no Python; guaranteed no network | [Docker image](docker.md) |
+| `docker run ghcr.io/tiganama/moceg` | servers, CI runners and locked-down machines with no Python; guaranteed no network | [Docker image](docker.md) |
 
 All three run the same engine and produce the same report. Standalone binaries
 (`moceg-<v>-windows-x64.exe`, `moceg-<v>-linux-x86_64`, `moceg-<v>-macos-arm64`) behave exactly like the command line, with

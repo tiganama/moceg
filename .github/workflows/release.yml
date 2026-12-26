@@ -11,7 +11,7 @@ name: Release
 #   moceg-<v>-macos-arm64                    standalone CLI for Macs with Apple silicon
 #   moceg-analytics-docker-<v>-<arch>.tar.gz Docker image for machines without registry access
 #   SHA256SUMS                               checksums of all of the above
-# and pushes the Docker image to ghcr.io/<owner>/moceg-analytics:<v> and :latest.
+# and pushes the Docker image to ghcr.io/<owner>/moceg:<v> and :latest.
 # It never uploads to PyPI: that is the separate, manual pypi.yml.
 on:
   push:
@@ -47,11 +47,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Stamp the version
+      - name: Stamp the version   # -i.bak works with both GNU sed and the one on macOS
         run: |
           V="${VERSION#v}"; echo "V=$V" >> "$GITHUB_ENV"
-          sed -i "s/^version = .*/version = \"$V\"/" pyproject.toml
-          sed -i "s/^__version__ = .*/__version__ = \"$V\"/" src/moceg/__init__.py
+          sed -i.bak "s/^version = .*/version = \"$V\"/" pyproject.toml
+          sed -i.bak "s/^__version__ = .*/__version__ = \"$V\"/" src/moceg/__init__.py
       - run: pip install build twine && python -m build && twine check --strict dist/*
       - name: Check the wheel installs and reports its version
         run: |
@@ -86,8 +86,8 @@ jobs:
         shell: bash
         run: |
           V="${VERSION#v}"; echo "V=$V" >> "$GITHUB_ENV"
-          sed -i "s/^version = .*/version = \"$V\"/" pyproject.toml
-          sed -i "s/^__version__ = .*/__version__ = \"$V\"/" src/moceg/__init__.py
+          sed -i.bak "s/^version = .*/version = \"$V\"/" pyproject.toml
+          sed -i.bak "s/^__version__ = .*/__version__ = \"$V\"/" src/moceg/__init__.py
       - run: pip install ".[excel,binary]"
       - run: pyinstaller packaging/moceg.spec --noconfirm
       - name: Name and check the binary
@@ -120,9 +120,9 @@ jobs:
       - name: Stamp the version
         run: |
           V="${VERSION#v}"; echo "V=$V" >> "$GITHUB_ENV"
-          echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/moceg-analytics" >> "$GITHUB_ENV"
-          sed -i "s/^version = .*/version = \"$V\"/" pyproject.toml
-          sed -i "s/^__version__ = .*/__version__ = \"$V\"/" src/moceg/__init__.py
+          echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/moceg" >> "$GITHUB_ENV"
+          sed -i.bak "s/^version = .*/version = \"$V\"/" pyproject.toml
+          sed -i.bak "s/^__version__ = .*/__version__ = \"$V\"/" src/moceg/__init__.py
       - name: Build the image
         run: |
           docker build --provenance=false \
@@ -172,12 +172,12 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           V="${VERSION#v}"; echo "V=$V" >> "$GITHUB_ENV"
-          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/moceg-analytics"
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/moceg"
           echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker buildx imagetools create -t "$IMAGE:$V" -t "$IMAGE:latest" "$IMAGE:$V-amd64" "$IMAGE:$V-arm64"
       - name: Write the release notes and checksums
         run: |
-          sed -e "s/{{VERSION}}/$V/g" -e "s#{{IMAGE}}#ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/moceg-analytics#g" \
+          sed -e "s/{{VERSION}}/$V/g" -e "s#{{IMAGE}}#ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/moceg#g" \
             -e "s#{{REPO}}#${GITHUB_REPOSITORY}#g" packaging/RELEASE_NOTES.md > notes.md
           (cd out && sha256sum * > SHA256SUMS && cat SHA256SUMS)
       - uses: actions/attest-build-provenance@v3

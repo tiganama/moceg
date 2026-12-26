@@ -11,7 +11,7 @@ given on every row. Both can write JSON.
 | Windows, no Python | download `moceg-<v>-windows-x64.exe` from a release | `moceg-<v>-windows-x64.exe` |
 | Mac with Apple silicon, no Python | download `moceg-<v>-macos-arm64`, then `chmod +x` it | `./moceg-<v>-macos-arm64` |
 | Linux, no Python | download `moceg-<v>-linux-x86_64` (or `-linux-arm64`), then `chmod +x` it | `./moceg-<v>-linux-x86_64` |
-| Docker | see [Docker image](docker.md) | `docker run … ghcr.io/tiganama/moceg-analytics` |
+| Docker | see [Docker image](docker.md) | `docker run … ghcr.io/tiganama/moceg` |
 
 Add `[excel]` to the pip install (`pip install "moceg-analytics[excel]"`) to read `.xlsx` files;
 the binaries and the Docker image include it.
