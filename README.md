@@ -1,14 +1,15 @@
 # Moceg Analytics
 
-Moceg digests a data file and tells you what it is about: what each column is, which
+Moceg is an adaptive data analytics engine with self-discovery capabilities.
+
+An overview on how it works : Moceg digests the data file and lays out the data for you: what each column is, which
 columns are calculated from which, whether those calculations hold on every row, how many
 different calculation patterns exist and when each one applies, and which rows break them.
-It also fingerprints free text (bank descriptions, log messages), reconciles ledgers and
-statements, learns classes of entities without labels, and analyses money flows between
-accounts and traffic in network logs.
 
-Everything runs locally. No AI models, no internet, no GPU. It is built for modest machines:
-8 GB of RAM, a 4-core i5 or lower, and small VPSes.
+One feature that we use often is the automatic data fingerprinting. Based on our experience, it particularly useful if you need to find pattern in the description column of a vast amount of data, for instance, when you analyse escrow account transactions. Moceg is able to perform automatic fingerprinting, reconciles ledgers and statements, learns classes of entities without labels, and analyses money flows between accounts and traffic in network logs.
+
+Also important (especially for us) : Everything runs locally. No AI models, no internet, no GPU, and Moceg is built for modest machines:
+8 GB of RAM, a 4-core i5 or lower, so it could run in lite-type of VPS.
 
 This repository is the **engine**: the `moceg` Python package (published as
 `moceg-analytics`), its SDK and its command-line tool. It has no GUI. The no-code workbench for
