@@ -12,8 +12,9 @@ Everything runs locally. No AI models, no internet, no GPU. It is built for mode
 
 This repository is the **engine**: the `moceg` Python package (published as
 `moceg-analytics`), its SDK and its command-line tool. It has no GUI. The no-code workbench for
-analysts and auditors, **Moceg Suite**, is a separate commercial product built on this
-package's public API.
+analysts and auditors, **[Moceg Suite](https://github.com/tiganama/moceg#moceg-suite-the-no-code-workbench)**, is a separate commercial
+product built on this package's public API: [see what it does](https://github.com/tiganama/moceg#moceg-suite-the-no-code-workbench), or email
+[contact@tiganama.com](mailto:contact@tiganama.com?subject=Moceg%20Suite%20deployment) to have it installed for your team.
 
 ## Documentation
 
@@ -87,6 +88,61 @@ print(r["matching"], r["violations"])
 
 Memory is capped at half of the machine's RAM by default (`MOCEG_MEMORY_LIMIT=2GB` to change);
 larger data spills to disk (`MOCEG_TEMP_DIR`) instead of crashing.
+
+## Moceg Suite: the no-code workbench
+
+Moceg Suite puts this engine behind a screen that works like a spreadsheet, for auditors, forensic
+investigators and business analysts who don't want to write code. Open a client's file, see the
+formulas behind it, find the rows that break them and write the report, all in one place. It runs
+fully offline, so the data stays on your own machines.
+
+Moceg Suite is a commercial product and its code is not in this repository.
+**[Ask us about a deployment](https://github.com/tiganama/moceg#get-moceg-suite)**. The screenshots show version 0.4.0 with made-up sample data.
+
+**Test a formula the client gave you.** Type `=(A+B)/389` and see at once how many rows follow it, how
+many do not, and what the value should have been. Moceg also shows the formula it found by itself.
+
+![Moceg Suite's sheet: a client's formula tested on 4,000 payouts, 177 of which do not follow it](https://raw.githubusercontent.com/tiganama/moceg/main/docs/img/suite/sheet-formula.png)
+
+**See the patterns in free text.** 12,013 bank descriptions come down to 46 patterns. Click one for
+its rows, or turn patterns and names into columns you can filter and total.
+
+![Moceg Suite's sheet: an escrow account's descriptions grouped into 46 text patterns](https://raw.githubusercontent.com/tiganama/moceg/main/docs/img/suite/sheet-text.png)
+
+**Summarise with a pivot table.** Click any figure to see the rows behind it.
+
+![Moceg Suite's pivot table: gross pay by department and grade](https://raw.githubusercontent.com/tiganama/moceg/main/docs/img/suite/pivot.png)
+
+**Write the report where you work.** Add tables from the sheet and the pivot table, write your
+conclusions and download a PDF that carries the source file's SHA-256.
+
+![Moceg Suite's report: written conclusions above a table of the rows that break the formula](https://raw.githubusercontent.com/tiganama/moceg/main/docs/img/suite/report.png)
+
+### What it can do
+
+| | |
+| --- | --- |
+| **Open** | CSV, Excel, Parquet, JSON and raw log files. Tried with 20 million rows |
+| **Calculate** | add columns with Excel-like formulas (`SUMIF`, `IF`, `ROUND`, running totals), and match a second file the way `VLOOKUP` does |
+| **Find problems** | a ranked list of findings, each linked to its evidence, and cells that break a formula shown in red |
+| **Audit tests** | Benford's law, duplicates, sequence gaps, round amounts, weekend and after-hours activity |
+| **Follow the money** | running balances and their breaks, who paid in and who was paid out, pass-through accounts, round trips |
+| **Chart** | bar, line, area, donut, treemap, histogram, scatter, box plot and heatmap; click a mark for its rows |
+| **Keep the evidence** | the file's SHA-256 taken on import, the original never changed, rows flagged with notes, and a log of who did what and when |
+| **Hand over** | a PDF report, plus CSV and JSON exports |
+
+### Get Moceg Suite
+
+We offer Moceg Suite as a **managed deployment**, arranged directly with our team:
+
+1. **Email [contact@tiganama.com](mailto:contact@tiganama.com?subject=Moceg%20Suite%20deployment)** and tell us
+   what kind of files you work with, how many people will use it, and whether you want it on Windows or
+   Linux computers or on your own server.
+2. **We agree the scope and price by email**, and send the invoice the same way. There is no online checkout or
+   account to create.
+3. **Our team installs it on site**, on your own machines.
+
+Please don't attach client or personal data to your email.
 
 ## Develop
 
