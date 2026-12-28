@@ -90,7 +90,7 @@ print(r["matching"], r["violations"])
 Memory is capped at half of the machine's RAM by default (`MOCEG_MEMORY_LIMIT=2GB` to change);
 larger data spills to disk (`MOCEG_TEMP_DIR`) instead of crashing.
 
-## Moceg Suite: the no-code workbench
+## Moceg Suite: An easy-to-use GUI for Moceg Engine
 
 Moceg Suite puts this engine behind a screen that works like a spreadsheet, for auditors, forensic
 investigators and business analysts who don't want to write code. Open a client's file, see the
