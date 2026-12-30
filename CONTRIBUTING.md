@@ -1,9 +1,10 @@
 # Contributing
 
-Bug reports, ideas and pull requests are welcome.
+Bug reports and ideas are welcome from everyone. Pull requests are currently limited to collaborators, so please open an issue to suggest a change.
 
 **Reporting a bug.** Open an issue with the version (`moceg --version`), what you ran and what you expected. Never
-attach real client or personal data: a few made-up rows that show the problem are better.
+attach real client or personal data: a few made-up rows that show the problem are better. Report security problems
+privately, as described in [SECURITY.md](SECURITY.md).
 
 **Changing the code.**
 
